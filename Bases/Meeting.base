@@ -1,0 +1,47 @@
+filters:
+  and:
+    - note.type == "meeting"
+    - file.ext == "md"
+    - not:
+        - file.basename.endsWith(".template")
+properties:
+  note.scheduled:
+    displayName: When
+  note.kind:
+    displayName: Kind
+  note.status:
+    displayName: Status
+  note.attendees:
+    displayName: Attendees
+  note.projects:
+    displayName: Projects
+  note.reviewed:
+    displayName: Reviewed
+views:
+  - type: table
+    name: Upcoming
+    filters:
+      and:
+        - status == "open"
+    order:
+      - scheduled
+      - file.basename
+      - kind
+      - attendees
+      - projects
+    sort:
+      - property: scheduled
+        direction: ASC
+  - type: table
+    name: All meetings
+    order:
+      - scheduled
+      - file.basename
+      - kind
+      - status
+      - attendees
+      - projects
+      - reviewed
+    sort:
+      - property: scheduled
+        direction: DESC

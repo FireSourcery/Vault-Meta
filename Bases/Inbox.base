@@ -1,0 +1,16 @@
+filters:
+  and:
+    - file.inFolder("Inbox")
+    - file.ext == "md"
+formulas:
+  age_days: (now() - file.ctime).days
+properties:
+  formula.age_days:
+    displayName: Age (days)
+views:
+  - type: table
+    name: Waiting to be filed
+    order:
+      - file.name
+      - formula.age_days
+      - file.mtime

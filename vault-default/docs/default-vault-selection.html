@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Default Vault Selection</title>
+<meta name="claude:search" content="A quick reference for how the vault-default plugin's session-start hook decides whether to name a default vault folder. A flowchart of four checks lights the route taken while you place guide, .git and vault markers on a sample folder ladder or flip the settings. Notes below cover what Claude is told, where notes go when the hook is silent, how settings pick or refuse the default, and edge cases. A decision-tree cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+/* VOICE work: a reference card for one hook's decision, exact and quiet
+   IDEA a newspaper explainer graphic: one decision chain with a worked example beside it
+   PICTURE the four-check flow drawn large, the route taken lit red, driven by a folder ladder
+   COLOUR white ground, ink #121212, red #e3120b for the live route, slate #2e6f8e for the default, pale #e3ecf0 panels
+   TYPE Source Serif 4 600 display + Inter text, system mono for names and paths
+   LAYOUT laptop: title across, flow left, ladder right, two ruled panels under; phone: title, flow, ladder, panels */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#56626c,#9eacb5);--rule:light-dark(#c9d3d9,#2f414b);--panel:light-dark(#e3ecf0,#17252c);--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#71b4d3);--on:light-dark(#fff,#0b1317);--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.tab{width:48px;height:10px;background:var(--red);margin-bottom:18px}
+h1{font:600 clamp(32px,5vw,48px)/1.05 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.dek{max-width:66ch;margin:0}
+code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
+.small{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+figure{margin:0}
+.fig{position:relative;height:540px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+figcaption{font-size:14px;color:var(--mute);margin-top:12px;max-width:60ch}
+svg text{font-family:Inter,system-ui,sans-serif}
+.b rect{fill:var(--bg);stroke:var(--rule);stroke-width:1.5}
+.b .t{font-size:15px;font-weight:600;fill:var(--ink)}
+.b .s{font-size:13px;fill:var(--mute)}
+.b.on rect{stroke:var(--red);stroke-width:2.5}
+.b.fill rect{fill:var(--slate);stroke:var(--slate)}
+.b.fill text{fill:var(--on)}
+.ln{stroke:var(--rule);stroke-width:2}
+.ln.on{stroke:var(--red);stroke-width:3}
+.ah,.dot{fill:var(--rule)}
+.ah.on,.dot.on{fill:var(--red)}
+.lbl{font-size:13px;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.lbl.on{fill:var(--red);font-weight:600}
+.go .on{animation:lit .5s ease-out}
+@keyframes lit{from{opacity:.15}}
+@media(prefers-reduced-motion:reduce){.go .on{animation:none}}
+.try{background:var(--panel);padding:clamp(16px,2vw,22px);border-radius:4px}
+.try p{margin:0}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.pre button{font:600 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:22px;cursor:pointer}
+.pre button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.sw{display:grid;margin-bottom:10px}
+.sw label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--red);margin:0;flex:none}
+.lad{border-collapse:collapse;width:100%}
+.lad th,.lad td{padding:5px 4px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--rule)}
+.lad thead th{font-size:14px;font-weight:600;color:var(--mute);border-bottom:1.5px solid var(--ink)}
+.lad th:first-child{text-align:left;width:auto}
+.lad td,.lad thead th:not(:first-child){width:54px}
+.lad tbody th{font-weight:400}
+.here{display:block;font-size:13px;font-weight:600;color:var(--red)}
+.mk{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid var(--rule);background:var(--bg);border-radius:4px;cursor:pointer;padding:0}
+.mk span{width:16px;height:16px;border-radius:2px;border:1.5px dashed var(--rule)}
+.mk[aria-pressed=true]{border-color:var(--red)}
+.mk[aria-pressed=true] span{background:var(--red);border:1.5px solid var(--red)}
+.dim .lad{opacity:.45}
+.legend{margin-top:8px}
+.ver{margin-top:14px!important;min-height:3.2em}
+.ver strong{color:var(--red)}
+.ver.yes strong{color:var(--slate)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1.5px solid var(--ink)}
+.duo>section{padding-top:18px}
+.duo>section:first-child{padding-right:clamp(20px,3vw,44px)}
+.duo>section+section{border-left:1px solid var(--rule);padding-left:clamp(20px,3vw,44px)}
+.duo ul{margin:0;padding-left:1.1em}
+.duo li{margin-bottom:6px}
+.ly{border:1.5px solid var(--rule);border-radius:4px;padding:10px 14px;background:var(--bg)}
+.ly+.ly{margin-top:8px}
+.ly.top{border-color:var(--slate)}
+.who{font-weight:600;margin-right:8px}
+.wins{float:right;font-size:13px;font-weight:600;color:var(--slate);margin-left:8px}
+.ly .v{font-size:14px;margin-top:4px}
+hr{border:0;border-top:3px solid var(--ink);width:min(1240px,calc(100% - 2*max(5vw,16px)));margin:8px auto}
+.prose{max-width:72ch}
+.prose h2{margin-top:34px}
+.prose h2:first-child{margin-top:0}
+.prose p{margin:0 0 12px}
+.prose li{margin-bottom:6px}
+sup a{color:var(--slate);text-decoration:none;font-size:13px;font-weight:600;padding-inline:1px}
+.quiet{margin-top:clamp(28px,4vw,48px);border-top:1.5px solid var(--ink);padding-top:18px}
+.quiet .mt{max-width:980px}
+.mt{border-collapse:collapse;width:100%;margin:6px 0 16px;font-size:15px}
+.mt th,.mt td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.mt thead th{font-size:14px;color:var(--mute);border-bottom:1.5px solid var(--ink)}
+.fn{margin-top:34px;border-top:1px solid var(--rule);padding-top:12px;font-size:14px;color:var(--mute)}
+.fn ol{margin:0;padding-left:1.6em}
+.fn li{margin-bottom:4px}
+.fn a{color:var(--slate)}
+@media(max-width:860px){.grid,.duo{grid-template-columns:minmax(0,1fr)}.duo>section:first-child{padding-right:0}.duo>section+section{border-left:0;border-top:1px solid var(--rule);padding-left:0;margin-top:20px}}
+@media(max-width:600px){.fig{height:470px}.lad td,.lad thead th:not(:first-child){width:48px;padding-inline:2px}.lad code{font-size:13px}.mt thead{display:none}.mt tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.mt td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em}.mt td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:14px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div class="tab"></div>
+<h1>Default Vault Selection</h1>
+<p class="dek">The <code>vault-default</code> hook names the default vault to a session only when <code>VAULT_DEFAULT_DIR</code> is set, nothing maps the session's folder, and the default folder exists. Otherwise it stays silent, and the folder's own mapping, if it has one, decides where notes go.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="grid">
+<figure>
+<div class="fig"><svg id="flow" role="img" aria-label="Decision flow of the hook's four checks"></svg></div>
+<figcaption>The hook's four checks, in the order it runs them. A failed check or any error prints nothing, and the session keeps whatever storage its folder's mapping gives it (table below). The red route follows the case set in <em>Try a folder</em>.</figcaption>
+</figure>
+
+<section class="try" id="try" aria-labelledby="try-h">
+<h2 id="try-h">Try a folder</h2>
+<p class="small">Sample paths. Place a marker at any level, or change a setting.</p>
+<div class="pre" role="group" aria-label="Presets">
+<button type="button" data-p="loose">Loose folder</button>
+<button type="button" data-p="repo">In a repo</button>
+<button type="button" data-p="guide">Has a guide</button>
+<button type="button" data-p="opt">Opted out</button>
+</div>
+<div class="sw">
+<label><input type="checkbox" id="env"> <span><code>VAULT_DEFAULT_DIR</code> is set</span></label>
+<label><input type="checkbox" id="dir"> <span>Session folder exists</span></label>
+<label><input type="checkbox" id="def"> <span>Default folder exists</span></label>
+<label><input type="checkbox" id="inb"> <span>Queue in the Inbox (<code>VAULT_DEFAULT_FILING=inbox</code>)</span></label>
+</div>
+<table class="lad">
+<thead><tr><th scope="col">Folder, walking up</th><th scope="col">Guide</th><th scope="col">.git</th><th scope="col">Vault</th></tr></thead>
+<tbody id="lad"></tbody>
+</table>
+<p class="small legend">Guide: <code>CLAUDE.md</code>, <code>CLAUDE.local.md</code> or <code>.claude/CLAUDE.md</code>, but not your own <code>~/.claude/CLAUDE.md</code>. Vault: <code>Meta/CLAUDE.md</code>.</p>
+<p class="ver" id="ver" aria-live="polite"><strong></strong><span></span></p>
+</section>
+</div>
+
+<section class="quiet">
+<h2>When it's silent, the folder's own mapping decides</h2>
+<table class="mt">
+<thead><tr><th>What maps the session's folder</th><th>Vault storage</th></tr></thead>
+<tbody>
+<tr><td data-l="Maps it">A guide, here or above</td><td data-l="Storage">The vault the guide names, such as one <code>vault_setup.py mount</code> wrote into <code>CLAUDE.local.md</code>, or the project's own rules</td></tr>
+<tr><td data-l="Maps it">A <code>.git</code>, here or above</td><td data-l="Storage">The repository's own folders</td></tr>
+<tr><td data-l="Maps it"><code>Meta/CLAUDE.md</code>, here or above</td><td data-l="Storage">That vault</td></tr>
+<tr><td data-l="Maps it">Nothing, and no usable default</td><td data-l="Storage">None: the session runs as usual, and nothing is set aside for a vault session to file</td></tr>
+</tbody>
+</table>
+<p class="small">The rows run in precedence order: the first that applies wins. Opting out with <code>""</code> turns off only the default, so a mapped folder keeps its mapping. The README's chart shows the whole order, this plugin included.</p>
+</section>
+
+<div class="duo" style="margin-top:clamp(28px,4vw,48px)">
+<section>
+<h2>What Claude is told</h2>
+<ul>
+<li>No vault maps this folder; the default folder is <code>&lt;default&gt;</code>.</li>
+<li>File anything the owner wants kept there as a session in that vault would: read <code>&lt;default&gt;\CLAUDE.md</code> first, plus Meta's shared rules when <code>Meta/CLAUDE.md</code> sits in the folder above the default, and follow them.</li>
+<li>With <code>VAULT_DEFAULT_FILING</code> set to <code>inbox</code>, queue it as a capture in <code>&lt;default&gt;\Inbox</code> instead, after reading the guide and Meta's Inboxes rules; a vault session files it later.</li>
+<li>Open the folder only to file there, or when the owner asks.</li>
+</ul>
+<p class="small">The default's guide isn't loaded: nothing from it enters the session until something is filed.</p>
+</section>
+<section>
+<h2>Where the value comes from</h2>
+<div class="ly top"><span class="wins">wins</span><span class="who">Folder</span><code>.claude/settings.local.json</code>
+<div class="v"><code>""</code> turns the default off here; another path picks that folder.</div></div>
+<div class="ly"><span class="who">User</span><code>~/.claude/settings.json</code>
+<div class="v"><code>"VAULT_DEFAULT_DIR": "D:/vault/Personal"</code> <span class="small">(sample)</span><br><code>"VAULT_DEFAULT_FILING": "inbox"</code> <span class="small">(optional: queue in the Inbox)</span></div></div>
+<p class="small" style="margin-top:10px">Settings layer, so the folder's value beats the user one. Use an absolute path.</p>
+</section>
+</div>
+</div></main>
+
+<hr>
+
+<article class="band"><div class="wrap prose">
+<h2>Four checks, and the first one that fails ends it</h2>
+<p>When a session starts, the hook runs four checks in a fixed order and stops at the first that fails. <code>VAULT_DEFAULT_DIR</code> must hold more than blanks<sup><a href="#fn-dv-79">1</a></sup>. The session's folder, which Claude Code passes as <code>cwd</code>, must exist<sup><a href="#fn-dv-69">2</a></sup>. Nothing may map that folder<sup><a href="#fn-dv-38">3</a></sup>. Last, <code>VAULT_DEFAULT_DIR</code> must name a folder that exists<sup><a href="#fn-dv-86">4</a></sup>. Only when all four pass does the hook print anything: one block of context for the session<sup><a href="#fn-dv-49">5</a></sup>.</p>
+<p>A failed check prints nothing, and so does any error along the way. The hook always exits 0, so a broken install never keeps a session from starting<sup><a href="#fn-dv-92">6</a></sup>. A machine that hasn't set the variable stops at the first check, after reading one value.</p>
+<p>The hook reads its input as UTF-8 rather than the Windows code page, so a session folder with non-ASCII letters in its path is still found. If the input carries no <code>cwd</code>, the hook uses its own working folder<sup><a href="#fn-dv-69">2</a></sup>.</p>
+
+<h2>A guide, a repository or a vault maps a folder</h2>
+<p>Starting at the session's folder and climbing through every parent to the root, the hook looks for three markers at each level<sup><a href="#fn-dv-38">3</a></sup>. One marker at any level is enough.</p>
+<table class="mt">
+<thead><tr><th>Marker</th><th>Looks for</th><th>Why it counts</th></tr></thead>
+<tbody>
+<tr><td data-l="Marker">Guide</td><td data-l="Looks for"><code>CLAUDE.md</code>, <code>CLAUDE.local.md</code> or <code>.claude/CLAUDE.md</code></td><td data-l="Why">A guide is how a folder maps a vault<sup><a href="#fn-rm-sits">7</a></sup></td></tr>
+<tr><td data-l="Marker">Repository</td><td data-l="Looks for"><code>.git</code></td><td data-l="Why">A repository keeps its own folders, even with no guide<sup><a href="#fn-rm-sits">7</a></sup></td></tr>
+<tr><td data-l="Marker">Vault</td><td data-l="Looks for"><code>Meta/CLAUDE.md</code></td><td data-l="Why">The folder is already inside a vault<sup><a href="#fn-rm-sits">7</a></sup></td></tr>
+</tbody>
+</table>
+<p>Your own memory file is the one guide that doesn't count. Every session loads it, so it maps nothing; and because it sits at <code>~/.claude/CLAUDE.md</code>, counting it would make every folder under your home folder look mapped. The hook looks for it under <code>CLAUDE_CONFIG_DIR</code> when that is set, else under <code>~/.claude</code><sup><a href="#fn-dv-25">8</a></sup>.</p>
+
+<h2>When it's silent, the folder's own mapping decides</h2>
+<p>The hook only ever adds the default; it never takes a mapping away. When it stays silent, a session gets its vault storage as it would without the plugin, in the order the README's chart shows<sup><a href="#fn-rm-sits">7</a></sup>. A folder with a guide follows the guide: a vault whose modules <code>vault_setup.py mount</code> imported into its <code>CLAUDE.local.md</code><sup><a href="#fn-vp-mount">9</a></sup>, or the project's own rules. A repository keeps its notes in its own folders, and a folder inside a vault belongs to that vault. A folder that nothing maps, with no usable default, has no vault storage: the session runs as usual, and nothing is set aside for a vault session to file.</p>
+<p>So opting a folder out with <code>""</code> turns off only the default. A folder that a guide, repository or vault maps keeps that mapping<sup><a href="#fn-rm-opt">10</a></sup>.</p>
+
+<h2>The default is named, never loaded</h2>
+<p>The hook adds a paragraph of context, not the default's guide<sup><a href="#fn-dv-49">5</a></sup>. It says that no vault maps the folder and gives the default folder's path. When the owner wants something from the session kept, it asks Claude to file it there as a session in that vault would: read the default's <code>CLAUDE.md</code> first, and the shared rules in <code>Meta/CLAUDE.md</code> when Meta sits in the folder above the default, and follow them. Claude should open the folder only to file there or when the owner asks.</p>
+<p>With <code>VAULT_DEFAULT_FILING</code> set to <code>inbox</code>, it asks instead for a capture in the default's <code>Inbox</code> folder, created if needed, after reading the guide and Meta's Inboxes rules; a vault session files it later. Any other value, or none, files by the guide<sup><a href="#fn-rm-inbox">11</a></sup>.</p>
+<p>So nothing from the default folder enters a session until something is filed there<sup><a href="#fn-rm-sits">7</a></sup>.</p>
+
+<h2>A folder's own settings pick or refuse the default</h2>
+<p><code>VAULT_DEFAULT_DIR</code> is an <code>env</code> value in Claude Code settings. Set it once in your user settings. A folder overrides it in its <code>.claude/settings.local.json</code>: <code>""</code> for no default there, or another folder to use that one instead. Settings layer, so the folder's value wins<sup><a href="#fn-rm-opt">10</a></sup>. <code>VAULT_DEFAULT_FILING</code> layers the same way, so one folder can queue in the Inbox while the rest file by the guide.</p>
+<p>Other settings don't map a folder. <code>additionalDirectories</code> grants access to folders and <code>env.VAULT_ROOT_DIR</code> tells the <code>vault</code> plugin's scripts which vault to use, but the hook checks neither, so a folder with settings and no guide still gets the default<sup><a href="#fn-rm-sits">7</a></sup>.</p>
+<p>Give an absolute path, written without spaces around it. The hook uses the value as written, so it doesn't expand <code>~</code><sup><a href="#fn-dv-86">4</a></sup>. It trims spaces only to check that the value isn't blank, and uses the value untrimmed after that<sup><a href="#fn-dv-79">1</a></sup>.</p>
+
+<h2>Four cases that may surprise</h2>
+<ul>
+<li>A repository at your home folder maps every session under it, so none of them gets the default<sup><a href="#fn-dv-38">3</a></sup>.</li>
+<li>A Meta module cloned on its own makes the folder above it look like a vault, because that folder now holds <code>Meta/CLAUDE.md</code><sup><a href="#fn-dv-38">3</a></sup>.</li>
+<li>A session whose folder no longer exists gets nothing<sup><a href="#fn-dv-69">2</a></sup>.</li>
+<li>A default one level down in a vault, as in <code>&lt;vault&gt;/&lt;owner&gt;/Personal</code>, has no <code>Meta/CLAUDE.md</code> in the folder above it, so the context leaves out the pointer to Meta's rules<sup><a href="#fn-dv-49">5</a></sup>.</li>
+</ul>
+<p class="small">Turning the plugin on, with the <code>env</code> value and the install commands, is in the README's <em>Turn it on</em> section<sup><a href="#fn-rm-on">12</a></sup>.</p>
+
+<section class="fn" aria-label="Footnotes"><ol>
+<li id="fn-dv-79"><code>Meta/vault-default/scripts/default_vault.py</code>, lines 79–81 and 86: a blank value ends the hook; the value is checked trimmed and used as written.</li>
+<li id="fn-dv-69"><code>default_vault.py</code>, lines 69–74 and 82–85: the folder is the input's <code>cwd</code>, read as UTF-8, else the hook's working folder; a missing folder ends the hook.</li>
+<li id="fn-dv-38"><code>default_vault.py</code>, lines 22 and 38–46: the three guide names, and the walk through the folder and every parent.</li>
+<li id="fn-dv-86"><code>default_vault.py</code>, lines 86–88: no <code>~</code> expansion; a default that isn't a folder ends the hook.</li>
+<li id="fn-dv-49"><code>default_vault.py</code>, lines 49–67 and 89: the context text in both filing modes, and the pointer to Meta's rules.</li>
+<li id="fn-dv-92"><code>default_vault.py</code>, lines 11–13 and 92–94: on any error, nothing printed and exit 0.</li>
+<li id="fn-rm-sits"><code>Meta/vault-default/README.md</code>, <em>Where it sits in vault selection</em>, lines 7–26: the order a session takes its vault storage in, why each step counts, and why settings alone map nothing.</li>
+<li id="fn-dv-25"><code>default_vault.py</code>, lines 25–28 and 42: the user's memory file, skipped as a guide.</li>
+<li id="fn-vp-mount"><code>Meta/vault-plugin/README.md</code>, <em>Let an agent or project read modules</em>, lines 34–46: what <code>mount</code> writes.</li>
+<li id="fn-rm-opt"><code>vault-default/README.md</code>, line 49: opting a folder out, or picking another default.</li>
+<li id="fn-rm-inbox"><code>vault-default/README.md</code>, <em>Queue captures in the Inbox instead</em>, lines 41–46: the filing option.</li>
+<li id="fn-rm-on"><code>vault-default/README.md</code>, lines 28–39: turning the plugin on.</li>
+</ol></section>
+</div></article>
+
+<script>
+{
+const LV=['D:\\art\\poster\\out','D:\\art\\poster','D:\\art','D:\\'];
+const MK=[['guide','Guide','A guide','so the guide decides: the vault it names, or the project\u2019s own rules'],['git','.git','A .git','so notes stay in the repository\u2019s own folders'],['vault','Vault','Meta/CLAUDE.md','so notes go to that vault']];
+const DEF='D:\\vault\\Personal';
+const ST=[
+ {t:'Session starts',s:'the SessionStart hook runs',n:'hook runs'},
+ {t:'Default set?',s:'VAULT_DEFAULT_DIR isn\u2019t blank',n:'env not blank',x:'blank'},
+ {t:'Folder exists?',s:'the session\u2019s cwd is a folder',n:'cwd is a folder',x:'missing'},
+ {t:'Nothing maps it?',s:'no guide, .git or vault, here or up',n:'none here or up',x:'mapped'},
+ {t:'Default exists?',s:'VAULT_DEFAULT_DIR is a folder',n:'it is a folder',x:'missing'},
+ {t:'Default named',s:'its path goes into context',n:'added as context'}
+];
+const PRE={loose:[1,1,1,[]],repo:[1,1,1,['2-git']],guide:[1,1,1,['0-guide']],opt:[0,1,1,[]]};
+const S={env:true,dir:true,def:true,inb:false,m:new Set()};
+const $=id=>document.getElementById(id);
+const svg=$('flow'),fig=svg.parentElement,lad=$('lad'),ver=$('ver');
+let timer=0;
+const mapped=()=>{for(let i=0;i<LV.length;i++)for(const k of MK)if(S.m.has(i+'-'+k[0]))return[i,k];return null};
+const stop=()=>!S.env?1:!S.dir?2:mapped()?3:!S.def?4:5;
+const ln=(a,b,c,d,on)=>`<line class="ln${on?' on':''}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+const ah=(x,y,on)=>`<path class="ah${on?' on':''}" d="M${x-6} ${y-9}L${x+6} ${y-9}L${x} ${y}Z"/>`;
+const box=(x,y,w,h,on,fill,t,s)=>`<g class="b${on?' on':''}${fill?' fill':''}"><rect x="${x+1}" y="${y}" width="${w-2}" height="${h}" rx="5"/><text class="t" x="${x+13}" y="${y+24}">${t}</text><text class="s" x="${x+13}" y="${y+44}">${s}</text></g>`;
+function draw(){
+ const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+ const nar=W<440,sw=Math.round(Math.min(160,Math.max(112,W*.28))),bw=Math.round(Math.min(330,W-sw-(nar?44:100)));
+ const rx=W-sw/2,rh=58,top=2,gap=(H-2*top-6*rh)/5,y=i=>top+i*(rh+gap),cx=Math.round(bw/2),k=stop();
+ let o=ln(rx,y(1)+rh/2,rx,y(5)-9,false);
+ if(k<5)o+=ln(rx,y(k)+rh/2,rx,y(5)-9,true);
+ o+=ah(rx,y(5)-1,k<5);
+ for(let i=0;i<5;i++){const on=i<k,a=y(i)+rh,b=y(i+1)-1;o+=ln(cx,a,cx,b-8,on)+ah(cx,b,on);if(i)o+=`<text class="lbl${on?' on':''}" x="${cx+10}" y="${(a+b)/2+4}">yes</text>`}
+ for(let i=1;i<5;i++){const on=i===k,m=y(i)+rh/2;o+=ln(bw,m,rx,m,on)+`<circle class="dot${on?' on':''}" cx="${rx}" cy="${m}" r="4"/><text class="lbl${on?' on':''}" x="${bw+10}" y="${m-8}">no \u00b7 ${ST[i].x}</text>`}
+ ST.forEach((s,i)=>{o+=box(0,y(i),bw,rh,i<=k,i===5&&k===5,s.t,nar?s.n:s.s)});
+ o+=box(W-sw,y(5),sw,rh,k<5,false,'Silent',nar?'no output':'its mapping decides');
+ svg.innerHTML=o;
+ svg.setAttribute('aria-label','Decision flow of the hook\u2019s four checks. For the case set in Try a folder, the hook '+(k===5?'names the default.':'stops at check '+k+' and stays silent.'));
+}
+lad.innerHTML=LV.map((p,i)=>`<tr><th scope="row"><code>${p}</code>${i?'':'<span class="here">session folder</span>'}</th>${MK.map(([k,n])=>`<td><button type="button" class="mk" data-id="${i}-${k}" aria-pressed="false" aria-label="${n} in ${p}"><span></span></button></td>`).join('')}</tr>`).join('');
+const same=p=>{const[e,d,f,m]=PRE[p];return S.env===!!e&&S.dir===!!d&&S.def===!!f&&S.m.size===m.length&&m.every(x=>S.m.has(x))};
+function update(anim){
+ $('env').checked=S.env;$('dir').checked=S.dir;$('def').checked=S.def;$('inb').checked=S.inb;
+ for(const b of lad.querySelectorAll('.mk'))b.setAttribute('aria-pressed',S.m.has(b.dataset.id));
+ for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',same(b.dataset.p));
+ $('try').classList.toggle('dim',!S.dir);
+ const k=stop(),m=mapped();
+ const by=m?` ${m[1][2]} in ${LV[m[0]]} maps the folder, ${m[1][3]}.`:' Nothing maps the folder either, so it has no vault storage.';
+ const rest=k===1?'VAULT_DEFAULT_DIR is blank, so the hook stops at the first check.'+by:k===2?'The session folder doesn\u2019t exist, so there is nothing to map.':k===3?by.slice(1):k===4?'VAULT_DEFAULT_DIR names no existing folder, and nothing maps this one, so it has no vault storage.':S.inb?`Claude is told to queue captures in ${DEF}\\Inbox for a vault session to file.`:`Claude is told to file there by ${DEF}\\CLAUDE.md, as a session in that vault would.`;
+ ver.className='ver '+(k===5?'yes':'no');
+ ver.firstChild.textContent=k===5?'Default named.':'Silent.';
+ ver.lastChild.textContent=' '+rest;
+ if(anim){svg.classList.remove('go');void svg.getBoundingClientRect();svg.classList.add('go');clearTimeout(timer);timer=setTimeout(()=>svg.classList.remove('go'),700)}
+ draw();
+}
+document.addEventListener('click',e=>{
+ const mk=e.target.closest('.mk');
+ if(mk){const id=mk.dataset.id;if(S.m.has(id))S.m.delete(id);else S.m.add(id);update(true);return}
+ const p=e.target.closest('[data-p]');
+ if(p){const[a,b,c,m]=PRE[p.dataset.p];S.env=!!a;S.dir=!!b;S.def=!!c;S.m=new Set(m);update(true)}
+});
+for(const k of ['env','dir','def','inb'])$(k).addEventListener('change',e=>{S[k]=e.target.checked;update(true)});
+const ro=new ResizeObserver(()=>draw());
+ro.observe(fig);
+update(false);
+}
+</script>
+</body>
+</html>

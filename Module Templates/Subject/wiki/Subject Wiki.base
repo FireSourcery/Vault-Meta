@@ -1,0 +1,89 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder(this.file.folder)
+    - type != "index"
+    - type != "dashboard"
+properties:
+  description:
+    displayName: Description
+  created:
+    displayName: Added
+views:
+  - type: table
+    name: Recently added
+    order:
+      - file.name
+      - type
+      - description
+      - created
+    sort:
+      - property: created
+        direction: DESC
+    limit: 30
+  - type: table
+    name: Practice
+    filters:
+      and:
+        - type == "source"
+        - file.inFolder(this.file.folder + "/sources/Practice")
+    order:
+      - file.name
+      - description
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Lessons and readings
+    filters:
+      and:
+        - type == "source"
+        - '!file.inFolder(this.file.folder + "/sources/Practice")'
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - description
+      - created
+  - type: table
+    name: Techniques and skills
+    filters:
+      and:
+        - type == "concept"
+    order:
+      - file.name
+      - description
+      - built_from
+  - type: table
+    name: Teachers, gear and materials
+    filters:
+      and:
+        - type == "person" || type == "organization" || type == "tool" || type == "product" || type == "channel"
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - description
+  - type: table
+    name: Overview and analyses
+    filters:
+      and:
+        - type == "synthesis" || type == "analysis"
+    groupBy:
+      property: type
+      direction: DESC
+    order:
+      - file.name
+      - description
+      - created
+  - type: table
+    name: No description
+    filters:
+      and:
+        - description.isEmpty()
+    order:
+      - file.name
+      - type
+      - file.folder

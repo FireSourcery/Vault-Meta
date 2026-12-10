@@ -1,0 +1,69 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder(this.file.folder + "/wiki")
+    - type != "index"
+    - type != "dashboard"
+properties:
+  description:
+    displayName: Description
+  created:
+    displayName: Added
+views:
+  - type: table
+    name: Products
+    filters:
+      and:
+        - type == "product"
+    order:
+      - file.name
+      - description
+      - created
+  - type: table
+    name: Customers, distributors and competitors
+    filters:
+      and:
+        - type == "organization"
+    groupBy:
+      property: role
+      direction: ASC
+    order:
+      - file.name
+      - description
+  - type: table
+    name: Spreadsheets and documents
+    filters:
+      and:
+        - type == "source"
+    order:
+      - file.name
+      - description
+      - created
+  - type: table
+    name: Positioning and messaging
+    filters:
+      and:
+        - type == "concept"
+    order:
+      - file.name
+      - description
+  - type: table
+    name: Overviews and analyses
+    filters:
+      and:
+        - type == "synthesis" || type == "analysis"
+    order:
+      - file.name
+      - description
+      - created
+  - type: table
+    name: Recently added
+    order:
+      - file.name
+      - type
+      - description
+      - created
+    sort:
+      - property: created
+        direction: DESC
+    limit: 30

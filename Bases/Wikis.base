@@ -1,0 +1,94 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.path.contains("wiki/")
+    - type != "index"
+    - type != "dashboard"
+formulas:
+  wiki: file.folder.split("/wiki").slice(0, 1).join("")
+properties:
+  description:
+    displayName: Description
+  created:
+    displayName: Added
+  domain:
+    displayName: Domains
+  formula.wiki:
+    displayName: Wiki
+views:
+  - type: table
+    name: Recently added
+    order:
+      - file.name
+      - formula.wiki
+      - type
+      - description
+      - created
+    sort:
+      - property: created
+        direction: DESC
+    limit: 50
+  - type: table
+    name: Sources
+    filters:
+      and:
+        - type == "source"
+    groupBy:
+      property: formula.wiki
+      direction: ASC
+    order:
+      - file.name
+      - description
+      - domain
+      - created
+  - type: table
+    name: Entities
+    filters:
+      and:
+        - type == "person" || type == "organization" || type == "tool" || type == "product" || type == "channel"
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - formula.wiki
+      - description
+      - domain
+      - created
+  - type: table
+    name: Concepts
+    filters:
+      and:
+        - type == "concept"
+    groupBy:
+      property: formula.wiki
+      direction: ASC
+    order:
+      - file.name
+      - description
+      - domain
+      - created
+  - type: table
+    name: Synthesis and analyses
+    filters:
+      and:
+        - type == "synthesis" || type == "analysis"
+    groupBy:
+      property: type
+      direction: DESC
+    order:
+      - file.name
+      - formula.wiki
+      - description
+      - domain
+      - created
+  - type: table
+    name: No description
+    filters:
+      and:
+        - description.isEmpty()
+    order:
+      - file.name
+      - formula.wiki
+      - type
+      - file.folder

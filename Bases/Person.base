@@ -1,0 +1,58 @@
+filters:
+  and:
+    - file.ext == "md"
+    - note.type == "person"
+    - not:
+        - file.basename.endsWith(".template")
+formulas:
+  days_since_update: if(updated, (today() - date(updated)).days, "")
+properties:
+  formula.days_since_update:
+    displayName: Stale (days)
+  role:
+    displayName: Role
+  company:
+    displayName: Company
+  tags:
+    displayName: Tags
+  domain:
+    displayName: Domains
+views:
+  - type: table
+    name: All
+    order:
+      - file.basename
+      - role
+      - company
+      - domain
+      - tags
+      - updated
+      - formula.days_since_update
+    sort:
+      - property: tags
+        direction: DESC
+    columnSize:
+      file.basename: 180
+      role: 150
+      company: 150
+  - type: table
+    name: People I know
+    filters:
+      and:
+        - not:
+            - file.path.contains("wiki/")
+    order:
+      - file.basename
+      - role
+      - company
+      - updated
+      - formula.days_since_update
+  - type: table
+    name: From sources
+    filters:
+      and:
+        - file.path.contains("wiki/")
+    order:
+      - file.basename
+      - domain
+      - formula.days_since_update

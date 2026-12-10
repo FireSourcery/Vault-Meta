@@ -1,0 +1,81 @@
+---
+type: note
+created: 2026-11-28
+domain:
+  - "[[AI.domain]]"
+tags:
+  - claude-rules
+created_by: claude
+---
+
+# Classes and Templates
+
+An **object type** is one kind of note made of properties: a person, a project, a meeting, an account. Each object type is three files, paired by name. The class and the template both hold its schema and can be derived from each other; the Base shows every note of the type. Templates still work with Fileclass off.
+
+| File | Holds |
+|---|---|
+| `Meta/Templates/<Name>.template.md` | An empty note of the type: its properties in order, and its body |
+| `Meta/Classes/<Name>.class.md` | The type's fields, for the Fileclass plugin, and a page that shows the type's Base |
+| `Meta/Bases/<Name>.base` | A table of every note of the type |
+
+Object types now: Account, Entity, Idea, Meeting, Person, Project, Todo List, Zettel. [[Media.class]] is a parent class with no notes of its own; each kind of media gets a child class with its own template and Base.
+
+## Templates
+- Every template is named `<Name>.template.md`, object type or not (`Daily Note.template.md`, `Weekly Review.template.md`). The suffix marks a template wherever it sits, so a Base or `/tidy` can leave templates out by name rather than by folder.
+- Templater templates take a name that says what they do (`Meeting Wizard.template.md`), so they don't share a name with the plain template.
+- Rename a template through Obsidian, so links and Notebook Navigator's folder templates follow. Text paths, and the core Daily notes setting, don't follow.
+
+## Classes
+- Each class is one Markdown note in `Meta/Classes/`, named `<Name>.class.md`. The class's name is its file name without `.md`, so `Meta/Classes/Person.class.md` is the class `Person.class`. Classes for domain-folder notes live there too, because Fileclass reads a single folder.
+- Frontmatter: first the vault's properties (`type: class`, `tags: [class]`, `created_by`), then the Fileclass keys:
+  - `icon`: a Lucide icon name.
+  - `version: "2.0"`
+  - `baseFile`: the type's Base, `Meta/Bases/<Name>.base`.
+  - `extends` and `excludes`, for a class that inherits another's fields ([[Idea.class]] extends [[Project.class]]).
+  - `newNotes`: the folder new notes go to, and their template.
+  - `fieldsOrder`: the field names, in order.
+  - `fields`: each field has a `name`, an `id` (6 letters or digits, unique within the class), a `type`, `options` and `path: ""`.
+- Body, as `Meta/Classes/Class.template.md` lays it out: a line or two for me, saying what the class covers and linking its template; `## Fields`, only for what a field holds when its name doesn't say, never its type or options; then the Base under `## Every <name>`, so the class note is also the type's index page. Fileclass ignores the body.
+- The frontmatter is the schema's only copy. Keep comments out of it: Fileclass rewrites it when a field is edited, and comments are lost. Why: [[Object Notes]].
+
+## Bases
+- An object type's Base is `Meta/Bases/<Name>.base`, named like its class in the singular.
+- It finds the type's notes by `type` (or `fileClass`), and leaves templates out by name: `not: file.basename.endsWith(".template")`. Never by folder.
+- Its columns follow the class's `fieldsOrder`, and further views can group or filter by any field.
+
+## Binding
+- A note binds to its class with `fileClass: <Name>.class`, as plain text. Fileclass doesn't read a link there, so `fileClass: "[[Person.class]]"` wouldn't bind. `type` still says what the note is, but it doesn't bind the note.
+- A template carries `fileClass:` right after `type:`, like any note of its class, so every note made from it starts out bound.
+
+## Deriving
+Fields derive both ways. The body belongs to the template alone.
+- **Template → class:** every property in the template becomes a field, except the standard ones (`type`, `created`, `tags`, `created_by`, `aliases`, `fileClass`). Each field's type comes from the property's type in Obsidian, or otherwise from how the vault uses the property:
+
+  | Property holds | Field type |
+  |---|---|
+  | Text | `Input` |
+  | One of a few values | `Select` |
+  | A list | `Multi` |
+  | Links | `File` or `MultiFile` |
+  | A date | `Date`; with a time, `DateTime` |
+  | A number | `Number` |
+  | A checkbox | `Boolean` |
+
+- **Class → template:** the standard properties, with `fileClass: <Name>.class` after `type`, then each field left empty, in `fieldsOrder` order.
+- **Class → Base:** a table with the class's fields as columns.
+- Change a template only when I ask. When a class's fields change, update its template and Base in the same pass, and the other way round. Then tell me which notes Fileclass's "insert missing fields across a class" or "Save and migrate…" would change.
+
+## Title headings
+A template's level 1 heading decides whether its notes have one, and each template is decided on its own.
+
+| Notes that are… | Heading | For example |
+|---|---|---|
+| **Objects**: records mostly made of properties | None. The file name is the title, and Obsidian's inline title shows it. | Entity, Person, Meeting, Zettel, Todo List |
+| **Articles**: read as a piece of writing | `# {{title}}`, or a heading of their own such as a date | Concept, Synthesis, Analysis, Textbook Chapter, Weekly Review |
+| Carrying a `title` property | None. The property is the title. | |
+| Pieces in `Content/Publish/` | Kept, as the published piece has it | |
+
+> [!question] Open
+> - **One property for the type.** `type`, the template and `fileClass` all name a note's kind. Unify them into a single property once Fileclass can bind through it.
+> - Type suffixes on ordinary notes, such as `Jane Doe.person.md`. They would help keep file names unique.
+> - Fileclass's "classes folder" setting still names `Classes/`; it has to name `Meta/Classes/`. Check that it keeps the vault's properties in a class note, and give `domain` a source of links, such as a Base view of the domain hubs.

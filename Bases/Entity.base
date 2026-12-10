@@ -1,0 +1,35 @@
+filters:
+  and:
+    - file.path.contains("wiki/")
+    - file.ext == "md"
+    - type == "person" || type == "organization" || type == "tool" || type == "product" || type == "channel"
+formulas:
+  days_since_update: (now() - file.mtime).days
+properties:
+  formula.days_since_update:
+    displayName: Days since update
+  domain:
+    displayName: Domains
+  url:
+    displayName: URL
+views:
+  - type: table
+    name: All
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - domain
+      - url
+      - formula.days_since_update
+  - type: table
+    name: Needs a domain
+    filters:
+      or:
+        - "!domain"
+        - list(domain).isEmpty()
+    order:
+      - file.name
+      - type

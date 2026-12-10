@@ -1,0 +1,78 @@
+---
+type: class
+tags:
+  - class
+created_by: claude
+icon: calendar-clock
+version: "2.0"
+baseFile: Meta/Bases/Meeting.base
+newNotes:
+  - name: Meeting
+    folder: Inbox
+    template: Meta/Templates/Meeting.template.md
+fieldsOrder:
+  - kind
+  - scheduled
+  - timeEstimate
+  - status
+  - priority
+  - projects
+  - attendees
+  - contexts
+  - reviewed
+fields:
+  - name: kind
+    id: t9f5gk
+    type: Input
+    options: {}
+    path: ""
+  - name: scheduled
+    id: rvmzfq
+    type: DateTime
+    options: {}
+    path: ""
+  - name: timeEstimate
+    id: hy5gqe
+    type: Number
+    options: {}
+    path: ""
+  - name: status
+    id: vkqhcv
+    type: Input
+    options: {}
+    path: ""
+  - name: priority
+    id: u2a9q8
+    type: Input
+    options: {}
+    path: ""
+  - name: projects
+    id: guaft8
+    type: MultiFile
+    options: {}
+    path: ""
+  - name: attendees
+    id: 6nehxp
+    type: MultiFile
+    options: {}
+    path: ""
+  - name: contexts
+    id: m4p817
+    type: Multi
+    options: {}
+    path: ""
+  - name: reviewed
+    id: b4hgcl
+    type: Boolean
+    options: {}
+    path: ""
+---
+
+# Meeting.class
+
+The fields of a meeting: when it is, who comes, which projects it serves, and whether its notes have been reviewed. The fields match TaskNotes' own, so TaskNotes can show meetings with tasks. Its template is [[Meeting.template|Meeting]]; [[Meeting Wizard.template|Meeting Wizard]] is the Templater version that names the note `YYYY-MM-DD Title`. New meetings start in `Inbox/`.
+
+## Every meeting
+![[Meeting.base]]
+
+Fileclass ignores this text. How classes, templates and Bases fit together: [[Classes and Templates]].

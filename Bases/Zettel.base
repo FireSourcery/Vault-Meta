@@ -1,0 +1,80 @@
+filters:
+  and:
+    - file.ext == "md"
+    - type == "zettel"
+    - not:
+        - file.basename.endsWith(".template")
+        - file.inFolder(".trash")
+formulas:
+  linked_from: file.backlinks.length
+properties:
+  file.name:
+    displayName: Zettel
+  author:
+    displayName: Author
+  topics:
+    displayName: Topics
+  builds_on:
+    displayName: Builds on
+  sources:
+    displayName: Sources
+  created:
+    displayName: Created
+  formula.linked_from:
+    displayName: Linked from
+views:
+  - type: table
+    name: All zettels
+    order:
+      - file.name
+      - author
+      - topics
+      - builds_on
+      - formula.linked_from
+      - created
+    sort:
+      - property: created
+        direction: DESC
+    columnSize:
+      file.name: 368
+  - type: table
+    name: To tend
+    filters:
+      or:
+        - file.name.startsWith("Untitled")
+        - and:
+            - topics.isEmpty()
+            - builds_on.isEmpty()
+            - file.backlinks.isEmpty()
+    order:
+      - file.name
+      - author
+      - created
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: By topic
+    groupBy:
+      property: topics
+      direction: ASC
+    order:
+      - file.name
+      - builds_on
+      - author
+      - created
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: By author
+    groupBy:
+      property: author
+      direction: ASC
+    order:
+      - file.name
+      - topics
+      - created
+    sort:
+      - property: created
+        direction: DESC

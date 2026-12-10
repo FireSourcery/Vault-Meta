@@ -1,0 +1,9 @@
+{
+  "name": "vault-default",
+  "version": "1.0.0",
+  "description": "A default vault folder for sessions that no guide, repository or vault maps: names VAULT_DEFAULT_DIR at session start",
+  "author": {
+    "name": "FireSourcery"
+  },
+  "defaultEnabled": false
+}

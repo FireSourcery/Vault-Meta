@@ -1,0 +1,16 @@
+{
+  "newFileLocation": "current",
+  "newFileFolderPath": "Inbox",
+  "attachmentFolderPath": "./Attachments",
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "alwaysUpdateLinks": true,
+  "readableLineLength": true,
+  "promptDelete": true,
+  "trashOption": "system",
+  "showUnsupportedFiles": true,
+  "propertiesInDocument": "visible",
+  "settingsPopoutWindow": true,
+  "showLineNumber": false,
+  "showInlineTitle": true
+}

@@ -1,0 +1,23 @@
+filters:
+  and:
+    - type == "prompt"
+    - file.ext == "md"
+    - not:
+        - file.basename.endsWith(".template")
+views:
+  - type: table
+    name: By status
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - model
+      - file.folder
+      - file.mtime
+    columnSize:
+      file.name: 135
+      note.status: 100
+      note.model: 165
+      file.folder: 206

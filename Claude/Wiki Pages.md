@@ -1,0 +1,95 @@
+---
+type: note
+created: 2026-11-21
+domain:
+  - "[[AI.domain]]"
+tags:
+  - claude-rules
+created_by: claude
+---
+
+# Wiki Pages
+
+Part of [[CLAUDE]]. Read it before writing or editing a wiki page (source summary, entity, concept, synthesis or analysis), and follow it as you follow CLAUDE.md. Which folder a page goes in is under Domains in CLAUDE.md, with the details in [[Domain Folders]].
+
+## Kinds of page
+- Entities (`wiki/entities/`, or a domain folder's `wiki/entities/`): one page per specific named thing from the sources, from `Meta/Templates/Entity.template.md`. `type` says which kind: `person`, `organization`, `tool` (software, languages, libraries), `product` (hardware and other products) or `channel` (YouTube channel, blog, podcast, newsletter).
+- Create an entity page only when the entity is central to a source or appears in two or more. Otherwise mention it in plain text.
+- Concepts (`wiki/concepts/`, or a domain folder's `wiki/concepts/`): ideas, methods and topics. Concept pages link to the entities they involve.
+- Synthesis: one overview per domain, `<Domain> overview.md` from `Meta/Templates/Synthesis.template.md`. It goes in the domain folder's `wiki/`, or in `wiki/synthesis/` for a domain without a folder.
+- Analyses (`wiki/analyses/`, or a domain folder's `wiki/analyses/`): your derived work, `type: analysis`, from `Meta/Templates/Analysis.template.md`.
+- People I know live in `People/` (`type: person`, from `Meta/Templates/Person.template.md`). Public figures from sources go in an entities folder with `type: person`. `Meta/Bases/Person.base` shows both.
+
+## Page layout
+| Kind of page                 | Layers                                       | Footnote citations, connections as properties |
+| ---------------------------- | -------------------------------------------- | --------------------------------------------- |
+| Concept, synthesis, analysis | Two                                          | ✓                                             |
+| Entity                       | One: mostly short facts                      | ✓                                             |
+| Source                       | Whatever structure best captures that source | Its own citation style                        ||
+
+Concept, synthesis and analysis pages have two layers, split by the page's only `---`.
+
+| Layer                       | Holds                                                                                                                                                                            |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Visual** (top)            | The one-sentence callout (an analysis: its Answer), then the page's content in whatever visual form fits it best: diagrams, drawings, tables, math, charts. Any form you can make. |
+| **Prose** (below the `---`) | The explanation in full sentences, with the depth a visual leaves out: the reasoning, the caveats, who argues what. `[!question]` callouts for disagreements go here.             |
+
+- The visual layer is an addition, never a replacement: the prose stays complete on its own. The visual layer shows what the sources say. It may redraw or rearrange a cited result, but adds no claim of its own. In an analysis, it may show the analysis's own reasoning, marked as the prose marks it.
+- An analysis keeps its sections (Inputs, What the inputs say, What follows…) below the rule.
+- Use no other `---` in the body, so the Slides plugin shows the page as two pages.
+- A possible error noticed while editing a page (a slip, a sum that doesn't add up, a claim without a source) goes in a `> [!question] Claude's note: …` callout right after the block where it occurs. The text it questions stays as it is.
+- A concept page with too little prose to picture, such as a topic hub that lists saves, keeps only its callout above the rule. Its card shows a save's thumbnail.
+- Entity pages stay one layer. A kind of entity that would gain from a visual, such as a timeline, is decided when it comes up.
+- **Citations are footnotes** on concept, entity, synthesis and analysis pages, in every layer: `[^smith-13]` after the claim, and `[^smith-13]: [[<source page>#<section>|Smith pp. 13–16]]` at the end of the page. Name a footnote after its source and page, and reuse it for the same citation. A footnote's text names its source as well as the page ("Smith p. 185", not "p. 185"); a PDF cited directly takes the name set for it under `pdf_authors` in `Meta/Claude/Wiki Layout/wiki-layout.toml`.
+- **Connections are properties**, not a section: `related` and `contrasts_with` list links, and textbook pages add `used_by` or `built_from` ([[Textbooks and Technical Sources]]). What you'd query is a property, and what you'd read is the body: when a connection carries a reason, the reason goes in the prose. A connection with no page is plain text in the list.
+- No `## Sources` section: the `sources` property and the footnotes cover it.
+- **A `cover` property** names the page's picture for Gallery cards. On a two-layer page it is the visual layer's key figure, an SVG in the wiki's `figures/` folder (`wiki/figures/`, `<Domain>/wiki/figures/`), named for what it shows and unique across the vault. It comes one of two ways, so there is always one copy:
+  - **Mermaid first.** A diagram Mermaid can draw (flows, loops, trees, graphs, state machines, timelines) stays Mermaid: its source is easier to edit. Draw an SVG only for what Mermaid draws badly: geometry, vectors, waveforms, plots, circuits, grids.
+  - **Drawn:** an SVG file with explicit colors, embedded in the visual layer (`![[Name.svg|420]]`). The file is the original. It is drawn on white, and `Meta/Claude/Wiki Layout/scripts/theme_figures.py` makes it transparent and adds the dark-mode rule.
+  - **Mermaid:** the Mermaid block after a `%% cover %%` line, or else the first Mermaid block in the visual layer, is the original. `Meta/Claude/Wiki Layout/scripts/render_covers.js`, run through the Obsidian CLI, renders it to the SVG named in `cover`. Run it again after a diagram changes; it also reports Mermaid blocks that fail to render.
+  - A figure file holds no theme colors. Its only dark-mode rule is generic: invert brightness and keep hues. It follows the system's light/dark setting, because an image can't see Obsidian's. The CSS snippet `Wiki Figures` flips figures once more when Obsidian's theme differs from the system's, so they follow Obsidian. Theme-matched colors, if wanted later, go in that snippet, not in the files.
+- On entity pages `cover` stays empty until a picture is chosen for that kind of entity.
+- Source pages take whatever structure best captures their source, and keep their own way of citing it, such as a textbook chapter's links to PDF pages ([[Textbooks and Technical Sources]]).
+- How to draw a visual layer and its cover, and check them: [[Visual Layers]].
+
+## Where source pages go
+- A source page sits in `wiki/sources/`, or a domain folder's `wiki/sources/`, at the same folder path as the `raw/` folder it was ingested from. `raw/Blogs/Example Blog/` gives `wiki/sources/Blogs/Example Blog/`. A file at the top of `raw/` gives a page at the top of `wiki/sources/`, and a single file ingested on its own goes in the mirror of its folder.
+- Mirroring stops at the ingested folder: inside it, pages are flat however deep the `raw/` folder goes.
+- Each ingested folder gets one cover page, with `covers:` set to the folder's path relative to `raw/` (`covers: "Courses/Example Course"`). It sits in the folder's mirror with the other pages, and lists them.
+  - Covers don't nest: ingesting a subfolder of a covered folder updates that folder's cover page.
+  - When I ingest a folder as one source, its cover page is its only page.
+  - Before giving each file its own page in a folder of more than about 20 files that no cover page covers, ask me.
+- Page names stay titles, unique across the vault. They never copy the raw file's name.
+- The raw file decides the place. A source's first domain decides where it's filed in `raw/`. If I re-file it later, its page follows, even into another wiki.
+- `wiki/sources/Instagram/`, `X/` and `YouTube/` are collections, with nothing behind them in `raw/`. No `raw/` folder uses those names.
+- When I reorganize `raw/`, `/tidy` reports the pages to move and any `covers` to update. Move them through Obsidian so links follow.
+
+## Synthesis or analysis
+Decide by what backs each claim, not by how many sources a page combines.
+
+|                       | Synthesis                                                         | Analysis                                                                           |
+| --------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| What backs each claim | A citation to a source, concept or entity page                    | Your reasoning, with sources as inputs                                             |
+| What it may read      | Source, concept and entity pages only, all compiled from `raw/`   | Anything: sources, my `Thinking/` and `Daily/`, projects, code, other analyses     |
+| Scope                 | A whole domain: `<Domain> overview`. One topic is a concept page. | One question, comparison or decision                                               |
+| Disagreements         | Shown in `[!question]` callouts, never settled                    | Weighed and settled, with reasons                                                  |
+| Lifespan              | Kept current: update it at each ingest that touches the domain    | A dated snapshot of its inputs. A newer analysis replaces it instead of a rewrite. |
+| As evidence           | Never. Concept pages may link it, but cite the source pages.      | Never                                                                              |
+| My own work           | Only as source pages of notes I name for ingest                   | Allowed: anything measured against my work is analysis                             |
+
+- One claim of your own makes a page an analysis. If a page mixes both, split it: the sourced parts go into concept pages or the overview, and the analysis links back to them.
+- Your own analysis goes in an analyses folder with `type: analysis` and links to its inputs. Concept pages never cite analyses as evidence.
+- Nothing you generate counts as an independent source, whatever its `type`.
+- An analysis records the question it answers in `question` and what it read in `inputs`, and marks each claim as stated (with its source), inferred, or speculation.
+- Promote an analysis to a concept page or the overview only when its claims are sourced or I sign off.
+
+## Descriptions and indexes
+- Every wiki page gets a `description` property: one line, under about 25 words, saying what the page is. The index and the Dashboard show it, and Claude reads it first, so write it when you create the page and update it when the page changes. No contact details.
+- Each wiki has two pages about its pages, one for each reader:
+  - **The index, for Claude:** `<Module> index.md` in the wiki's folder (`Knowledge/wiki/Knowledge index.md`, `Motor/wiki/Motor index.md`). Every page with its `description`, grouped by kind, and the large collections by count, as plain text. A Base shows nothing to a session that reads files, so Claude reads the index first. An index over 40 KB splits: it then lists its parts, `<Module> index - <Kind>.md`, and a kind still too large is cut by first letter (`Knowledge index - Entities (I–R)`). `Meta/Claude/Wiki Layout/scripts/wiki_index.py --apply` writes them from the descriptions, for the wikis named in `Meta/Claude/Wiki Layout/wiki-layout.toml`, and `--prune` removes parts it no longer writes. Run it after adding or renaming pages or changing a description. Never edit an index by hand.
+  - **The Dashboard, for me:** `<Module> Dashboard.md` (`type: dashboard`) at the wiki's root, which embeds `Meta/Bases/Wiki Lens.base`: every page of the wiki the Dashboard sits in, by category. It is for browsing in Obsidian and shows nothing as text. A wiki whose views differ, or whose collections would crowd the lens, keeps a Base of its own beside its Dashboard, filtering relative to it (`Knowledge Wiki.base`). `Meta/Bases/Wikis.base` lists every wiki together, with a Wiki column.
+- Each wiki also has one page per category at its root, `<Module> <Category>` (`Coding Concepts`), from `Meta/Templates/Wiki Category.template.md`. It embeds the category's lens from `Meta/Bases/` (`Wiki Sources Lens`, `Wiki Entities Lens`, `Wiki Concepts Lens`, `Wiki Synthesis Lens`, `Wiki Analyses Lens`), which lists that kind of page in the page's own folder. `Meta/Bases/Wiki <Category>.base` (`Wiki Sources`, `Wiki Entities`, `Wiki Concepts`, `Wiki Synthesis`, `Wiki Analyses`) lists one category across every wiki, grouped by wiki. Their views are Gallery and Recently added as cards, Table, and No description. A card's picture is the page's `cover`, or else the `thumbnail` of a save that links to the page, so a page with neither gets a text-only card. How Bases are written: [[Base Filters and Views]]. Never list pages by hand.
+- The only handwritten lines are in [[Knowledge Dashboard]]: one per domain module, pointing to its `<Module> Dashboard`, and one per large collection (Instagram saves, X bookmarks, YouTube clippings), pointing to its own Base.
+- There's no wiki log. Recently added shows what's new, and [[Vault Design Decisions]] records decisions about how the vault works.
+
+ 

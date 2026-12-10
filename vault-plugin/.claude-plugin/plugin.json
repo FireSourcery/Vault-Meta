@@ -1,0 +1,9 @@
+{
+  "name": "vault",
+  "version": "1.0.0",
+  "description": "Routines for a modular Obsidian vault (modules plus a compiled wiki): ingest, process-inbox, ask, tidy, weekly-review. Part of the vault's Meta module; vault-specific rules come from each vault's CLAUDE.md",
+  "author": {
+    "name": "FireSourcery"
+  },
+  "defaultEnabled": false
+}

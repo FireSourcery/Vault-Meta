@@ -1,0 +1,173 @@
+{
+  "about": "Obsidian community plugins a new vault starts with. Written by vault-plugin/scripts/plugin_manifest.py export; set repo by hand only for a plugin outside Obsidian's plugin list. Installed by plugin_manifest.py install.",
+  "plugins": [
+    {
+      "id": "notebook-navigator",
+      "name": "Notebook Navigator",
+      "version": "3.5.3",
+      "repo": "johansan/notebook-navigator"
+    },
+    {
+      "id": "templater-obsidian",
+      "name": "Templater",
+      "version": "2.27.0",
+      "repo": "silentvoid13/Templater"
+    },
+    {
+      "id": "obsidian-excalidraw-plugin",
+      "name": "Excalidraw",
+      "version": "2.29.4",
+      "repo": "zsviczian/obsidian-excalidraw-plugin"
+    },
+    {
+      "id": "dataview",
+      "name": "Dataview",
+      "version": "0.5.68",
+      "repo": "blacksmithgu/obsidian-dataview"
+    },
+    {
+      "id": "obsidian-kanban",
+      "name": "Kanban",
+      "version": "2.0.51",
+      "repo": "obsidian-community/obsidian-kanban"
+    },
+    {
+      "id": "hearth",
+      "name": "Hearth",
+      "version": "3.10.0",
+      "repo": "ondreu/Hearth"
+    },
+    {
+      "id": "realclaudian",
+      "name": "Claudian",
+      "version": "2.3.49",
+      "repo": "yishentu/claudian"
+    },
+    {
+      "id": "obsidian-tasks-plugin",
+      "name": "Tasks",
+      "version": "8.7.0",
+      "repo": "obsidian-tasks-group/obsidian-tasks"
+    },
+    {
+      "id": "advanced-canvas",
+      "name": "Advanced Canvas",
+      "version": "7.1.3",
+      "repo": "developer-mike/obsidian-advanced-canvas"
+    },
+    {
+      "id": "unhide",
+      "name": "Unhide",
+      "version": "3.1.0",
+      "repo": "polyipseity/obsidian-unhide"
+    },
+    {
+      "id": "obsidian-git",
+      "name": "Git",
+      "version": "2.44.0",
+      "repo": "vinzent03/obsidian-git"
+    },
+    {
+      "id": "meld-encrypt",
+      "name": "Meld Encrypt",
+      "version": "3.1.1",
+      "repo": "meld-cp/obsidian-encrypt"
+    },
+    {
+      "id": "code-space",
+      "name": "Code Space",
+      "version": "2.6.3",
+      "repo": "unlinearity/Obsidian-CodeSpace"
+    },
+    {
+      "id": "objects",
+      "name": "Objects",
+      "version": "2.6.0",
+      "repo": "finn-kraemer/obsidian-objects"
+    },
+    {
+      "id": "fileclass",
+      "name": "Fileclass",
+      "version": "0.2.16",
+      "repo": "mdelobelle/fileclass"
+    },
+    {
+      "id": "table-editor-obsidian",
+      "name": "Advanced Tables",
+      "version": "0.23.2",
+      "repo": "tgrosinger/advanced-tables-obsidian"
+    },
+    {
+      "id": "harper",
+      "name": "Harper",
+      "version": "3.2.0",
+      "repo": ""
+    },
+    {
+      "id": "shortcut-edit-mode",
+      "name": "Edit mode switch",
+      "version": "0.0.10",
+      "repo": "mara-li/obsidian-edit-shortcut"
+    },
+    {
+      "id": "homepage",
+      "name": "Homepage",
+      "version": "4.6.0",
+      "repo": "mirnovov/obsidian-homepage"
+    },
+    {
+      "id": "calendar-bases",
+      "name": "Calendar Bases",
+      "version": "0.2.8",
+      "repo": "edrickleong/obsidian-calendar-bases"
+    },
+    {
+      "id": "bases-cms",
+      "name": "Bases CMS",
+      "version": "0.5.15",
+      "repo": "davidvkimball/obsidian-bases-cms"
+    },
+    {
+      "id": "bases-charts",
+      "name": "Bases Charts",
+      "version": "0.0.12",
+      "repo": "mprojectscode/obsidian-bases-charts-plugin"
+    },
+    {
+      "id": "dynamic-views",
+      "name": "Dynamic Views",
+      "version": "0.15.0",
+      "repo": "churnish/dynamic-views"
+    },
+    {
+      "id": "pretty-properties",
+      "name": "Pretty Properties",
+      "version": "2.3.5",
+      "repo": "anareaty/pretty-properties"
+    },
+    {
+      "id": "obsidian-local-images-plus",
+      "name": "Local Images Plus",
+      "version": "0.20.6",
+      "repo": "sergei-korneev/obsidian-local-images-plus"
+    },
+    {
+      "id": "tasknotes",
+      "name": "TaskNotes",
+      "version": "5.1.1",
+      "repo": "callumalpass/tasknotes"
+    },
+    {
+      "id": "editor-width-slider",
+      "name": "Editor Width Slider",
+      "version": "1.0.5",
+      "repo": "mugishomp/obsidian-editor-width-slider"
+    },
+    {
+      "id": "section-reader",
+      "name": "Section Reader",
+      "version": "0.3.1",
+      "repo": "seraphinaglacia/obsidian-section-reader"
+    }
+  ]
+}

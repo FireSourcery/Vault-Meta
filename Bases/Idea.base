@@ -1,0 +1,84 @@
+filters:
+  and:
+    - file.ext == "md"
+    - not:
+        - file.basename.endsWith(".template")
+        - file.inFolder(".trash")
+    - or:
+        - type == "idea"
+        - status == "idea"
+formulas:
+  effort_rank: if(effort == "hours", 1, if(effort == "days", 2, if(effort == "weeks", 3, if(effort == "months", 4, if(effort == "years", 5, 9)))))
+properties:
+  file.name:
+    displayName: Idea
+  effort:
+    displayName: Effort
+  domain:
+    displayName: Domain
+  status:
+    displayName: Status
+  created:
+    displayName: Created
+views:
+  - type: kanban
+    name: By effort
+    filters:
+      and:
+        - status == "idea"
+    groupBy:
+      property: effort
+      direction: ASC
+    groupOrder:
+      - unsized
+      - hours
+      - days
+      - weeks
+      - months
+      - years
+      - 
+    order:
+      - file.name
+      - domain
+    columnWidth: 220
+  - type: table
+    name: Low-hanging fruit
+    filters:
+      and:
+        - status == "idea"
+    order:
+      - file.name
+      - effort
+      - domain
+      - created
+    sort:
+      - property: formula.effort_rank
+        direction: ASC
+      - property: created
+        direction: DESC
+  - type: kanban
+    name: By domain
+    filters:
+      and:
+        - status == "idea"
+    groupBy:
+      property: domain
+      direction: ASC
+    order:
+      - file.name
+      - effort
+    columnWidth: 220
+  - type: table
+    name: All ideas
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - effort
+      - domain
+      - created
+    sort:
+      - property: formula.effort_rank
+        direction: ASC

@@ -1,0 +1,13 @@
+# Sync client state, for a module that is also a file-sync folder (Nextcloud, ownCloud)
+.sync_*.db*
+._sync_*.db*
+.nextcloudsync.log
+.owncloudsync.log
+Desktop.ini
+
+# Obsidian / OS
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.trash/
+.DS_Store
+Thumbs.db

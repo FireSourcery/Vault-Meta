@@ -1,0 +1,74 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.path.contains("wiki/")
+    - type == "person" || type == "organization" || type == "tool" || type == "product" || type == "channel"
+formulas:
+  wiki: file.folder.split("/wiki").slice(0, 1).join("")
+  picture: if(cover, cover, file.backlinks.map(value.asFile().properties.thumbnail).filter(value)[0])
+properties:
+  note.description:
+    displayName: Description
+  note.created:
+    displayName: Added
+  note.domain:
+    displayName: Domains
+  formula.wiki:
+    displayName: Wiki
+views:
+  - type: cards
+    name: Gallery
+    groupBy:
+      property: formula.wiki
+      direction: ASC
+    order:
+      - file.name
+      - formula.wiki
+      - description
+    sort:
+      - property: file.name
+        direction: ASC
+    image: formula.picture
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+  - type: table
+    name: Table
+    groupBy:
+      property: formula.wiki
+      direction: ASC
+    order:
+      - file.name
+      - formula.wiki
+      - description
+      - domain
+      - created
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: cards
+    name: Recently added
+    order:
+      - file.name
+      - formula.wiki
+      - description
+      - created
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    limit: 60
+    image: formula.picture
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+  - type: table
+    name: No description
+    filters:
+      and:
+        - description.isEmpty()
+    order:
+      - file.name
+      - formula.wiki
+      - file.folder

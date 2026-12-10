@@ -1,0 +1,26 @@
+# Settings for the wiki tools in this folder: scripts/render_covers.js, scripts/theme_figures.py
+# and scripts/wiki_index.py. The rules they serve are in Meta/Claude/Wiki Pages.md.
+# Copy this file to wiki-layout.toml beside it and fill it in for your vault. That copy is
+# gitignored: it names your vault's folders, so it belongs to the vault, not to Meta.
+# Paths are relative to the vault root.
+
+wikis = ["Knowledge/wiki", "Coding/wiki"]       # every wiki folder in this vault; one that isn't present is skipped
+cover_ratio = 1.6667                            # width / height of a Gallery card (imageAspectRatio 0.6)
+report = ".claude/reports/render-covers.json"   # render_covers.js run report: rebuilt by every run, kept out of git
+
+[index]                                         # wiki_index.py: <wiki>/<Name> index.md, plain text for Claude
+max_kb = 40                                     # larger indexes split into parts by kind, then by first letter
+names = {}                                      # wiki folder -> index name, e.g. { "Team/Marketing/wiki" = "Marketing" }; else the wiki's parent folder
+collections = []                                # source folders counted, not listed, e.g. ["sources/YouTube"]
+sections = [                                    # in this order; pages of any other type go under Other
+  { title = "Overviews", types = ["synthesis"] },
+  { title = "Concepts", types = ["concept"] },
+  { title = "Analyses", types = ["analysis"] },
+  { title = "Decisions", types = ["decision"] },
+  { title = "Meetings", types = ["meeting"] },
+  { title = "Entities", types = ["person", "organization", "tool", "product", "channel"] },
+  { title = "Sources", types = ["source"] },
+]
+
+[pdf_authors]                                   # a PDF cited directly -> the name its footnotes show (Wiki Pages, Page layout)
+# "Smith - Signals and Systems.pdf" = "Smith"

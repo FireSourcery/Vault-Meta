@@ -1,0 +1,41 @@
+filters:
+  and:
+    - file.ext == "base"
+    - not:
+        - file.inFolder(".trash")
+formulas:
+  location: if(file.folder == "/" || file.folder == "", "(root)", file.folder)
+  plugin: if(file.inFolder("TaskNotes"), "TaskNotes", "")
+properties:
+  file.name:
+    displayName: Base
+  formula.location:
+    displayName: Folder
+  formula.plugin:
+    displayName: Plugin
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: All Bases
+    groupBy:
+      property: formula.location
+      direction: ASC
+    order:
+      - file.name
+      - formula.location
+      - formula.plugin
+      - file.mtime
+  - type: table
+    name: Mine
+    filters:
+      and:
+        - not:
+            - file.inFolder("TaskNotes")
+    order:
+      - file.name
+      - formula.location
+      - file.mtime
+  - type: cards
+    name: View
+    image: note.image

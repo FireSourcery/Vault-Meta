@@ -1,0 +1,70 @@
+filters:
+  and:
+    - source == "Instagram"
+    - file.ext == "md"
+properties:
+  file.name:
+    displayName: Save
+  source_author:
+    displayName: Creator
+  published:
+    displayName: Posted
+views:
+  - type: cards
+    name: Gallery
+    order:
+      - file.name
+      - source_author
+      - description
+    sort:
+      - property: file.ctime
+        direction: ASC
+    image: note.thumbnail
+  - type: table
+    name: All
+    order:
+      - file.name
+      - source_author
+      - published
+      - media
+      - people
+      - subjects
+      - themes
+      - online
+      - description
+    sort:
+      - property: saved
+        direction: DESC
+      - property: published
+        direction: DESC
+    columnSize:
+      note.people: 207
+      note.online: 66
+  - type: table
+    name: Needs tags
+    filters:
+      and:
+        - description.isEmpty()
+    order:
+      - file.name
+      - source_author
+      - published
+      - people
+  - type: table
+    name: Offline
+    filters:
+      and:
+        - online == false
+    order:
+      - file.name
+      - source_author
+      - source_url
+  - type: table
+    name: By creator
+    groupBy:
+      property: source_author
+      direction: ASC
+    order:
+      - file.name
+      - published
+      - description

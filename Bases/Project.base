@@ -1,0 +1,226 @@
+filters:
+  and:
+    - file.ext == "md"
+    - or:
+        - note.type == "project"
+        - note.type == "idea"
+    - not:
+        - file.basename.endsWith(".template")
+        - file.inFolder(".trash")
+formulas:
+  status_icon: if(status == "idea", "💡", if(status == "active", "🟢", if(status == "blocked", "🔴", if(status == "stalled", "🟡", if(status == "idle", "💤", if(status == "planning", "⚪", if(status == "on-hold", "⏸️", if(status == "completed", "✅", if(status == "dropped", "✖️", if(status == "archived", "📦", "❔"))))))))))
+  days_since_update: if(updated, (today() - date(updated)).days, "")
+  priority_rank: if(priority == "high", 1, if(priority == "medium", 2, if(priority == "low", 4, 3)))
+  effort_rank: if(effort == "hours", 1, if(effort == "days", 2, if(effort == "weeks", 3, if(effort == "months", 4, if(effort == "years", 5, 9)))))
+properties:
+  formula.status_icon:
+    displayName: " "
+  formula.days_since_update:
+    displayName: Stale (days)
+  file.name:
+    displayName: Name
+  file.folder:
+    displayName: Folder
+  type:
+    displayName: Type
+  status:
+    displayName: Status
+  priority:
+    displayName: Priority
+  effort:
+    displayName: Effort
+  domain:
+    displayName: Domain
+  due:
+    displayName: Due
+  tags:
+    displayName: Tags
+  repo:
+    displayName: Repo
+views:
+  - type: kanban
+    name: Pipeline
+    filters:
+      and:
+        - not:
+            - file.inFolder("Archive")
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - idea
+      - planning
+      - active
+      - on-hold
+      - completed
+      - dropped
+      - archived
+    order:
+      - file.name
+      - effort
+      - domain
+    columnWidth: 220
+  - type: table
+    name: Now
+    filters:
+      and:
+        - not:
+            - file.inFolder("Archive")
+        - or:
+            - status == "active"
+            - status == "planning"
+    order:
+      - formula.status_icon
+      - file.name
+      - status
+      - priority
+      - due
+      - domain
+      - file.folder
+    sort:
+      - property: formula.status_icon
+        direction: DESC
+      - property: file.name
+        direction: DESC
+      - property: formula.priority_rank
+        direction: ASC
+      - property: status
+        direction: ASC
+    columnSize:
+      formula.status_icon: 40
+  - type: kanban
+    name: By folder
+    filters:
+      and:
+        - not:
+            - file.inFolder("Archive")
+        - status != "dropped"
+        - status != "archived"
+        - status != "completed"
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - priority
+      - effort
+    columnWidth: 220
+  - type: table
+    name: All
+    filters:
+      and:
+        - not:
+            - file.inFolder("Archive")
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - formula.status_icon
+      - file.name
+      - type
+      - priority
+      - effort
+      - domain
+      - file.folder
+      - created
+    sort:
+      - property: formula.priority_rank
+        direction: ASC
+      - property: formula.effort_rank
+        direction: ASC
+    columnSize:
+      formula.status_icon: 40
+  - type: table
+    name: Ideas
+    filters:
+      and:
+        - status == "idea"
+    order:
+      - formula.status_icon
+      - file.name
+      - effort
+      - domain
+      - created
+    sort:
+      - property: formula.effort_rank
+        direction: ASC
+      - property: created
+        direction: DESC
+    columnSize:
+      formula.status_icon: 40
+  - type: table
+    name: Active
+    filters:
+      and:
+        - status == "active"
+    order:
+      - formula.status_icon
+      - file.name
+      - file.folder
+      - tags
+      - updated
+    sort: []
+    columnSize:
+      formula.status_icon: 40
+      file.name: 183
+      file.folder: 176
+  - type: table
+    name: Planning
+    filters:
+      and:
+        - status == "planning"
+    order:
+      - file.name
+      - tags
+      - created
+      - repo
+  - type: table
+    name: On Hold
+    filters:
+      or:
+        - status == "on-hold"
+    order:
+      - file.name
+      - tags
+      - updated
+      - formula.days_since_update
+  - type: table
+    name: Stalled
+    filters:
+      and:
+        - status == "stalled"
+    order:
+      - file.name
+      - tags
+      - updated
+      - formula.days_since_update
+  - type: table
+    name: Archived
+    filters:
+      and:
+        - status == "archived"
+    order:
+      - file.name
+      - tags
+      - updated
+  - type: table
+    name: Finished
+    filters:
+      or:
+        - file.inFolder("Archive")
+        - status == "completed"
+        - status == "dropped"
+        - status == "archived"
+    order:
+      - formula.status_icon
+      - file.name
+      - status
+      - type
+      - file.folder
+      - created
+    sort:
+      - property: created
+        direction: DESC
+    columnSize:
+      formula.status_icon: 40

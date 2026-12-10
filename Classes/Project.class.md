@@ -1,0 +1,71 @@
+---
+type: class
+tags:
+  - class
+created_by: claude
+icon: folder-kanban
+version: "2.0"
+baseFile: Meta/Bases/Project.base
+newNotes:
+  - name: Project
+    folder: Projects
+    template: Meta/Templates/Project.template.md
+fieldsOrder:
+  - status
+  - area
+  - domain
+  - repo
+  - due
+fields:
+  - name: status
+    id: s4t8w1
+    type: Select
+    options:
+      sourceType: ValuesList
+      valuesList:
+        "1": idea
+        "2": planning
+        "3": active
+        "4": on-hold
+        "5": completed
+        "6": dropped
+        "7": archived
+    path: ""
+  - name: area
+    id: a2r6e9
+    type: Input
+    options: {}
+    path: ""
+  - name: domain
+    id: m7d3n5
+    type: MultiFile
+    options: {}
+    path: ""
+  - name: repo
+    id: r9p1o4
+    type: Input
+    options: {}
+    path: ""
+  - name: due
+    id: q5u2e8
+    type: Date
+    options: {}
+    path: ""
+---
+
+# Project.class
+
+The fields of a project: an effort with a goal and an end. Its template is [[Project.template|Project]]. [[Idea.class]] inherits `status` and `domain` from it, so ideas and projects move through one lifecycle: `idea → planning → active → on-hold → completed`, or `dropped`, then `archived`.
+
+## Where a project lives
+- A project note can serve as the project's coversheet: one `type: project` note from the template, with its goal, status, links, next actions and `## Log`. It's the front page, it changes as the project does, and it puts the project on the Pipeline view below.
+- A big effort lives domain first, in one folder: an Acme launch goes under `Acme/`, not split across `Projects/Acme`, `Coding/Acme` and `Graphics/Acme`. The folder holds the work, and a project note inside it is still useful as its coversheet: one place for the goal, the status and the log, which the folder alone doesn't give.
+- A coversheet sits with its work:
+  - A project with no folder of its own: `Projects/<Name>.md`.
+  - A project with a folder of its own: inside that folder, named after the project, such as `Acme/Acme Website/Acme Website.md`.
+- The Pipeline view of the Base below shows every coversheet by status, in any folder.
+
+## Every project
+![[Project.base]]
+
+Fileclass ignores this text. How classes and templates derive each other: [[Classes and Templates]].

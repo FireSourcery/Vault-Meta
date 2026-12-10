@@ -1,0 +1,63 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder(this.file.folder + "/wiki")
+    - type != "index"
+    - type != "dashboard"
+properties:
+  description:
+    displayName: Description
+  created:
+    displayName: Added
+views:
+  - type: table
+    name: Recently added
+    order:
+      - file.name
+      - type
+      - description
+      - created
+    sort:
+      - property: created
+        direction: DESC
+    limit: 30
+  - type: table
+    name: Records
+    filters:
+      and:
+        - type == "source"
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - description
+      - created
+  - type: table
+    name: Providers, accounts and possessions
+    filters:
+      and:
+        - type == "person" || type == "organization" || type == "product"
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - description
+  - type: table
+    name: Conditions, plans and policies
+    filters:
+      and:
+        - type == "concept"
+    order:
+      - file.name
+      - description
+  - type: table
+    name: Overviews and analyses
+    filters:
+      and:
+        - type == "synthesis" || type == "analysis"
+    order:
+      - file.name
+      - description
+      - created

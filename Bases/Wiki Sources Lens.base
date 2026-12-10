@@ -1,0 +1,61 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder(this.file.folder)
+    - type == "source"
+formulas:
+  picture: if(cover, cover, file.backlinks.map(value.asFile().properties.thumbnail).filter(value)[0])
+properties:
+  note.description:
+    displayName: Description
+  note.created:
+    displayName: Added
+  note.domain:
+    displayName: Domains
+views:
+  - type: cards
+    name: Gallery
+    order:
+      - file.name
+      - description
+    sort:
+      - property: file.name
+        direction: ASC
+    image: formula.picture
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+  - type: table
+    name: Table
+    order:
+      - file.name
+      - description
+      - domain
+      - created
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: cards
+    name: Recently added
+    order:
+      - file.name
+      - description
+      - created
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    limit: 60
+    image: formula.picture
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+  - type: table
+    name: No description
+    filters:
+      and:
+        - description.isEmpty()
+    order:
+      - file.name
+      - file.folder

@@ -1,0 +1,61 @@
+filters:
+  and:
+    - note["kanban-plugin"] == "board"
+    - file.ext == "md"
+    - not:
+        - file.basename.endsWith(".template")
+        - file.inFolder(".trash")
+formulas:
+  updated: file.mtime.relative()
+properties:
+  file.folder:
+    displayName: Folder
+  formula.updated:
+    displayName: Updated
+views:
+  - type: cards
+    name: Todo
+    filters:
+      and:
+        - file.inFolder("Todo")
+    order:
+      - file.name
+      - formula.updated
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: cards
+    name: All boards
+    filters:
+      not:
+        - file.inFolder("Archive")
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - formula.updated
+  - type: cards
+    name: Archived
+    filters:
+      and:
+        - file.inFolder("Archive")
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - formula.updated
+  - type: table
+    name: Table
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - formula.updated
+      - file.folder
+    sort:
+      - property: file.mtime
+        direction: DESC
+newItemFolder: Todo

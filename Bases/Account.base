@@ -1,0 +1,181 @@
+filters:
+  and:
+    - note.type == "account"
+    - file.ext == "md"
+    - not:
+        - file.basename.endsWith(".template")
+formulas:
+  status_icon: if(status == "active", "🟢", if(status == "dormant", "💤", if(status == "closed", "⛔", "❔")))
+  mfa_icon: if(mfa.isEmpty(), "❔", if(mfa == "passkey" || mfa == "totp", "✅", if(mfa == "sms" || mfa == "email", "⚠️", "❌")))
+  days_left: if(renews, (date(renews) - today()).days, "")
+  gallery_image: if(page_view.isEmpty(), if(cover.isEmpty(), icon, cover), page_view)
+  favicon_image: if(favicon.isEmpty(), "", image(favicon))
+  missing: '[if(login.isEmpty(), "login", ""), if(sign_in.isEmpty(), "sign-in", ""), if(mfa.isEmpty(), "2FA", ""), if(pw_entry.isEmpty(), "pw entry", "")].filter(value != "").join(" · ")'
+properties:
+  formula.status_icon:
+    displayName: " "
+  formula.mfa_icon:
+    displayName: " "
+  formula.days_left:
+    displayName: Days left
+  formula.missing:
+    displayName: Missing
+  note.url:
+    displayName: Open
+  note.login:
+    displayName: Login
+  note.sign_in:
+    displayName: Sign-in
+  note.mfa:
+    displayName: 2FA
+  note.pw_entry:
+    displayName: Password entry
+  note.plan:
+    displayName: Plan
+  note.monthly_cost:
+    displayName: $/mo
+  note.renews:
+    displayName: Renews
+  note.launcher:
+    displayName: Launcher
+views:
+  - type: cards
+    name: Launcher
+    filters:
+      and:
+        - launcher == true
+        - status == "active"
+    order:
+      - file.basename
+      - url
+    sort:
+      - property: file.basename
+        direction: ASC
+    image: note.icon
+    imageFit: contain
+    imageAspectRatio: 0.6
+    cardSize: 180
+  - type: cards
+    name: Gallery
+    filters:
+      and:
+        - status != "closed"
+    order:
+      - file.basename
+      - url
+    sort:
+      - property: file.basename
+        direction: ASC
+    image: formula.gallery_image
+    imageFit: cover
+    imageAspectRatio: 0.625
+    cardSize: 320
+  - type: table
+    name: All
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - formula.favicon_image
+      - formula.status_icon
+      - file.basename
+      - url
+      - login
+      - sign_in
+      - mfa
+      - plan
+      - monthly_cost
+      - renews
+      - launcher
+      - formula.mfa_icon
+    sort:
+      - property: formula.favicon_image
+        direction: ASC
+      - property: launcher
+        direction: ASC
+      - property: url
+        direction: ASC
+      - property: file.basename
+        direction: ASC
+    summaries:
+      monthly_cost: Sum
+    columnSize:
+      formula.favicon_image: 19
+      formula.status_icon: 61
+      note.launcher: 148
+      formula.mfa_icon: 40
+  - type: table
+    name: Renewing soon
+    filters:
+      and:
+        - status != "closed"
+        - if(renews, date(renews) <= today() + "60d", false)
+    order:
+      - file.basename
+      - renews
+      - formula.days_left
+      - plan
+      - monthly_cost
+      - url
+    sort:
+      - property: renews
+        direction: ASC
+    summaries:
+      monthly_cost: Sum
+  - type: table
+    name: Weak 2FA
+    filters:
+      and:
+        - status == "active"
+        - mfa != "passkey"
+        - mfa != "totp"
+    order:
+      - formula.mfa_icon
+      - file.basename
+      - mfa
+      - sign_in
+      - login
+      - url
+    sort:
+      - property: mfa
+        direction: ASC
+    columnSize:
+      formula.mfa_icon: 40
+  - type: table
+    name: Missing details
+    filters:
+      and:
+        - status == "active"
+        - formula.missing != ""
+    order:
+      - file.basename
+      - formula.missing
+      - url
+  - type: table
+    name: By login
+    groupBy:
+      property: login
+      direction: ASC
+    order:
+      - formula.status_icon
+      - file.basename
+      - sign_in
+      - mfa
+      - pw_entry
+    columnSize:
+      formula.status_icon: 40
+  - type: table
+    name: Dormant and closed
+    filters:
+      or:
+        - status == "dormant"
+        - status == "closed"
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.basename
+      - plan
+      - monthly_cost
+      - renews
+      - url

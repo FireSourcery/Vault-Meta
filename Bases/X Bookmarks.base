@@ -1,0 +1,67 @@
+filters:
+  and:
+    - source == "X"
+    - file.ext == "md"
+properties:
+  file.name:
+    displayName: Bookmark
+  source_author:
+    displayName: Author
+  published:
+    displayName: Posted
+  saved:
+    displayName: Bookmarked
+views:
+  - type: cards
+    name: Gallery
+    order:
+      - file.name
+      - source_author
+      - description
+    sort:
+      - property: published
+        direction: DESC
+    image: note.thumbnail
+  - type: table
+    name: All
+    order:
+      - file.name
+      - source_author
+      - published
+      - saved
+      - media
+      - people
+      - subjects
+      - themes
+      - online
+    sort:
+      - property: saved
+        direction: DESC
+  - type: table
+    name: Needs tags
+    filters:
+      and:
+        - description.isEmpty()
+    order:
+      - file.name
+      - source_author
+      - published
+      - people
+  - type: table
+    name: Offline
+    filters:
+      and:
+        - online == false
+    order:
+      - file.name
+      - source_author
+      - source_url
+  - type: table
+    name: By creator
+    groupBy:
+      property: source_author
+      direction: ASC
+    order:
+      - file.name
+      - published
+      - description

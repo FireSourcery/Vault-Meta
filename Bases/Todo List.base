@@ -1,0 +1,26 @@
+filters:
+  and:
+    - note.type == "todo"
+    - file.ext == "md"
+    - not:
+        - file.basename.endsWith(".template")
+        - note["kanban-plugin"] == "board"
+properties:
+  note.focused:
+    displayName: Focused
+  note.priority:
+    displayName: Priority
+views:
+  - type: table
+    name: Lists
+    order:
+      - file.basename
+      - focused
+      - priority
+      - file.folder
+      - file.mtime
+    sort:
+      - property: priority
+        direction: ASC
+      - property: file.basename
+        direction: ASC

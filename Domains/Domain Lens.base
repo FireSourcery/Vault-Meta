@@ -1,0 +1,134 @@
+filters:
+  and:
+    - file.ext == "md"
+    - list(domain).contains(this)
+    - not:
+        - file.basename.endsWith(".template")
+formulas:
+  days_since_update: (now() - file.mtime).days
+properties:
+  file.folder:
+    displayName: Folder
+  formula.days_since_update:
+    displayName: Days since update
+  domain:
+    displayName: Domains
+  status:
+    displayName: Status
+  repo:
+    displayName: Repo
+  project:
+    displayName: Project
+  source_author:
+    displayName: Author
+  published:
+    displayName: Published
+  kind:
+    displayName: Kind
+  author:
+    displayName: Author
+  language:
+    displayName: Language
+views:
+  - type: table
+    name: Projects
+    filters:
+      and:
+        - type == "project"
+    order:
+      - file.name
+      - status
+      - repo
+      - domain
+      - formula.days_since_update
+    sort:
+      - property: domain
+        direction: ASC
+  - type: table
+    name: Dev logs
+    filters:
+      and:
+        - type == "devlog"
+    order:
+      - file.name
+      - project
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Entities
+    filters:
+      and:
+        - file.path.contains("wiki/")
+        - type == "person" || type == "organization" || type == "tool" || type == "product" || type == "channel"
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - domain
+    sort:
+      - property: domain
+        direction: ASC
+  - type: table
+    name: Concepts
+    filters:
+      and:
+        - type == "concept"
+    order:
+      - file.name
+      - domain
+      - formula.days_since_update
+  - type: table
+    name: Synthesis and analyses
+    filters:
+      and:
+        - type == "synthesis" || type == "analysis"
+    order:
+      - file.name
+      - type
+      - status
+  - type: table
+    name: Sources
+    filters:
+      and:
+        - type == "source"
+    order:
+      - file.name
+      - source_author
+      - published
+    columnSize:
+      file.name: 434
+  - type: table
+    name: Clippings
+    filters:
+      and:
+        - file.inFolder("Clippings")
+    order:
+      - file.name
+      - kind
+      - author
+      - created
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: Resources
+    filters:
+      and:
+        - file.inFolder("Resources") || type == "snippet"
+    order:
+      - file.name
+      - type
+      - language
+      - file.folder
+  - type: table
+    name: Everything
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - file.folder
+      - formula.days_since_update

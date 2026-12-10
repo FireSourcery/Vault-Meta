@@ -1,0 +1,89 @@
+filters:
+  and:
+    - file.inFolder("Clippings")
+    - file.ext == "md"
+formulas:
+  is_video: if(source, source.toString().contains("youtube.com") || source.toString().contains("youtu.be"), false)
+  age_days: (now() - file.ctime).days
+properties:
+  formula.is_video:
+    displayName: Video
+  formula.age_days:
+    displayName: Age (days)
+  author:
+    displayName: Author
+  domain:
+    displayName: Domains
+  kind:
+    displayName: Kind
+  source:
+    displayName: Source
+  published:
+    displayName: Published
+views:
+  - type: table
+    name: Unsorted
+    filters:
+      or:
+        - "!domain"
+        - list(domain).isEmpty()
+    order:
+      - file.name
+      - author
+      - source
+      - formula.age_days
+    sort:
+      - property: file.ctime
+        direction: DESC
+  - type: table
+    name: Videos
+    filters:
+      or:
+        - if(source, source.toString().contains("youtube.com") || source.toString().contains("youtu.be"), false)
+        - kind == "video"
+        - kind == "music"
+    order:
+      - file.name
+      - author
+      - kind
+      - domain
+      - created
+  - type: table
+    name: Articles
+    filters:
+      and:
+        - not:
+            - if(source, source.toString().contains("youtube.com") || source.toString().contains("youtu.be"), false)
+        - kind != "video"
+        - kind != "music"
+    order:
+      - file.name
+      - author
+      - kind
+      - domain
+      - created
+  - type: table
+    name: By this author
+    filters:
+      and:
+        - list(author).contains(this)
+    order:
+      - file.name
+      - kind
+      - created
+      - published
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: All
+    order:
+      - file.name
+      - author
+      - kind
+      - domain
+      - formula.is_video
+      - created
+    sort:
+      - property: created
+        direction: DESC

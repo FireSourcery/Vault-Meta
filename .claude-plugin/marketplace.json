@@ -1,0 +1,19 @@
+{
+  "name": "modular-vault",
+  "owner": {
+    "name": "FireSourcery"
+  },
+  "description": "The modular vault's plugins, kept in the vault's Meta module, which is their marketplace",
+  "plugins": [
+    {
+      "name": "vault",
+      "source": "./vault-plugin",
+      "description": "Vault routines: ingest, process-inbox, ask, tidy, weekly-review; rules from each vault's CLAUDE.md"
+    },
+    {
+      "name": "vault-default",
+      "source": "./vault-default",
+      "description": "A default vault folder (VAULT_DEFAULT_DIR) for sessions that no guide, repository or vault maps"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+filters:
+  and:
+    - file.ext == "md"
+    - or:
+        - not:
+            - video_id.isEmpty()
+        - source.toString().contains("youtube.com/")
+        - source.toString().contains("youtu.be/")
+formulas:
+  vid: if(video_id, video_id, source.replace(/^.*(?:[?&]v=|youtu\.be\/|shorts\/)([\w-]{11}).*$/, "$1"))
+  thumbnail: if(image_local, image_local, "https://i.ytimg.com/vi/" + formula.vid + "/mqdefault.jpg")
+properties:
+  file.name:
+    displayName: Video
+  author:
+    displayName: Channel
+  published:
+    displayName: Uploaded
+  created:
+    displayName: Clipped
+views:
+  - type: cards
+    name: Gallery
+    order:
+      - file.name
+      - author
+      - description
+    sort:
+      - property: created
+        direction: DESC
+    image: formula.thumbnail
+  - type: table
+    name: All
+    order:
+      - file.name
+      - author
+      - published
+      - created
+      - people
+      - domain
+      - source
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: By channel
+    groupBy:
+      property: author
+      direction: ASC
+    order:
+      - file.name
+      - published
+      - description
+  - type: table
+    name: Needs domain
+    filters:
+      and:
+        - domain.isEmpty()
+    order:
+      - file.name
+      - author
+      - published
