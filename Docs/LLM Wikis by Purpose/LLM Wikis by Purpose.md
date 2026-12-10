@@ -1,5 +1,6 @@
 ---
-type: note
+type: doc
+fileClass: Doc.class
 created: 2026-12-04
 updated: 2026-12-10
 status: draft
@@ -30,9 +31,9 @@ created_by: claude
 | Who reads and who changes it | The repository's remote | Its permissions; the vault has nothing to enforce |
 | What a session loads | The module's guide | A session maps only the modules it uses |
 
-![[Module Boundaries Align.svg|640]]
+![Module Boundaries Align|640](<Module Boundaries Align.svg>)
 
-![[Module Boundary Layers.svg|640]]
+![Module Boundary Layers|640](<Module Boundary Layers.svg>)
 
 A wiki and a repository each draw a boundary, and in a modular vault **they draw the same one**, so every concern above separates along it. As a wiki, a module holds one subject, and its schema may optimize for it: Meta's shared rules keep every module's pages in one shape, and the module's own `SCHEMA.md` adds what its purpose needs, such as a ledger per account in a personal wiki or a dated page per decision in a team wiki. As a repository, the same folder is the unit of sharing ([[Modular Vault#A module is the unit of sharing]]). Sharing a wiki hands over all of it and nothing more, its schema travels with the pages it governs, and access follows the subject. When one concern needs a line of its own, the answer is another module, which keeps the boundaries aligned: material that needs narrower access than the rest of a team wiki gets a module of its own.
 

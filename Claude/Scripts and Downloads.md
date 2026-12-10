@@ -1,10 +1,11 @@
 ---
-type: note
+type: agent-context
+fileClass: Agent Context.class
 created: 2026-11-21
 domain:
   - "[[AI.domain]]"
-tags:
-  - claude-rules
+description: "Writing a reusable script or downloading files for a vault task"
+tags: []
 created_by: claude
 ---
 

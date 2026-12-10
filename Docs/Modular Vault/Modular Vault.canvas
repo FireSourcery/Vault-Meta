@@ -23,7 +23,7 @@
 		{"id":"a938e3e68a7c981d","type":"text","text":"CLAUDE.md · .claude/ · .obsidian/","x":670,"y":70,"width":420,"height":60,"color":"#7d7d7d"},
 		{"id":"9f62e7a67d28d347","type":"text","text":"a module one level down, shared with a team","x":590,"y":445,"width":460,"height":50,"color":"#d6589b"},
 		{"id":"c1a86311b65c308d","type":"text","text":"The same commits as the Root Vault's Meta/","x":1520,"y":230,"width":520,"height":50,"color":"6"},
-		{"id":"f19c9e711503bf0e","type":"text","text":"Design/","x":890,"y":200,"width":160,"height":50,"color":"6"},
+		{"id":"f19c9e711503bf0e","type":"text","text":"Docs/","x":890,"y":200,"width":160,"height":50,"color":"6"},
 		{"id":"77a0c130608749fa","type":"text","text":"the same module, under another parent","x":1540,"y":445,"width":480,"height":50,"color":"#d6589b"},
 		{"id":"d1e6587bb5973de3","type":"text","text":"vault-plugin/","x":218,"y":200,"width":160,"height":50,"color":"6"},
 		{"id":"b85fa21fda0649c4","type":"text","text":"vault-default/","x":386,"y":200,"width":160,"height":50,"color":"6"},

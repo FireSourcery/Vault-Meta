@@ -1,6 +1,6 @@
 # vault plugin
 
-The modular vault's plugin: the routines `/ingest`, `/process-inbox`, `/ask`, `/tidy` and `/weekly-review`, and the setup script. It lives in Meta, the core that every vault clones, and Meta is its marketplace, `modular-vault`: add the Meta folder, or Meta's repository, as a marketplace. Why it is packaged this way: *Modular Vault* and *Vault Packaging Comparison*, in `Meta/Design/Modular Vault/`. The same marketplace holds a second plugin, `vault-default`, which gives sessions that nothing maps a default vault folder: its [README](../vault-default/README.md).
+The modular vault's plugin: the routines `/ingest`, `/process-inbox`, `/ask`, `/tidy` and `/weekly-review`, and the setup script. It lives in Meta, the core that every vault clones, and Meta is its marketplace, `modular-vault`: add the Meta folder, or Meta's repository, as a marketplace. Why it is packaged this way: *Modular Vault* and *Vault Packaging Comparison*, in `Meta/Docs/Modular Vault/`. The same marketplace holds a second plugin, `vault-default`, which gives sessions that nothing maps a default vault folder: its [README](../vault-default/README.md).
 
 ## Set up a vault on a new machine
 1. Clone Meta into the vault folder as `Meta/`, and beside it the modules this machine uses.

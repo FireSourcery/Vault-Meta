@@ -14,11 +14,12 @@ The rules that every vault built on Meta shares. Each vault's own guide loads th
 - If a task would touch more than ~20 notes, show me the plan first.
 
 ## Notes
-- Write Obsidian Flavored Markdown and follow the `obsidian-markdown` skill. Link notes with `[[wikilinks]]`, never `[text](path)`; markdown links are only for external URLs.
+- Write Obsidian Flavored Markdown and follow the `obsidian-markdown` skill. Link notes with `[[wikilinks]]`, never `[text](path)`; markdown links are only for external URLs, and for images inside `Meta/`.
+- Inside `Meta/`, embed an image with a Markdown image link, so GitHub shows it too: a path relative to the note, in angle brackets so spaces stay as they are, with the width after the alt text: `![Name|640](<figures/Name.svg>)`.
 - Every new note starts with properties:
   ```yaml
   ---
-  type: note        # note | project | source | concept | analysis | synthesis | domain | person | organization | tool | product | channel | devlog | snippet | index | review | todo | prompt | dashboard | thinking | zettel | suggestion | account | decision | class
+  type: note        # note | project | source | concept | analysis | synthesis | domain | person | organization | tool | product | channel | devlog | snippet | index | review | todo | prompt | dashboard | thinking | zettel | suggestion | account | decision | class | doc | agent-context
   created: YYYY-MM-DD
   tags: []
   created_by: claude
@@ -32,7 +33,7 @@ The rules that every vault built on Meta shares. Each vault's own guide loads th
 - A note whose kind has a class in `Meta/Classes/` carries `fileClass: <Name>.class`, as [[Classes and Templates]] says.
 - Track maturity with a `status` property (`draft`, `testing`, `stable`, `active`, `done`), not with folder names.
 - File names are plain titles (`Spaced Repetition.md`), unique across the vault. Daily notes and reviews use dates.
-- A folder note, the page that opens when its folder is clicked, is named like its folder (`Projects/Projects.md`). Open questions about a folder go beside it in `.<Folder>.questions.md` (`Vault/.Vault.questions.md`).
+- A folder note, the page that opens when its folder is clicked, is named like its folder (`Projects/Projects.md`).  
 - A note's level 1 heading follows its template: a note gets one only if its template has one. A note made without a template takes the same test the templates do ([[Classes and Templates#Title headings]]).
 - Before creating a note, search for an existing one (including `aliases`) and update it instead of duplicating.
 - A list of separate entries (decisions, accounts, projects) is one note per entry, indexed by a Base, never by a table or table of contents kept by hand. Two lists stay hand-kept: the "Read when the task comes up" table below, which is a rule, and a page's table of its own sections.
@@ -85,7 +86,7 @@ These files in `Meta/Claude/` are part of this guide. Before the task one covers
 **Trials.** A rule on trial is written where any rule for its task goes, in this file, the vault's own guide or a rule file, under a `> [!trial]` callout that holds `#trial` and its start date; the trial's decision note links to the file. Follow it like any other rule. Anywhere else, call it a trial and link to the file that holds it. When I end a trial, remove the callout if the rule stays, or the rule if it goes, and log the outcome in a new decision note that `replaces` the trial's.
 
 ## Records
-Design records hold records, not rules: each vault's decision notes and design notes, and `Meta/Design/`, such as [[Modular Vault]].
+Design records hold records, not rules: each vault's decision notes and design notes, and `Meta/Docs/`, such as [[Modular Vault]].
 - Read them when I ask why the vault works as it does, or before you propose changing a rule.
 - If a record and a rule disagree, the rule wins.
 - **Decision notes are logs, and nothing links to them**: no rule file, template, class, design note or other active note. Any decision note can be removed without breaking a link. A decision note links to the rules and notes it shaped instead, so their backlinks show it.

@@ -52,7 +52,7 @@ fields:
 
 # Entity.class
 
-The fields of a wiki entity page: one named thing in the sources, such as a person, organization, tool, product or channel. `type` says which kind it is; this one class covers every kind, so a person in the wiki is bound to Entity.class and a person I know to [[Person.class]]. Its template is [[Entity.template|Entity]]. New pages go to the `entities/` folder of the wiki they belong to ([[Domain Folders]]).
+The fields of a wiki entity page: one named thing in the sources, such as a person, organization, tool, product or channel. `type` says which kind it is; this one class covers every kind. Its template is [[Entity.template|Entity]]. New pages go to the `entities/` folder of the wiki they belong to ([[Domain Folders]]).
 
 ## Every entity
 ![[Entity.base]]

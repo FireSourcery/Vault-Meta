@@ -1,10 +1,11 @@
 ---
-type: note
+type: agent-context
+fileClass: Agent Context.class
 created: 2026-12-06
 domain:
   - "[[AI.domain]]"
-tags:
-  - claude-rules
+description: "Drawing or redrawing a wiki page's visual layer or cover, after Wiki Pages"
+tags: []
 created_by: claude
 ---
 

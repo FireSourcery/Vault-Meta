@@ -1,11 +1,12 @@
 ---
-type: note
+type: agent-context
+fileClass: Agent Context.class
 created: 2026-12-09
 updated: 2026-12-09
 domain:
   - "[[AI.domain]]"
-tags:
-  - claude-rules
+description: "Writing or editing a Base: a .base file or a base code block"
+tags: []
 created_by: claude
 ---
 

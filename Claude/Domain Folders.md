@@ -1,11 +1,12 @@
 ---
-type: note
+type: agent-context
+fileClass: Agent Context.class
 created: 2026-11-21
 updated: 2026-12-09
 domain:
   - "[[AI.domain]]"
-tags:
-  - claude-rules
+description: "Filing into a domain folder, proposing a domain, or a new domain folder appears"
+tags: []
 created_by: claude
 ---
 

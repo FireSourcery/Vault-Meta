@@ -40,7 +40,7 @@ fields:
 
 # Person.class
 
-The fields of a person I know, in `People/`. Its template is [[Person.template|Person]]. Wiki entity pages about people aren't in this class.
+The fields of a person. Its template is [[Person.template|Person]].
 
 ## Every person
 ![[Person.base]]

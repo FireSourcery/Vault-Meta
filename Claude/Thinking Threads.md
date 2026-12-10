@@ -1,10 +1,11 @@
 ---
-type: note
+type: agent-context
+fileClass: Agent Context.class
 created: 2026-11-24
 domain:
   - "[[AI.domain]]"
-tags:
-  - claude-rules
+description: "Sorting ## Thinking bullets or Inbox/Jots.md, or writing in a Thinking thread"
+tags: []
 created_by: claude
 ---
 

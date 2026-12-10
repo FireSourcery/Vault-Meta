@@ -1,7 +1,8 @@
 ---
-type: note
+type: doc
+fileClass: Doc.class
 created: 2026-12-03
-updated: 2026-12-09
+updated: 2026-12-10
 status: draft
 domain:
   - "[[AI.domain]]"
@@ -21,14 +22,14 @@ created_by: claude
 ## The goal
 ![[Modular Vault.canvas]]
 
-| # | Requirement |
-|---|---|
-| R1 | A session sees only the folders it uses: no personal guide, no personal notes |
-| R2 | Modules still link to the central wiki |
-| R3 | Knowledge never sees personal notes. Personal notes may see everything |
-| R4 | One Obsidian vault on the main machine, with every link, Base and backlink |
-| R5 | Shared rules, templates and classes reach every session, as wiki pages need them |
-| R6 | A module is available on its own on another machine, with its own history |
+| #   | Requirement                                                                      |
+| --- | -------------------------------------------------------------------------------- |
+| R1  | A session sees only the folders it uses: no personal guide, no personal notes    |
+| R2  | Modules still link to the central wiki                                           |
+| R3  | Knowledge never sees personal notes. Personal notes may see everything           |
+| R4  | One Obsidian vault on the main machine, with every link, Base and backlink       |
+| R5  | Shared rules, templates and classes reach every session, as wiki pages need them |
+| R6  | A module is available on its own on another machine, with its own history        |
 
 Knowledge, compiled from sources, is useful to coding and research sessions on any machine; personal material (the journal, Thinking notes, projects, records) is useful only to its owner. A firmware session should see the modules it needs and nothing else: no personal guide in its context, no route to personal notes. Another machine takes only the modules it wants, and on the main machine everything stays one Obsidian vault, linking to one central wiki. Visibility runs one way: knowledge never sees personal notes, and personal notes see everything.
 
@@ -39,7 +40,7 @@ Knowledge, compiled from sources, is useful to coding and research sessions on a
 | **Claude context** | The folder a session starts in, plus the folders it adds | Which guides load, which files it can reach |
 | **Git repository** | The folder that holds `.git/` | History, sync, what can be cloned or published |
 
-A modular vault draws one Obsidian vault around everything, one git repository per module, and a Claude context per session.
+A modular vault draws one Obsidian vault around everything, one git repository per module, and a Claude context per session. A module may also carry an `.obsidian/` of its own, which draws a second vault around it.
 
 Earlier designs treated a separate vault as the way to separate a folder, but a vault boundary changes only Obsidian's behaviour. The git boundary decides what travels together.
 
@@ -51,7 +52,7 @@ Earlier designs treated a separate vault as the way to separate a folder, but a 
 | Links resolve only inside the open vault[^nested] | A module opened as a vault of its own shows its links outward as unresolved, and tapping one creates an empty note |
 | Only moves made in Obsidian rewrite links | A move by shell or `git mv` breaks path links. Name links survive, because names are unique |
 | Bases filter by folder strings | A Base that names `Coding/wiki/…` shows nothing once the module sits elsewhere[^checks] |
-| Nested vaults are advised against, and fail on mobile for some users[^forum] | Modules stay folders of one vault, not vaults of their own |
+| Nested vaults are advised against, and fail on mobile for some users[^forum] | A module's own `.obsidian/` stays optional: the main vault holds every module as a folder either way |
 | Sync has one remote per vault; excluded folders are set per device[^sync] | A phone can skip modules without any vault boundary |
 
 In short, one vault keeps every link working, git inside it is invisible to Obsidian, and Bases are the weak point: no move rewrites the folder strings they filter by.
@@ -62,7 +63,7 @@ drive/
 └─ Root Vault/                 CLAUDE.md ......... loads for every session started anywhere below
    ├─ .claude/settings.json    ................... read only by a session started right here
    └─ Coding/                  ← start here: Coding's CLAUDE.md and settings.json load too
-      └─ wiki/                 CLAUDE.md ......... loads once Claude works on a file here (CLI)
+      └─ wiki/                 CLAUDE.md ......... loads once Claude works on a file here
 
 project/                       ← start here, then add Root Vault/Coding
    + Root Vault/Coding/        its own guide files: only with CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD
@@ -72,21 +73,22 @@ project/                       ← start here, then add Root Vault/Coding
 | Tested[^tests] | Start at the vault root | Start inside `Coding/` | Start in a project, add `Coding/` |
 |---|---|---|---|
 | Root guide | ✓ | ✓, from the parent folder | ✗ |
-| Coding's own `CLAUDE.md` | CLI: once Claude works in `Coding/`. Claudian: not loaded | ✓ | ✓, with the variable |
+| Coding's own `CLAUDE.md` | Once Claude works in `Coding/` | ✓ | ✓, with the variable |
 | Root `settings.json` | ✓ | ✗ | ✗ |
 | Coding's own `settings.json` | ✗ | ✓ (docs) | ✗ |
 | The project's settings | | | ✓ |
 
-| Mechanism | Behaviour |
-|---|---|
-| `@path` imports | Resolve from the importing file. An import from outside the working folders asks for approval once[^memory] |
-| `claudeMdExcludes` | Drops named guide files, matched by absolute-path glob, from any settings level[^memory] |
-| `blockReadsOutsideWorkingDirectories`, `blockWritesOutsideWorkingDirectories` | The file tools refuse paths outside the working folders, in every permission mode. Shell commands aren't covered[^settings] |
-| `additionalDirectories` in settings | Still an option, less needed once modules are cloned through git. Tested: from an untrusted project's own settings the folders weren't added, and through `--settings` they were readable but their guides didn't load[^tests] |
-| A junction to a module folder | The session follows it to the real folder and loads the guides above it, so it separates nothing[^tests] |
-| Auto memory | One memory folder per git repository, unless `autoMemoryDirectory` names another[^memory] |
+| Mechanism                                                                     | Behaviour                                                                                                                                                                                                                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@path` imports                                                               | Resolve from the importing file. An import from outside the working folders asks for approval once[^memory]                                                                                                                    |
+| A guide reached twice, by an `@` import and again up the tree                 | Loads once. Claude Code tracks loaded guides by path, so a guide imported by the root (`@Meta/CLAUDE.md`) needs no workaround[^tests]                                                                                          |
+| `claudeMdExcludes`                                                            | Drops named guide files, matched by absolute-path glob, from any settings level[^memory]                                                                                                                                       |
+| `blockReadsOutsideWorkingDirectories`, `blockWritesOutsideWorkingDirectories` | The file tools refuse paths outside the working folders, in every permission mode. Shell commands aren't covered[^settings]                                                                                                    |
+| `additionalDirectories` in settings                                           | Still an option, less needed once modules are cloned through git. Tested: from an untrusted project's own settings the folders weren't added, and through `--settings` they were readable but their guides didn't load[^tests] |
+| A junction to a module folder                                                 | The session follows it to the real folder and loads the guides above it, so it separates nothing[^tests]                                                                                                                       |
+| Auto memory                                                                   | One memory folder per git repository, unless `autoMemoryDirectory` names another[^memory]                                                                                                                                      |
 
-Guide files load from the folder a session starts in and every folder above it, joined from the drive root down, so the closest is read last. A `CLAUDE.md` in a subfolder loads only when Claude first works on a file there[^memory]: the CLI did that in a test, Claudian didn't[^tests]. Settings don't follow the tree: `.claude/settings.json` is read only from the starting folder[^settings]. So a session started inside a module of the main vault gets the root guide but none of the root's settings, its deny rules included.
+Guide files load from the folder a session starts in and every folder above it, joined from the drive root down, so the closest is read last. A `CLAUDE.md` in a subfolder loads only when Claude first works on a file there[^memory], in the CLI and in Claudian alike[^tests]. Settings don't follow the tree: `.claude/settings.json` is read only from the starting folder[^settings]. So a session started inside a module of the main vault gets the root guide but none of the root's settings, its deny rules included.
 
 An added folder brings its own guide files (`CLAUDE.md`, `.claude/CLAUDE.md`, `.claude/rules/*.md`) only with `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD` set[^memory], and never its parents' guides or its settings. A machine that wants one module alone clones it and starts a session inside it, so the added-folder routes matter mainly for sessions in other projects on the main machine.
 
@@ -107,7 +109,7 @@ An added folder brings its own guide files (`CLAUDE.md`, `.claude/CLAUDE.md`, `.
 | **Mount it** | `vault_setup.py mount <folder> <module>…` | Its own `CLAUDE.md`, through an `@` import in the folder's `CLAUDE.local.md`, approved once | The folder's own, with the module in `additionalDirectories` | A project or agent that keeps its own folder, with no launch flags ([[Vault Outside Sessions]]) |
 | **List it in settings** | `additionalDirectories` | Readable, but its guide didn't load in tests | The project's | A standing setup, less needed once modules are cloned |
 | **Be the default** | `VAULT_DEFAULT_DIR` and the `vault-default` plugin | None: a session-start hook names the folder, and Claude reads its guide only to file there | The session's own | A session that no guide, repository or vault maps |
-| **Start inside it, in the main vault** | Open a session in `Root Vault/Coding/` | Its own, and the root guide from the parent folder | Its own | Avoided: the root guide comes along |
+| **Start inside it** | Open a session in the module's folder, or open the folder as a vault, with its own `.obsidian/`, so Claudian starts there | Its own, plus the root guide when it sits inside the main vault | Its own | Working on one module. Inside the main vault, the root guide comes along |
 
 ## How modules connect back
 | Connection | Works in | Breaks when |
@@ -119,27 +121,13 @@ An added folder brings its own guide files (`CLAUDE.md`, `.claude/CLAUDE.md`, `.
 
 The full vault is the master wiki: only it sees every module, so it finds the connections and files them in the central wiki's `analyses/`. Sessions with one module draw on that work; they don't produce it.
 
-## Links across folders
-| From → to | Links[^links] | Mostly |
-|---|---|---|
-| Root wiki → personal folders | 933 | `domain` links to the hubs in `Domains/` |
-| Coding → personal folders | 71 | `domain` links to the Coding hub |
-| Coding → root wiki | 42 | Concept links |
-| Motor → personal folders | 39 | `domain` links to the Motor hub |
-| Personal → root wiki | 31 | In 16 notes |
-| Coding ↔ Motor | 7 | |
-
-The domain hubs account for nearly every link from knowledge into personal folders. With the hubs in Meta, few links cross that way.
-
 ## Considered and dropped
-| Approach | Why it went |
-|---|---|
-| A nested vault per domain | Changes only Obsidian, cuts links outward, and fails on mobile for some users |
-| Sibling vaults beside a central wiki vault | Links break between vaults, so there is no one vault |
-| Sparse copies of the one vault repository | Every copy carries the whole history, personal notes included |
-| A folder mirrored out with `git subtree` | Synced by hand, and the vault stays one repository |
-| A junction as a mount point | The session follows it to the real folder, guides and all |
-| Starting sessions inside a module folder of the main vault | The root guide loads from the parent folder |
+| Approach                                                   | Why it went                                                                   |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Sibling vaults beside a central wiki vault                 | Links break between vaults, so there is no one vault                          |
+| Sparse copies of the one vault repository                  | Every copy carries the whole history, personal notes included                 |
+| A folder mirrored out with `git subtree`                   | Synced by hand, and the vault stays one repository                            |
+| A junction as a mount point                                | The session follows it to the real folder, guides and all                     |
 
 ## What others do
 Karpathy's pattern keeps one wiki per purpose, each with its own schema file, and lists personal tracking and research as separate uses[^karpathy]. One guide builds a single brain with project folders that each carry their own `CLAUDE.md`, and opens a project folder as its own vault so that "Claude sees one project, not the chaos"[^0xkkai]. Another advises "don't build a second brain per project": every repository's `CLAUDE.md` points at the one vault, with "Do NOT read the wiki for general coding questions" as the cost control[^danikkk]. The Grok guide keeps one shared vault split into folders, with one bot per job, because one bot holding "rules for five jobs" makes the rules fight[^grok]. They converge on one knowledge base with a small, job-specific context per session, which is what modules give.
@@ -151,12 +139,11 @@ Karpathy's pattern keeps one wiki per purpose, each with its own schema file, an
 
 [^memory]: [Claude Code docs: How Claude remembers your project](https://code.claude.com/docs/en/memory), read 2026-12-03.
 [^settings]: [Claude Code docs: Settings files and precedence](https://code.claude.com/docs/en/settings), read 2026-12-03.
-[^tests]: Headless Claude Code sessions (v2.1.331) started from scratch folders on 2026-12-03 and 2026-12-04, and a Claudian session at the vault root.
+[^tests]: Headless Claude Code sessions (v2.1.331) started from scratch folders on 2026-12-03 and 2026-12-04, and a Claudian session at the vault root. On 2026-12-10 a Claudian session at the vault root read files in `Meta/`: `Meta/CLAUDE.md`, already imported by the root guide, didn't load again, and `Meta/Module Templates/Subject/CLAUDE.md` loaded once a file beside it was read.
 [^nested]: [Obsidian forum: Are nested vaults still not recommended?](https://forum.obsidian.md/t/are-nested-vaults-still-not-recommended-supported/42211).
 [^forum]: [Obsidian forum: Nested vaults, usage and risks](https://forum.obsidian.md/t/nested-vaults-usage-and-risks/6360).
 [^sync]: [Obsidian help: Sync settings](https://help.obsidian.md/sync/settings).
 [^checks]: Checked on 2026-12-03 and 2026-12-04: Obsidian's file index holds nothing under `.git/`, `[[CLAUDE]]` resolves to the root guide from notes in every folder, and the filters in `Coding/wiki/*.base` name `Coding/wiki/…`.
-[^links]: A link scan of the vault, 2026-12-02. The hubs still had plain names then, such as `Domains/AI.md`.
 [^gitignore]: [gitignore documentation](https://git-scm.com/docs/gitignore): patterns from `.gitignore` files take precedence over `$GIT_DIR/info/exclude`.
 [^diff]: [git-diff documentation](https://git-scm.com/docs/git-diff): rename detection (`-M`) and its limit (`-l`, `diff.renameLimit`).
 [^karpathy]: [[LLM Wiki idea file (Andrej Karpathy)]].

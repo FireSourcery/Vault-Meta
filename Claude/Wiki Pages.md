@@ -1,10 +1,11 @@
 ---
-type: note
+type: agent-context
+fileClass: Agent Context.class
 created: 2026-11-21
 domain:
   - "[[AI.domain]]"
-tags:
-  - claude-rules
+description: "Writing or editing a wiki page (source summary, entity, concept, synthesis, analysis)"
+tags: []
 created_by: claude
 ---
 
@@ -18,7 +19,6 @@ Part of [[CLAUDE]]. Read it before writing or editing a wiki page (source summar
 - Concepts (`wiki/concepts/`, or a domain folder's `wiki/concepts/`): ideas, methods and topics. Concept pages link to the entities they involve.
 - Synthesis: one overview per domain, `<Domain> overview.md` from `Meta/Templates/Synthesis.template.md`. It goes in the domain folder's `wiki/`, or in `wiki/synthesis/` for a domain without a folder.
 - Analyses (`wiki/analyses/`, or a domain folder's `wiki/analyses/`): your derived work, `type: analysis`, from `Meta/Templates/Analysis.template.md`.
-- People I know live in `People/` (`type: person`, from `Meta/Templates/Person.template.md`). Public figures from sources go in an entities folder with `type: person`. `Meta/Bases/Person.base` shows both.
 
 ## Page layout
 | Kind of page                 | Layers                                       | Footnote citations, connections as properties |

@@ -1,9 +1,8 @@
-# Embed in a page at a wiki's root, such as <Module>/wiki/<Module> Concepts.md: lists the concepts in that page's folder.
 filters:
   and:
     - file.ext == "md"
     - file.inFolder(this.file.folder)
-    - 'type == "concept"'
+    - type == "concept"
 formulas:
   picture: if(cover, cover, file.backlinks.map(value.asFile().properties.thumbnail).filter(value)[0])
 properties:

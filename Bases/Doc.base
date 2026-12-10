@@ -1,0 +1,59 @@
+filters:
+  and:
+    - file.ext == "md"
+    - type == "doc"
+    - not:
+        - file.basename.endsWith(".template")
+        - file.inFolder(".trash")
+properties:
+  file.name:
+    displayName: Doc
+  note.description:
+    displayName: Description
+  note.status:
+    displayName: Status
+  note.updated:
+    displayName: Updated
+  note.domain:
+    displayName: Domain
+  note.inputs:
+    displayName: Inputs
+views:
+  - type: table
+    name: All docs
+    order:
+      - file.name
+      - description
+      - status
+      - updated
+      - domain
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: By folder
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - description
+      - status
+      - updated
+  - type: table
+    name: Recently updated
+    order:
+      - file.name
+      - description
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: No description
+    filters:
+      and:
+        - description.isEmpty()
+    order:
+      - file.name
+      - file.folder

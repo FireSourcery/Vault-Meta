@@ -1,10 +1,11 @@
 ---
-type: note
+type: agent-context
+fileClass: Agent Context.class
 created: 2026-11-12
 domain:
   - "[[AI.domain]]"
-tags:
-  - claude-rules
+description: "Ingesting a textbook or long technical source (math, computer science, engineering)"
+tags: []
 created_by: claude
 ---
 

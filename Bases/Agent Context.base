@@ -1,0 +1,43 @@
+filters:
+  and:
+    - file.ext == "md"
+    - type == "agent-context"
+    - not:
+        - file.basename.endsWith(".template")
+        - file.inFolder(".trash")
+properties:
+  file.name:
+    displayName: Agent context
+  note.description:
+    displayName: Read when
+  note.updated:
+    displayName: Updated
+  note.domain:
+    displayName: Domain
+views:
+  - type: table
+    name: All agent context
+    order:
+      - file.name
+      - description
+      - updated
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: By folder
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - description
+      - updated
+  - type: table
+    name: No description
+    filters:
+      and:
+        - description.isEmpty()
+    order:
+      - file.name
+      - file.folder

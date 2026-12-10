@@ -101,11 +101,21 @@ src/                                        src/
 | Software | A wiki module |
 |---|---|
 | Layer folders: `controllers/`, `models/` | Access folders: `raw/`, `wiki/` |
+| Data, which some conventions call the model | `raw/`: the sources |
+| Logic | Rules: `CLAUDE.md` and the rule files it loads, which can be a folder |
+| Model, or view model | `wiki/`: the pages compiled from the sources |
 | `test/` mirrors `main/` | `wiki/sources/` mirrors `raw/` |
 | A feature folder, its tests beside its code | An element folder, its pages beside their sources |
 | `shared/`, by kind | `wiki/concepts/`, `wiki/entities/`, by kind |
 
 Software projects face the same choice. Type first groups code by its role, so one feature is spread across every layer folder. When tests get a tree of their own, the tree is kept twice, as in Maven's standard layout, where `src/test/java` repeats the package folders of `src/main/java`. Feature first gives each feature one folder, with its tests beside its code, as Go keeps `_test.go` files in the package's own folder. Code that several features use stays by kind in a shared folder, as concept and entity pages do here. A modular vault already splits into modules the way a project splits into feature modules; this feature carries the same choice one level down, into the module.
+
+The layers line up with software's loosely, not with any one convention:
+- **`raw/` is the data**, which some conventions call the model layer.
+- **The rules are the logic.** `CLAUDE.md` holds instructions and rules, and Claude Code can split them into a folder, `.claude/rules/`, one topic per file[^claude-code-memory]. Anthropic compares writing such instructions to putting together an onboarding guide for a new hire[^anthropic-skills]: the agent stays a generalist, and the rules say how this module works.
+- **The wiki is a model or a view model**, depending on where the line is drawn. Read as the model, its entity and concept pages are the structure built from the data. Read as a view model, it is the data shaped for its readers, compiled once and kept current rather than derived again for each question[^karpathy-core].
+
+Access first is layer first, one folder per layer. Anthropic points out that the folder itself tells the agent what a file is for: a `test_utils.py` in a `tests` folder implies a different purpose[^anthropic-context]. Element first is feature first: one element's data and pages share a folder, and the stage subfolder (`_raw/`) carries that signal instead. The logic can follow either convention. Rules for the whole module stay in one place, like shared code. A rule for one element can sit in the element's folder, because Claude Code loads a subfolder's `CLAUDE.md` on demand. Or it can be scoped to the element by path: a rule file with a `paths` field loads only when Claude works with matching files[^claude-code-memory].
 
 ## Where it pays
 | Use | Elements | One element's folder holds |
@@ -152,3 +162,7 @@ The LLM wiki pattern is **access first**: the top folder says who may change a f
 - Jekyll keeps unpublished posts in a `_drafts/` folder, a precedent for the name.
 
 [^karpathy]: [[llm-wiki (Clipping)#Architecture]].
+[^karpathy-core]: [[llm-wiki (Clipping)#The core idea]].
+[^claude-code-memory]: Anthropic, [How Claude remembers your project](https://code.claude.com/docs/en/memory), Claude Code docs: "Organize rules with `.claude/rules/`" and "Path-specific rules".
+[^anthropic-skills]: Anthropic, [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills), 2025-10-16.
+[^anthropic-context]: Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), section on just-in-time context.

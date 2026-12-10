@@ -1,13 +1,16 @@
 ---
-type: note
+type: doc
+fileClass: Doc.class
 created: 2026-12-05
-updated: 2026-12-09
+updated: 2026-12-10
 status: draft
 domain:
   - "[[AI.domain]]"
 inputs:
   - "[[Classes and Templates]]"
   - "[[LLM Wiki]]"
+  - "[[LLM Wikis by Purpose]]"
+  - "[[Wiki Pages]]"
 tags:
   - vault-design
 created_by: claude
@@ -16,7 +19,7 @@ created_by: claude
 # Object Notes
 
 > [!abstract] Summary
-> An object type in Meta is three files named alike: a **template** that makes a note, a **class** that holds the type's fields for the Fileclass plugin, which a note joins through its `fileClass` property, and a **Base** that lists every note of the type. Meta keeps two sets of objects with them: wiki pages, which Claude compiles from sources and which need a class only for entities, and records, such as meetings and accounts, where the class matters most. Fileclass covers the schema work inside Obsidian; agents still need the same jobs as commands that read the same class files. A checklist of what a full object notes system needs, and where Meta falls short, closes the page.
+> An object type in Meta is three files named alike: a **template** that makes a note, a **class** that holds the type's fields for the Fileclass plugin, which a note joins through its `fileClass` property, and a **Base** that lists every note of the type. Wiki pages are object types like any other. Every wiki shares five: source, concept, entity, synthesis and analysis. A purpose adds its own where its pages carry fields worth sorting and checking, such as meetings and decisions in personal and team wikis. Fileclass covers the schema work inside Obsidian; agents still need the same jobs as commands that read the same class files. A checklist of what a full object notes system needs, and where Meta falls short, closes the page.
 
 ## What Meta offers: a template, a class and a Base
 | Piece | File | Holds | Read by |
@@ -40,35 +43,29 @@ flowchart LR
 
 The three are named alike, so any one leads to the other two wherever Meta sits. The template's properties and the class's fields derive from each other ([[Classes and Templates]]), but the class frontmatter is the only copy of the field types and options. It holds no comments: Fileclass writes class frontmatter through Obsidian, which drops them, and it has no description option[^fc]. So the class note's body, which Fileclass ignores, carries what a person needs: a line on what the class covers, a Fields section that says only what a field means, and the Base embedded under `## Every <name>`, which makes the class note the type's index page. The Base owns the list itself, its views, filters and columns. `Class.template.md`, the template for class notes, sits in `Meta/Classes/`, so Fileclass reads it as a class named "Class.template"; its frontmatter stays empty, so that class can't make or bind notes.
 
-## Two sets of objects
-| | Wiki pages | Records |
-|---|---|---|
-| Types | Source, concept, entity, synthesis, analysis | Account, idea, meeting, person, project, todo list, zettel |
-| A note is | A page about an idea or a named thing, compiled from sources | A record of one thing |
-| Its shape | Prose with footnotes, in two layers | Properties first, a short body |
-| Written by | Claude, from `raw/` | The owner, a form, an import |
-| Template | Each type | Each type |
-| Class | Entity only | Each type |
-| Base | `Wiki <Category>.base`, by `type` inside `wiki/`, and the lenses a module embeds | `<Name>.base`, by `type` |
-| Its rules | [[Wiki Pages]] | Its class |
-| Grows by | Ingest | Creating, importing |
-| Checked by | Lint (`/tidy`) | Validation against the class |
-| Examples | Field-Oriented Control, Halting Problem | A meeting, an account, a person |
+## Object types by wiki purpose
+| Object type | Files in Meta | Knowledge | Personal | Team |
+|---|---|---|---|---|
+| ***Every wiki*** | | | | |
+| Source | `Source Summary` template; `Wiki Sources` Base | An article, paper, book or transcript | A record: a bill, a lab result, a contract | A transcript, thread, ticket or spec |
+| Concept | `Concept` template; `Wiki Concepts` Base | An idea, method or topic | A condition, plan or policy | A process or runbook; a segment or pricing rule |
+| Entity | `Entity` template and class; `Wiki Entities` Base | A person, organization, tool, product or channel in the sources | A provider, employer or possession; an account, as the provider's page with a ledger | A product, its specs as properties; a customer, distributor or competitor; a person and their role |
+| Synthesis | `Synthesis` template; `Wiki Synthesis` Base | An overview per domain | An overview per area, with a timeline | An overview per area |
+| Analysis | `Analysis` template; `Wiki Analyses` Base | A comparison or an answer | A review, such as subscriptions or insurance | A comparison or a recommendation |
+| ***Added by a purpose*** | | | | |
+| Textbook chapter | `Textbook Chapter` template | A source page per chapter ([[Textbooks and Technical Sources]]) | — | — |
+| Saved media | [[Media.class]], a parent class per kind of media; a Base per collection | A source page per saved post or video | — | — |
+| Meeting | `Meeting` template, class and Base | — | A meeting, in `wiki/meetings/` | A meeting: attendees, notes and follow-ups, in `wiki/meetings/` |
+| Decision | `type: decision`; no template yet | — | A decision or a conflict record | A decision: what, why, who, when, and what it `replaces` |
 
-```mermaid
-flowchart LR
-  R["raw/ sources"] -->|"ingest"| W["Wiki pages"]
-  F["Forms, imports"] -->|"create"| O["Records"]
-  T["Templates"] -.->|"shape"| W
-  T -.->|"shape"| O
-  C["Classes"] -.->|"schema"| O
-  C -.->|"schema"| E
-  W --- E["Entity pages:<br/>wiki pages with a class"]
-  B["Bases"] -.->|"views"| W
-  B -.->|"views"| O
-```
+Wiki pages use the same three files as every other object: a template makes the page, a Base lists it, and a class holds its fields where they matter. They differ only in how they arrive, compiled from `raw/` by ingest instead of made by hand, and in where their Bases look: the wiki-wide `Wiki <Category>` Bases find a type inside any `wiki/` folder, and each module's Dashboard embeds a lens of them ([[Base Filters and Views]]).
 
-Every note system holds two kinds of note: pieces of writing, read from top to bottom, and records, where the properties are the point. Meta has object types for both, built from the same three files; they differ in who writes the notes and what a note is for. Karpathy's LLM Wiki compiles sources into prose pages that an agent keeps up ([[LLM Wiki]]). That suits knowledge, not records: a meeting isn't compiled from a source, and its value is in fields that can be sorted, filtered and checked. So the wiki set leans on its templates, its rules and its Bases, and needs a class only where its pages are records too: **entity pages**, wiki pages about named things, bound to [[Entity.class]] so that a person in the wiki stays apart from a person the owner knows ([[Person.class]]). Records lean on the class, since their fields are the point.
+- **Five types are shared.** Every purpose in [[LLM Wikis by Purpose]] compiles its sources into concepts, entities, an overview and analyses, so one set of templates and the rules in [[Wiki Pages]] serve them all. What changes from one purpose to the next is what a page is about, as the columns show, not its type.
+- **A purpose adds a type when its pages are records.** A meeting's value is its date, attendees and follow-ups; a decision's is when it was made and what it replaces. Those are the fields that get sorted, filtered and checked, so personal and team wikis give meetings and decisions types of their own. A knowledge wiki's pages are mostly prose, so it leans on templates and rules, and adds types only for kinds of source: textbook chapters and saved media.
+- **Classes follow the fields.** Among the wiki types only Entity, Meeting and Media have a class so far. A purpose's own types are where a class pays off first; a concept page gains little from one.
+
+> [!question] The central wiki
+> The Knowledge column fits a subject module (`Meta/Module Templates/Subject/`) as well as the central wiki, which gathers the subjects without a module of their own. The central wiki may be reworked, and its types with it.
 
 ## The same class file, for people and for agents
 | Job | In Obsidian (Fileclass) | For agents (Meta's plugin, to build) |
@@ -84,7 +81,7 @@ Fileclass is the most developed tool for this in Obsidian, and nothing here shou
 ## Reference: what an object notes system needs
 | # | Capability | What it means | Here now | Gap |
 |---|---|---|---|---|
-| 1 | Types | A list of the kinds of object | `Meta/Classes/`, 9 classes | |
+| 1 | Types | A list of the kinds of object | `Meta/Classes/`, 11 classes | |
 | 2 | Schema | Fields, each with a type and options | Class frontmatter; Fileclass offers 28 field types[^fc] | |
 | 3 | Constraints | Required fields, allowed values, formats | Fileclass checks `required`, Select lists and formats[^fc] | Not used yet |
 | 4 | Binding | How a note says what it is | `fileClass`, plain text, beside `type` | Two properties for one fact |

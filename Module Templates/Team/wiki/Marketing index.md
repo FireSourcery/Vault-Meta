@@ -4,7 +4,7 @@ created: 2026-12-05
 tags:
   - wiki
   - index
-description: "Every page in Meta/Design/LLM Wikis by Purpose/Marketing-Vault-Example/wiki/ with its one-line description, as plain text"
+description: "Every page in Meta/Docs/LLM Wikis by Purpose/Marketing-Vault-Example/wiki/ with its one-line description, as plain text"
 created_by: claude
 ---
 
