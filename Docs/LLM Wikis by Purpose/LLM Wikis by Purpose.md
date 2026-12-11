@@ -2,7 +2,7 @@
 type: doc
 fileClass: Doc.class
 created: 2026-12-04
-updated: 2026-12-10
+updated: 2026-12-11
 status: draft
 domain:
   - "[[AI.domain]]"
@@ -96,5 +96,23 @@ A personal wiki's sources are records, not writing about a subject. They are mos
 
 A team wiki's sources are the team's own traffic, and it fails differently: a wrong page misleads colleagues, and an unreviewed rewrite of a decision can quietly change policy. That is why review sits in the pipeline, as in code review, why provenance needs dates and authors (the same question has different answers at different times), and why a decision is replaced, never rewritten. Splitting the wiki into modules lets repository permissions do the access control, while the shared Meta keeps every module's pages in the same shape.
 
+#### A team wiki is a live workspace
+| The pattern assumes | A live team workspace also has |
+|---|---|
+| Sources arrive finished and never change (`raw/`) | Material still being written: test forms half filled, a note ending "update" |
+| Pages converge on settled knowledge | Matters under investigation, such as a fault nobody has explained yet |
+| One kind of input: sources about a subject | Work state: cards, runs in progress, decisions pending |
+| Sources accumulate and are kept | Temporary material, such as debug runs, that can be deleted once its answer is kept |
+
+Karpathy's list of uses names the team case: "an internal wiki maintained by LLMs, fed by Slack threads, meeting transcripts, project documents, customer calls"[^karpathy-uses]. The pattern fits research and knowledge best, where sources are finished and pages settle. A team's own traffic arrives unfinished and keeps changing, so a team wiki rubs against it. The Dev Team module, the first in use, meets it in three ways for now, and the rest is to be worked out as the team uses it:
+
+- **Live material stays out of `raw/` and `wiki/`.** A `Workbench/` folder holds runs in progress. A finished run is promoted to `raw/` if it's kept, or archived or deleted if it only served debugging.
+- **Work state lives on a board** of card notes with a `stage`, not in the wiki.
+- **Unsettled pages are marked, not kept out.** A concept or entity page carries `status: testing` until its matter settles, then `stable`. The alternative is to reserve the wiki for settled matters only.
+
+[[Element First Wiki Layout]] bears on all three. A Workbench run folder is already element first: one folder holds a run's data and its write-up. Its `_draft/` stage, for pages not yet settled, would mark the unsettled by place instead of by property.
+
 ### Knowledge
 The knowledge wiki is the purpose the pattern was first written for: sources on subjects, compiled into concept, entity and overview pages. It is Meta's default, and [[Wiki Pages]] sets out its pages. Reference material such as datasheets and manuals behaves differently inside it, as [[Reference Material in a Module]] sets out.
+
+[^karpathy-uses]: [[llm-wiki (Clipping)#The core idea]].

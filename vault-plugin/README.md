@@ -3,12 +3,13 @@
 The modular vault's plugin: the routines `/ingest`, `/process-inbox`, `/ask`, `/tidy` and `/weekly-review`, and the setup script. It lives in Meta, the core that every vault clones or maps, and Meta is its marketplace, `modular-vault`: add the Meta folder, or Meta's repository, as a marketplace. Why it is packaged this way: *Modular Vault* and *Vault Packaging Comparison*, in `Meta/Docs/Modular Vault/`. The same marketplace holds a second plugin, `vault-default`, which gives sessions that nothing maps a default vault folder: its [README](../vault-default/README.md).
 
 ## Set up a vault on a new machine
+A new vault can instead start from [MetaVault](https://github.com/FireSourcery/MetaVault), a starter with Meta as a submodule: its README has the steps. For a vault that already exists:
 1. Clone Meta into the vault folder as `Meta/`, and beside it the modules this machine uses.
 2. Run the setup script:
    ```
    python -I Meta/vault-plugin/scripts/vault_setup.py vault <vault folder>
    ```
-   It writes, each only where missing: the root guide `CLAUDE.md`, which imports Meta's shared rules; `.obsidian/`, copied from `Meta/example.obsidian/`, with the Obsidian plugins downloaded into it (below; `--no-plugins` skips them). It sets `VAULT_ROOT_DIR` (removing an old `VAULT_DIR`), the marketplace and the plugin in `.claude/settings.json`.
+   It writes the root guide `CLAUDE.md`, which imports Meta's shared rules, where it is missing; the vault keeps its own Obsidian settings. It sets `VAULT_ROOT_DIR` (removing an old `VAULT_DIR`), the marketplace and the plugin in `.claude/settings.json`.
 3. In the vault folder, install and turn on the plugin:
    ```
    claude plugin install vault@modular-vault --scope project
@@ -16,16 +17,16 @@ The modular vault's plugin: the routines `/ingest`, `/process-inbox`, `/ask`, `/
    ```
 
 ## Obsidian plugins
-Meta keeps no plugin code. `Meta/example.obsidian/` holds each plugin's settings (`data.json`), and `Meta/obsidian-plugins.json` lists the plugins turned on there, each with its version and GitHub repo. Run from the vault root:
+A vault's `obsidian-plugins.json`, at its root, lists the community plugins turned on in its `.obsidian/`, each with its version and GitHub repo. MetaVault, the starter, keeps the one a new vault begins with, beside each plugin's settings (`data.json`) and no plugin code. Run from the vault root:
 
-- **After changing the plugins** (turning one on or off in `example.obsidian/community-plugins.json`, or updating one in your vault):
+- **After changing the plugins** (turning one on or off in `.obsidian/community-plugins.json`, or updating one):
   ```
   python -I Meta/vault-plugin/scripts/plugin_manifest.py export
   ```
-  Names and versions come from the plugins installed in the vault: `--vault`, else the vault you run it in, else `$VAULT_ROOT_DIR`. Repos come from Obsidian's community plugin list. A plugin outside that list is named in the output: set its `repo` in the manifest by hand, and the next export keeps it. The export also names any settings file that holds a filled-in key, token, secret or password, and then exits 1: clear it before you commit.
-- **Install them into a vault** (the setup script does this for a new vault):
+  It reads the `.obsidian/` of the vault you run it in (`--from` names another) and writes that vault's `obsidian-plugins.json` (`--out`). Names and versions come from the plugins installed there, else in `--vault`, else `$VAULT_ROOT_DIR`. Repos come from Obsidian's community plugin list. A plugin outside that list is named in the output: set its `repo` in the manifest by hand, and the next export keeps it. The export also names any settings file that holds a filled-in key, token, secret or password, and then exits 1: clear it before you commit.
+- **Install them into a vault**, from its own `obsidian-plugins.json` unless `--manifest` names another:
   ```
-  python -I Meta/vault-plugin/scripts/plugin_manifest.py install <vault folder> [--enable] [--force] [--dry-run]
+  python -I Meta/vault-plugin/scripts/plugin_manifest.py install <vault folder> [--manifest FILE] [--enable] [--force] [--dry-run]
   ```
   Each plugin comes from its GitHub release at the recorded version, as Obsidian installs it; settings already there are kept. Plugins already at that version are skipped unless `--force`. `--enable` also turns them on.
 

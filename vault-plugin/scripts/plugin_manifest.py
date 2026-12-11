@@ -4,9 +4,9 @@
     python -I plugin_manifest.py export [--from OBSIDIAN_DIR] [--vault VAULT] [--out FILE]
     python -I plugin_manifest.py install VAULT [--manifest FILE] [--force] [--enable] [--dry-run]
 
-export   Writes the manifest (default Meta/obsidian-plugins.json) from the plugins
-         turned on in OBSIDIAN_DIR/community-plugins.json (default
-         Meta/example.obsidian):
+export   Writes the manifest (default: obsidian-plugins.json in the vault you
+         run it in) from the plugins turned on in
+         OBSIDIAN_DIR/community-plugins.json (default: that vault's .obsidian):
            name, version   from each plugin's manifest.json, in
                            OBSIDIAN_DIR/plugins/<id>/, else in the vault's
                            .obsidian/plugins/<id>/ (--vault, else the vault
@@ -23,7 +23,12 @@ install  Downloads each plugin in the manifest from its GitHub release, at the
          already there (data.json) are kept. A plugin already installed at the
          recorded version is skipped unless --force. --enable also turns the
          plugins on in VAULT/.obsidian/community-plugins.json. Exits 1 if any
-         plugin could not be installed.
+         plugin could not be installed. The manifest defaults to
+         VAULT/obsidian-plugins.json.
+
+A vault is the nearest folder at or above the current one that holds
+Meta/CLAUDE.md, or maps Meta (a module vault). MetaVault, the starter a new
+vault is cloned from, keeps the manifest beside its .obsidian/.
 """
 from __future__ import annotations
 
@@ -37,9 +42,7 @@ import urllib.request
 from collections.abc import Mapping
 from pathlib import Path
 
-META = Path(__file__).resolve().parents[2]
-EXAMPLE = META / "example.obsidian"
-MANIFEST = META / "obsidian-plugins.json"
+MANIFEST_NAME = "obsidian-plugins.json"
 REGISTRY = "https://raw.githubusercontent.com/obsidianmd/obsidian-releases/HEAD/community-plugins.json"
 RELEASE = "https://github.com/{repo}/releases/download/{tag}/{file}"
 ABOUT = ("Obsidian community plugins a new vault starts with. Written by "
@@ -271,22 +274,28 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="command", required=True)
     e = sub.add_parser("export", help="write the manifest from the plugins turned on")
-    e.add_argument("--from", dest="src", default=str(EXAMPLE), help="an .obsidian folder (default: Meta/example.obsidian)")
+    e.add_argument("--from", dest="src", help="an .obsidian folder (default: the .obsidian of the vault you're in)")
     e.add_argument("--vault", help="a vault whose installed plugins give name and version (default: the vault you're in, then $VAULT_ROOT_DIR)")
-    e.add_argument("--out", default=str(MANIFEST))
+    e.add_argument("--out", help=f"the manifest to write (default: {MANIFEST_NAME} in the vault you're in)")
     e.add_argument("--registry", default=REGISTRY, help="URL of Obsidian's community plugin list")
     i = sub.add_parser("install", help="download the manifest's plugins into a vault")
     i.add_argument("vault")
-    i.add_argument("--manifest", default=str(MANIFEST))
+    i.add_argument("--manifest", help=f"the manifest to read (default: VAULT/{MANIFEST_NAME})")
     i.add_argument("--force", action="store_true", help="download even plugins already at the recorded version")
     i.add_argument("--enable", action="store_true", help="also turn the plugins on")
     i.add_argument("--dry-run", action="store_true")
     i.add_argument("--release", default=RELEASE, help="URL template for release files: {repo}, {tag}, {file}")
     args = ap.parse_args()
     if args.command == "export":
+        here = enclosing_vault(Path.cwd())
+        if here is None and not (args.src and args.out):
+            sys.exit("Not in a vault: run it in the vault whose plugins to record, or pass --from and --out.")
+        src = Path(args.src) if args.src else here / ".obsidian"
+        out = Path(args.out) if args.out else here / MANIFEST_NAME
         vault = resolve_vault(args.vault, Path.cwd(), os.environ, Path(__file__).resolve().parent)
-        sys.exit(export(Path(args.src), Path(vault) if vault else None, Path(args.out), args.registry))
-    sys.exit(install(Path(args.vault), Path(args.manifest), args.force, args.enable, args.dry_run, args.release))
+        sys.exit(export(src, Path(vault) if vault else None, out, args.registry))
+    manifest = Path(args.manifest) if args.manifest else Path(args.vault) / MANIFEST_NAME
+    sys.exit(install(Path(args.vault), manifest, args.force, args.enable, args.dry_run, args.release))
 
 
 if __name__ == "__main__":

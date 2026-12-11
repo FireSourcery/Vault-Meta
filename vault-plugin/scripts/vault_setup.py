@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
 """Set up a vault built on Meta, or a project, agent or module vault that uses its modules.
 
-    python vault_setup.py vault VAULT_ROOT [--no-plugins] [--dry-run]
+    python vault_setup.py vault VAULT_ROOT [--dry-run]
     python vault_setup.py mount TARGET MODULE [MODULE ...] [--vault VAULT] [--meta META] [--plugin] [--dry-run]
 
-vault   A new vault on a machine: VAULT_ROOT holds a clone of Meta and the
-        modules this machine uses. Writes, only where missing:
-          CLAUDE.md               the root guide, importing Meta/CLAUDE.md
-          .obsidian/              copied from Meta/example.obsidian; the
-                                  Obsidian plugins in Meta/obsidian-plugins.json
-                                  are then downloaded into it (plugin_manifest.py
-                                  install), unless --no-plugins
-        and sets, in .claude/settings.json, VAULT_ROOT_DIR (removing an old
-        VAULT_DIR) and the vault plugin's marketplace (Meta, whose
-        .claude-plugin/marketplace.json lists Meta/vault-plugin) with the
-        plugin enabled.
+vault   A vault that adopts Meta: VAULT_ROOT holds a clone of Meta and the
+        modules this machine uses. Writes the root guide, CLAUDE.md, importing
+        Meta/CLAUDE.md, where it is missing, and sets, in .claude/settings.json,
+        VAULT_ROOT_DIR (removing an old VAULT_DIR) and the vault plugin's
+        marketplace (Meta, whose .claude-plugin/marketplace.json lists
+        Meta/vault-plugin) with the plugin enabled. The vault keeps its own
+        Obsidian settings. A new vault starts from MetaVault instead, which
+        brings Obsidian's settings and the plugin manifest.
 
 mount   A project, agent or module vault outside the Root Vault, that reads some
         modules, named on the command line, and Meta, the shared core. TARGET is
@@ -551,7 +548,7 @@ def root_guide(modules: list[str]) -> str:
     return "\n".join(lines)
 
 
-def new_vault(root: Path, dry: bool, plugins: bool = True) -> None:
+def new_vault(root: Path, dry: bool) -> None:
     root = root.resolve()
     meta = root / "Meta"
     if not (meta / "CLAUDE.md").is_file():
@@ -578,27 +575,10 @@ def new_vault(root: Path, dry: bool, plugins: bool = True) -> None:
     write_json(settings_file, settings, dry)
     done.append(str(settings_file))
 
-    obsidian, example = root / ".obsidian", meta / "example.obsidian"
-    fresh = not obsidian.exists() and example.is_dir()
-    if fresh:
-        if not dry:
-            shutil.copytree(example, obsidian)
-        done.append(str(obsidian))
-
     print(f"Vault: {root}; modules: {', '.join(modules) or 'none'}")
     for path in done:
         print(("Would write " if dry else "Wrote ") + path)
 
-    manifest = meta / "obsidian-plugins.json"
-    if manifest.is_file():
-        install = [sys.executable, "-I", str(Path(__file__).resolve().with_name("plugin_manifest.py")),
-                   "install", str(root), "--manifest", str(manifest)]
-        if fresh and plugins and not dry:
-            print("Obsidian plugins:")
-            if subprocess.run(install).returncode:
-                print(f"Some plugins weren't installed. Retry: python -I {install[2]} install {root}")
-        else:
-            print(f"Obsidian plugins: python -I {install[2]} install {root}")
     print(f"Then, in {root}: claude plugin install {PLUGIN} --scope project, and "
           f"claude plugin enable {PLUGIN} --scope project")
 
@@ -608,7 +588,6 @@ def main() -> None:
     sub = ap.add_subparsers(dest="command", required=True)
     v = sub.add_parser("vault", help="set up a new vault root")
     v.add_argument("root")
-    v.add_argument("--no-plugins", action="store_true", help="don't download the Obsidian plugins")
     v.add_argument("--dry-run", action="store_true")
     m = sub.add_parser("mount", help="let a project, agent or module vault read modules and Meta")
     m.add_argument("target", help="the project, agent or module vault to map the modules into")
@@ -620,7 +599,7 @@ def main() -> None:
     m.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     if args.command == "vault":
-        new_vault(Path(args.root), args.dry_run, not args.no_plugins)
+        new_vault(Path(args.root), args.dry_run)
     else:
         mount(Path(args.target), args.modules, args.vault, args.meta, args.plugin, args.dry_run)
 

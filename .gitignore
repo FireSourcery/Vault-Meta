@@ -1,8 +1,4 @@
 __pycache__/
-# Obsidian plugin code is downloaded from obsidian-plugins.json (vault-plugin/scripts/plugin_manifest.py);
-# example.obsidian keeps only each plugin's settings
-example.obsidian/plugins/*/*
-!example.obsidian/plugins/*/data.json
 # Each vault's own settings for the wiki tools; copy wiki-layout.example.toml to start one
 Claude/Wiki Layout/wiki-layout.toml
 # Tests whose fixtures name the author's own vault folders

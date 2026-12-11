@@ -26,7 +26,7 @@ created_by: claude
 |---|---|:-:|:-:|:-:|
 | G1 One version | gate | **✓** | ✓ | ✓ |
 | G2 Personal stays | gate | **✓**, by structure | ✓, by configuration: a whitelist, each machine's exclude, or a private fork | ✓, by configuration: a whitelist in Meta's own exclude |
-| C1 Setup | 2 | **2**, with MetaVault and the setup script | 2, with the local files | 2 · 2, with the setup script |
+| C1 Setup | 2 | **2**, a clone of MetaVault and one command | 2, with the local files | 2 · 2, with the setup script |
 | C2 Existing vault | 3 | **2** | 1: the root must become the framework's clone | 2 · 2: an existing vault takes folder mode, and its `.gitignore` can't name `Meta/` |
 | C3 Updating | 3 | **2** | 1: merges into the owner's tree; tracked `.obsidian/` files conflict | 2 · 1: root mode pulls the tracked `.obsidian/` files too |
 | C4 Privacy by structure | 3 | **2** | 1: personal files sit in the framework's tree | 1 · 1: personal files sit in Meta's work tree |
@@ -77,7 +77,7 @@ Where the outer folders keep their history, in the root's repository, a reposito
 - `Root Vault/`, the vault's own repository or none: its guide, which imports Meta's shared rules, `.obsidian/`, Meta and the modules recorded as submodules or listed in its `.gitignore`, and the outer folders
   - `Meta/`, a repository of its own: the plugins, rules, templates, classes, Bases, default domain hubs and tools
   - `Coding/`, `Knowledge/` …, a repository each
-- `Second Vault/`, cloned from the MetaVault starter, whose history the owner replaces: its root guide and `.obsidian/`, copied once
+- `Second Vault/`, cloned from the MetaVault starter, then pointed at the owner's remote: its root guide and `.obsidian/`, copied once
   - `Meta/` and `Coding/`, clones of the same repositories, `Meta/` as a submodule
 
 Three things follow from Meta being a repository of its own:
@@ -85,7 +85,7 @@ Three things follow from Meta being a repository of its own:
 - **Updates.** A pull inside `Meta/` changes Meta's files and nothing else, so an update never meets the owner's edits.
 - **Privacy by structure.** Meta's tree holds only Meta, so nothing personal can reach its origin, whatever the owner's ignore rules say.
 
-What it lacks is a root of its own on a new machine. A second package supplies it: MetaVault, a starter holding the root's first files with Meta as a submodule. A new vault is then one clone and one run of the setup script, about as many steps as the framework's clone and its local files ([[Modular Vault#A new vault starts from MetaVault]]). The price is that the starter's Obsidian settings are copied once and drift instead of staying in step.
+What it lacks is a root of its own on a new machine. A second package supplies it: MetaVault, a starter holding the root's first files with Meta as a submodule. A new vault is then one clone and one command that registers Meta as the plugin marketplace, about as many steps as the framework's clone and its local files ([[Modular Vault#A new vault starts from MetaVault]]). The price is that the starter's Obsidian settings are copied once and drift instead of staying in step.
 
 ### Meta under a framework repository (rejected)
 - `Root Vault/`, the framework's repository: `CLAUDE.md` (the shared rules), `.claude/`, chosen `.obsidian/` files, and `Meta/`, a folder with no `.git` of its own. Not in git: `CLAUDE.local.md` (the owner's guide), `.claude/settings.local.json` (the vault's path) and `.git/info/exclude`, which ignores or includes the outer folders
@@ -153,7 +153,7 @@ Dropped earlier: the plugin in a general plugin collection outside the vault, wh
 | | **Meta as a repository** | Meta under a framework repository | Meta's work tree at the root |
 |---|---|---|---|
 | 1 | Clone MetaVault with its submodules as `Second Vault/` | Clone the framework as `Second Vault/` | Clone Meta into `Second Vault/Meta/` without checking out |
-| 2 | Run Meta's setup script: Meta's repository into `Meta/.git`, the starter's history replaced, this machine's paths | Write the local files: the owner's guide, the vault's path, the exclude | Run Meta's setup script: work tree, mode, whitelist, checkout; in folder mode also the root guide and Obsidian settings |
+| 2 | Register Meta as the plugin marketplace, in this machine's local settings, and point the history at the owner's remote | Write the local files: the owner's guide, the vault's path, the exclude | Run Meta's setup script: work tree, mode, whitelist, checkout; in folder mode also the root guide and Obsidian settings |
 | 3 | Clone the modules it wants | Clone the modules it wants | Clone the modules it wants |
 | Obsidian settings | Copied once from MetaVault: they drift | Tracked by the framework: they stay in step | Root mode: tracked, in step · folder mode: copied, they drift |
 | Updating Meta | A pull inside `Meta/`, which touches nothing else | A pull at the vault root, merged into the owner's tree | A pull inside `Meta/`: only `Meta/` in folder mode, the shared guide and settings too in root mode |

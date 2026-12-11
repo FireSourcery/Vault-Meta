@@ -20,7 +20,7 @@ created_by: claude
 # Modular Vault
 
 > [!abstract] Summary
-> A **modular vault** is one Obsidian vault made of many git repositories. **Meta**, the shared core, is one repository, cloned into every Root Vault. Each **module**, the wiki of one domain, team or subject, is another. The **vault root** stays the owner's: a repository of its own, or none. A new vault starts as a clone of **MetaVault**, a starter holding the root's first files with Meta as a submodule, and the owner then replaces the starter's history with their own. A module is the unit of sharing: another machine clones it, a team syncs it, a project or an agent maps it, and a session that nothing maps files into the default one. A module with a wiki can also open on its own as a **module vault**, with Meta mapped in or cloned in.
+> A **modular vault** is one Obsidian vault made of many git repositories. **Meta**, the shared core, is one repository, cloned into every Root Vault. Each **module**, the wiki of one domain, team or subject, is another. The **vault root** stays the owner's: a repository of its own, or none. A new vault starts as a clone of **MetaVault**, a starter holding the root's first files with Meta as a submodule, and the owner then points its history at their own remote. A module is the unit of sharing: another machine clones it, a team syncs it, a project or an agent maps it, and a session that nothing maps files into the default one. A module with a wiki can also open on its own as a **module vault**, with Meta mapped in or cloned in.
 >
 > The terms: [[#Terms]]. What each tool allows: [[Modular Vault Constraints]]. Sessions in other projects and module vaults: [[Vault Outside Sessions]]. Why Meta is a repository of its own: [[Vault Packaging Comparison]].
 
@@ -65,7 +65,7 @@ Two established names come close, and neither is adopted:
 | Templates, classes, Bases, the default domain hubs | `Meta/`; a vault's own hubs can sit in any folder |
 | Wiki tools: covers, figures, indexes | `Meta/Claude/Wiki Layout/` |
 | The plugins' marketplace (`vault`, `vault-default`) | `Meta/.claude-plugin/`, declared in each vault's project settings |
-| A new vault's root guide, Obsidian settings and marketplace entry | MetaVault, the starter, copied once; this machine's paths are written by Meta's setup script |
+| A new vault's root guide, Obsidian settings and plugin setting | MetaVault, the starter, copied once; this machine's paths go in its `.claude/settings.local.json` |
 | Knowledge: sources and their wiki | One module per domain or subject |
 | Personal records | A Personal module, with a private origin |
 | One vault's own setup: its guide, `.obsidian/`, deny rules, `VAULT_ROOT_DIR`, `wiki-layout.toml` | The vault root (`wiki-layout.toml` sits in Meta's folder, ignored by Meta's git) |
@@ -111,38 +111,42 @@ Modules link to the central wiki, the Knowledge module, and to the domain hubs, 
 ## Meta, the core
 - **One repository.** The core's parts change together. One layout change rewrote four templates, the `/ingest` command, thirteen Bases and a rule file at once, and while the plugin lived in another repository, its part of the change sat uncommitted there[^layout]. In one repository, a vault always has one version of the core.
 - **Cloned as `Meta/`.** Meta is also the plugins' marketplace, through `.claude-plugin/marketplace.json` at its root. A vault declares its Meta folder as a directory marketplace in its project settings, and Claude Code installs a copy keyed by the plugin's version, so a change ships as a version bump. The same marketplace holds `vault-default`, which can be on in every session without the vault's routines.
-- **Setup and updates.** A new vault comes from MetaVault ([[#A new vault starts from MetaVault]]). In an existing vault, Meta's setup script writes the root guide, mostly the import line, copies `example.obsidian/` into `.obsidian/`, and declares the marketplace; the commands are in `vault-plugin/README.md`. Updating Meta is a pull inside `Meta/`, which touches nothing else; a vault that holds Meta as a submodule then records Meta's new commit. The copied Obsidian settings drift instead of staying in step.
+- **Setup and updates.** A new vault comes from MetaVault ([[#A new vault starts from MetaVault]]). In an existing vault, Meta's setup script writes the root guide, mostly the import line, and declares the marketplace, and the vault keeps its own Obsidian settings; the commands are in `vault-plugin/README.md`. Updating Meta is a pull inside `Meta/`, which touches nothing else; a vault that holds Meta as a submodule then records Meta's new commit. The copied Obsidian settings drift instead of staying in step.
 - **Seen by Obsidian.** The plugin's files are notes too. Each skill is a `SKILL.md`, which breaks the unique-names rule, and commands are notes without properties. `/tidy` skips the plugin's folder, and Obsidian's excluded files should too.
 - **Not the vault root.** A framework repository that is the vault root, with Meta one of its folders, sets up a machine in one clone and keeps Obsidian settings in step. But an existing vault would have to become its clone, updates would merge into the owner's tree, and personal files would stay out of its origin only while every ignore rule held. It scored 21 of 34 against 30. Meta's repository with its work tree at the vault root scored 25 and 21: [[Vault Packaging Comparison]].
 
 ## A new vault starts from MetaVault
 ```
-git clone --recurse-submodules <MetaVault> MyVault
-
-MyVault/
-├─ .git/                MetaVault's history, until the owner replaces it
-│  └─ modules/Meta/     where the clone puts Meta's repository
-├─ Meta/                Meta, a submodule
-└─ CLAUDE.md  .claude/  .obsidian/    the root's first files, copied once
+MyVault/                     a clone of MetaVault, then the owner's
+├─ .git/                     MetaVault's history, until the owner points it elsewhere
+│  └─ modules/Meta/          Meta's repository, where a clone with submodules puts it
+├─ Meta/                     Meta, a submodule
+├─ CLAUDE.md                 the vault's guide, importing Meta's shared rules
+├─ .claude/settings.json     turns the vault plugin on; this machine's paths go in settings.local.json
+├─ .obsidian/                Obsidian's settings, copied once
+└─ obsidian-plugins.json     the community plugins they turn on, installed by Meta's plugin_manifest.py
 ```
 
-1. Clone MetaVault with its submodules.
-2. Run Meta's setup script, which:
-   1. moves Meta's repository from `.git/modules/Meta` into `Meta/.git`;
-   2. checks out Meta's branch;
-   3. replaces MetaVault's history with a first commit of the owner's, with no origin, and records `Meta/` as a submodule again;
-   4. writes this machine's paths.
-3. Clone the modules it wants.
+| Step | Done by |
+|---|---|
+| Clone MetaVault with its submodule | git, in one command |
+| Install the Obsidian plugins | Meta's `plugin_manifest.py install`; optional |
+| Register Meta as this machine's plugin marketplace | `claude plugin marketplace add ./Meta --scope local`; the shared settings already turn the plugin on |
+| Make the history the owner's | Changing or removing `origin` |
+| Update Meta | `git submodule update --remote Meta` at the root, then a commit |
+
+The commands are in [MetaVault's README](https://github.com/FireSourcery/MetaVault).
 
 Meta is published as two packages: Meta, the core, and MetaVault, the root a new vault starts from. Meta stays only Meta, so an update touches nothing of the owner's and nothing personal can reach its origin; MetaVault holds what a vault starts with and nothing flows back into it. This replaces the setup script's job of writing a root from nothing, and it holds only for new vaults: an existing vault adds `Meta/` beside its folders as before.
 
-- **Meta's repository moves into `Meta/.git`.** A clone with submodules puts each submodule's repository in the root's `.git/modules/`, so deleting the root's `.git` would delete Meta's history with it. In its own folder it survives the takeover, Obsidian never indexes it, and it matches a module adopted in place. `git submodule add` then records the existing `Meta/` without cloning it again ([[Modular Vault Constraints#Git's constraints]]).
-- **The owner replaces the starter's history.** The root then holds the owner's notes, and none of MetaVault's commits come along.
-- **The starter's settings are copied once.** MetaVault's `.obsidian/` drifts like any copy: a new MetaVault release reaches new vaults, not old ones.
+- **No setup script.** Every step is a git or Claude Code command. A clone leaves Meta at the commit MetaVault records, on no branch, and updating from the root with `--remote` needs none. Only someone who changes Meta itself switches it to `main` first.
+- **Meta's repository stays in `.git/modules/Meta`.** Deleting the root's `.git` would delete it too, so the owner changes `origin` rather than starting the repository over ([[Modular Vault Constraints#Git's constraints]]). A Root Vault that adopted Meta in place keeps it in `Meta/.git` instead.
+- **This machine's paths stay out of the shared settings.** A directory marketplace takes an absolute path[^marketplace-path], so the tracked settings only turn the plugin on, and each machine registers its Meta in its own `settings.local.json`.
+- **MetaVault holds the starting Obsidian settings.** Its `.obsidian/` and `obsidian-plugins.json` are the only copy; Meta keeps none. A vault's copy drifts like any copy: a new MetaVault release reaches new vaults, not old ones.
 - **MetaVault is cloned, not generated.** GitHub's *Use this template* has been reported to break submodules in the repository it creates[^template-submodules].
 
 ## The vault root stays the owner's
-The root holds what is particular to one vault. Its guide imports Meta's shared rules and adds the vault's folders, modules and owner. Its `.claude/settings.json` is the only place the vault's absolute path is written, and its `.obsidian/` starts as MetaVault's or Meta's copy. The outer folders, such as `Inbox/`, `Daily/` and `Thinking/`, are features some rules use; a vault keeps the ones it wants. The root can be a repository of its own, recording Meta and every module as submodules or ignoring them; a vault started from MetaVault is one from its first commit. Without one, the root is whatever MetaVault or the setup script wrote, outside git.
+The root holds what is particular to one vault. Its guide imports Meta's shared rules and adds the vault's folders, modules and owner. The vault's absolute path is written only in its own Claude settings, `settings.local.json` in a vault started from MetaVault, and its `.obsidian/` starts as MetaVault's or Meta's copy. The outer folders, such as `Inbox/`, `Daily/` and `Thinking/`, are features some rules use; a vault keeps the ones it wants. The root can be a repository of its own, recording Meta and every module as submodules or ignoring them; a vault started from MetaVault is one from its first commit. Without one, the root is whatever MetaVault or the setup script wrote, outside git.
 
 ## Personal records and the default vault
 The owner's records form a module like any other, Personal, with a private origin. It is usually the **default vault** as well. A session started in a folder that no guide, repository or vault maps would otherwise lose what it learns. With `VAULT_DEFAULT_DIR` set in the user settings and the `vault-default` plugin on, a session-start hook names that folder and tells Claude to file there by its guide. With `VAULT_DEFAULT_FILING` set to `inbox`, it queues captures in the folder's `Inbox/` instead. The hook names the folder rather than importing its guide, so nothing from the module enters the session until something is filed.
@@ -175,12 +179,12 @@ Obsidian, git and Claude Code each draw a boundary, and a modular vault lets the
 > - **To test:** the root guide's `@Meta/…` import loads in Claudian, as it does in the CLI.
 > - **To test:** Obsidian's excluded files keep the plugin's notes (commands, `SKILL.md` files) out of search and the graph.
 > - **To test:** a module's Bases still show their notes after the module moves.
+> - **To test:** a fresh clone of MetaVault: the marketplace added with `--scope local`, and the vault plugin installed by the next session.
+> - **To test:** two vaults on one machine each declare `modular-vault` from their own Meta. Claude Code re-fetches a marketplace whose declared source changes, so switching between them may re-point it each time.
 
-> [!todo] Not yet built
-> - **MetaVault**, made from Meta's `example.obsidian/` and root guide template, so neither is kept twice.
-> - **The setup step for a vault cloned from MetaVault**: Meta's repository into `Meta/.git`, Meta's branch checked out, the starter's history replaced, this machine's paths written.
 
 [^layout]: The two-layer wiki layout, applied on 2026-12-03: four templates, the `/ingest` command, thirteen Bases and the Wiki Pages rule changed together, and the command's edit waited uncommitted in the plugin collection's repository.
+[^marketplace-path]: [Claude Code docs: Settings reference, allowed source types](https://code.claude.com/docs/en/settings-reference#allowed-source-types), read 2026-12-11: a `directory` source's `path` is "the absolute path to a directory containing `.claude-plugin/marketplace.json`".
 [^template-submodules]: Reports, not GitHub's documentation: [52ForPeerReview/gh-pages-template, issue 1](https://github.com/52ForPeerReview/gh-pages-template/issues/1), "Template repositories break Git Submodules", and [Research IT, University of Manchester: Advanced GitHub, creating template repositories](https://research-it.manchester.ac.uk/news/advanced-github-creating-template-repositories/), which lists broken submodule links as a limitation. Both are several years old.
 [^meta-readme]: `mateodelnorte/meta`, README: a meta repo is "a git repo holding a `.meta.yaml` that lists the others", and its setup example writes the child folders into `.gitignore`, since "the child repos keep their own history". https://github.com/mateodelnorte/meta
 [^vscode-multi-root]: Visual Studio Code documentation, *Multi-root Workspaces*: "You can work with multiple project folders in Visual Studio Code with multi-root workspaces." https://code.visualstudio.com/docs/editing/workspaces/multi-root-workspaces

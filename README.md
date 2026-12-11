@@ -16,7 +16,7 @@ The shared core of an Obsidian vault that Claude Code helps keep. It holds the r
 |---|---|
 | The root `CLAUDE.md` | Your folders, your modules, you. It imports Meta's shared rules with one line |
 | `.claude/settings.json` | The vault's absolute path (`VAULT_ROOT_DIR`), written nowhere else in a Root Vault. A module vault opened on its own has it in `settings.local.json` instead (below) |
-| `.obsidian/` | Starts as a copy of `Meta/example.obsidian/`, then is yours |
+| `.obsidian/` | A new vault's comes from MetaVault, the starter; then it is yours |
 | `Meta/Claude/Wiki Layout/wiki-layout.toml` | Which wiki folders this vault has. Git ignores it; copy `wiki-layout.example.toml` to start |
 | Your own domain hubs | Made from `Templates/Domain.template.md`, in any folder. Meta ships default hubs in `Domains/` |
 | `VAULT_DEFAULT_DIR`, in your user settings | Which folder is the default vault on this machine, usually your Personal module |
@@ -88,7 +88,7 @@ flowchart LR
 my-vault/                       one Obsidian vault · your own repository, or none
 ├─ CLAUDE.md                    your guide: imports Meta/CLAUDE.md, then adds your folders
 ├─ .claude/settings.json        VAULT_ROOT_DIR and the vault plugin
-├─ .obsidian/                   copied once from Meta/example.obsidian/
+├─ .obsidian/                   copied once from MetaVault, the starter
 │
 ├─ Meta/                      ◆ this repository: the same in every vault
 │

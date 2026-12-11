@@ -48,7 +48,7 @@ The rules that every vault built on Meta shares. Each vault's own guide adds wha
 - Domain hubs are named `<Domain>.domain.md` and linked as `[[Motor.domain]]`. A domain folder keeps the plain name (`Motor/`).
 
 ## Paths
-- The vault's absolute path is written only in its `.claude/settings.json`, or a module vault's `.claude/settings.local.json` (`VAULT_ROOT_DIR`). Scripts take it from an argument, the vault the current folder is in, `$VAULT_ROOT_DIR`, or their own location. Notes link with wikilinks or note-relative links, never `file:///` paths.
+- The vault's absolute path is written only in its `.claude/settings.json`, or in `.claude/settings.local.json` for a module vault and a vault started from MetaVault, whose `settings.json` is shared (`VAULT_ROOT_DIR`). Scripts take it from an argument, the vault the current folder is in, `$VAULT_ROOT_DIR`, or their own location. Notes link with wikilinks or note-relative links, never `file:///` paths.
 - A module never names its own folder, because a clone can sit at any path under any name (`Coding/` cloned as `Coding1/`). Its links are name links. Its Bases find notes by property (`type`, `domain`), or by a path relative to the note that shows them, `file.inFolder(this.file.folder)`, and are shown from a note in the folder they list. How to write filters and views: [[Base Filters and Views]].
 
 ## Prompts in notes

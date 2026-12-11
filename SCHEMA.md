@@ -20,8 +20,6 @@ The framework of a modular Obsidian vault: the rules Claude follows, the templat
 - `vault-plugin/`: the vault plugin: its commands, skills and scripts, the setup script among them, and `examples/`, a configuration for each place a session starts
 - `vault-default/`: the default-vault plugin, a session-start hook for sessions that nothing maps
 - `.claude-plugin/`: `marketplace.json`, which makes Meta the `modular-vault` marketplace
-- `example.obsidian/`: the Obsidian settings a new vault starts from
-- `obsidian-plugins.json`: the manifest of the community plugins turned on in `example.obsidian/`, written by a script
 - `Module Templates/`: the folders a new module starts from (`Subject/`, `Team/`, `Dev Team/`, `Personal/`), and `Generic Knowledge SCHEMA.md`
 
 What a new vault or module is built from, kept apart because few sessions touch it. Edit only when asked, except `Module Templates/`, which we both write. How each works: `vault-plugin/README.md`, and `vault-default/README.md` for the default-vault plugin.
