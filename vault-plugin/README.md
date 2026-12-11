@@ -51,7 +51,7 @@ A session started outside the Root Vault gets a module's guide through an `@` im
 |---|---|
 | **TARGET** | A workspace, or a module vault: a folder holding a `CLAUDE.md` and a `wiki/` folder |
 | **`Meta`** | `--meta`, else `$VAULT_META_DIR`, else the Meta that holds the script you ran, else the Root Vault's `Meta/`. A `--meta` folder without a `CLAUDE.md` stops the command |
-| **A path**, absolute or starting with `.` | That folder, which must hold a `CLAUDE.md`. Its import is labelled with the folder's name |
+| **A path**, absolute or starting with `.` | That folder, which must hold a `CLAUDE.md`. Its import is labelled with the folder's name. A path to a Meta, a folder holding `CLAUDE.md` and `vault-plugin/`, is mapped as `Meta` is, and must agree with `--meta` and `$VAULT_META_DIR` |
 | **Any other name** | The folder of that name directly under the Root Vault that holds a `CLAUDE.md`, else the one such folder a level further down (`FireSourcery/Personal`), skipping dot-folders |
 | **The Root Vault** | `--vault`, else the Root Vault that holds the script you ran, else `$VAULT_ROOT_DIR`, else `VAULT_ROOT_DIR` in the `env` block of TARGET's `.claude/settings.local.json`. Each must be a Root Vault, a folder holding `Meta/CLAUDE.md` and a `CLAUDE.md` that imports `@Meta/CLAUDE.md`, and not TARGET itself |
 
@@ -60,29 +60,32 @@ Only names other than `Meta` need a Root Vault, so a module vault that maps only
 ### What it writes
 | Where | What |
 |---|---|
-| `CLAUDE.local.md` | One block of its own, replaced on each run; text outside it is kept. It holds a line naming the Root Vault, when one was found; a line saying that a path starting `Meta/` means the Meta folder found, when Meta is mapped; a line saying TARGET is its own vault root, when it is a module vault that maps Meta; and an `@` import of each module's guide |
+| `CLAUDE.local.md` | One block of its own, replaced on each run; text outside it is kept. It holds a line naming the Root Vault, when one is used (below); a line saying that a path starting `Meta/` means the Meta folder found, when Meta is mapped; a line saying TARGET is its own vault root, when it is a module vault that maps Meta; and an `@` import of each module's guide |
 | `additionalDirectories` | Each module folder outside TARGET. The folders an earlier run imported, and any folder inside the Root Vault, are replaced; others are kept |
-| `deny` | `Edit` on Meta's folder, so Meta is read only here, a clone inside TARGET included; and the Root Vault's own `Read` and `Edit` denies, as absolute rules, when a Root Vault was found. An earlier run's Meta deny is replaced; a deny added by hand is kept |
+| `deny` | `Edit` on Meta's folder, so Meta is read only here, a clone inside TARGET included; and, when a Root Vault is used, its project-relative `Read` and `Edit` denies, such as `Read(/Private/)`, rewritten as absolute rules. Rules its settings already write with an absolute path (`//…`) aren't carried: add the ones TARGET needs by hand. An earlier run's Meta deny is replaced; a deny added by hand is kept |
 | `env`, in a module vault that maps Meta | The **module vault marker**: `VAULT_ROOT_DIR` is TARGET and `VAULT_META_DIR` is Meta's folder. The vault scripts read it and treat TARGET as the vault root, never the Root Vault in the user settings. A later run that doesn't map Meta removes it, unless `VAULT_ROOT_DIR` names another folder |
 | With `--plugin` | Meta's folder declared as the marketplace, and this plugin turned on. Without Meta among the modules, it does nothing and says so |
 
 The last four rows are in `.claude/settings.local.json`.
 
+**A Root Vault is used** when `--vault` names it, a name resolves under it, or a mapped folder, Meta among them, sits inside it. One that is only found, such as an unrelated `$VAULT_ROOT_DIR` while a module vault maps its own clone of Meta, is neither named in the block nor fenced.
+
 ### When it stops
 `mount` writes nothing, and says why, when:
-- TARGET isn't a folder, or sits inside a Root Vault, whose guide already loads Meta. A TARGET that holds its own clone of Meta is allowed.
+- TARGET isn't a folder, or is a Root Vault or sits inside one, whose guide already loads Meta. A TARGET that holds its own clone of Meta, its guide not importing Meta's, is allowed.
 - `--vault` names TARGET, or a folder that isn't a Root Vault.
 - `--meta` holds no `CLAUDE.md`.
-- A name needs a Root Vault and none is found, or the name is in two places under it.
+- A path names a Meta that `--meta` or `$VAULT_META_DIR` contradicts, or two paths name two Metas.
+- A name needs a Root Vault and none is found, or the name is in two places under it. When none is found, the error names each candidate passed over, and why.
 - No module is named.
-- The Root Vault's own `.claude/settings.json` isn't valid JSON: it holds the denies `mount` carries over.
+- The used Root Vault's own `.claude/settings.json` isn't valid JSON: it holds the denies `mount` carries over.
 
 A module that isn't found is reported and skipped. A malformed `settings.local.json` is kept as `.bak` and replaced.
 
 ### Run it again after something moves
 The paths are written out, so they go stale when Meta, the Root Vault or a module moves: run `mount` again. A run replaces what an earlier one wrote, wherever those modules were, and keeps what was added by hand; with nothing changed, it changes nothing. A `.claude/vault.json` from an earlier version is no longer read.
 
-Both files belong to the machine: keep them out of git. When TARGET is in a git repository that doesn't ignore `CLAUDE.local.md`, `mount` prints a warning saying to add it to `.gitignore`; it doesn't edit `.gitignore` itself.
+Both files belong to the machine: keep them out of git. When TARGET is in a git repository, `mount` warns about each of the two files that git doesn't ignore, saying to add it to `.gitignore`; it doesn't edit `.gitignore` itself. The module templates' `.gitignore` lists both.
 
 ## Tests
 ```
