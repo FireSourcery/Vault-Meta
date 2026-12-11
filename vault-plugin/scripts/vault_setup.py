@@ -50,12 +50,15 @@ mount   A project, agent or module vault outside the Root Vault, that reads some
                                   permissions.deny: Edit on Meta, so that Meta
                                   is read only here, and the Root Vault's own
                                   Read and Edit denies, as absolute rules; the
-                                  Meta denies of an earlier run are replaced;
+                                  Meta deny of an earlier run is replaced, and
+                                  a deny added by hand is kept;
                                   env, when TARGET is a module vault and Meta
                                   is among the modules: VAULT_ROOT_DIR (TARGET)
                                   and VAULT_META_DIR (Meta), the marker the
                                   vault scripts read to treat TARGET as a vault
-                                  root that maps Meta; with --plugin, the vault
+                                  root that maps Meta, removed again by a run
+                                  that doesn't map Meta, unless VAULT_ROOT_DIR
+                                  names another folder; with --plugin, the vault
                                   plugin as well, its marketplace being Meta
 
 The Root Vault comes from --vault, then the one holding this script, then
@@ -96,6 +99,8 @@ GUIDE_HEADING = "# Vault guide for Claude"
 ROOT_IMPORT = "@Meta/CLAUDE.md"
 # One import line of mount's block: its label, then the folder's guide.
 IMPORT_LINE = re.compile(r"^- [^:]+: @(.+)/CLAUDE\.md$")
+# The line of mount's block that says where Meta is mapped from.
+META_LINE = re.compile(r"^Meta is mapped from `([^`]+)`:")
 LOCAL_GUIDE_NAME = "CLAUDE.local.md"
 
 
@@ -327,6 +332,14 @@ def previous_mounts(old: str) -> list[Path]:
     return [Path(m.group(1)) for m in hits if m]
 
 
+def previous_meta(old: str) -> Path | None:
+    """The Meta an earlier block said it mapped. That line is written exactly when the Meta deny is,
+    so it names the one deny mount wrote; an entry added by hand is never named by it."""
+    block = BLOCK.search(old)
+    hits = (META_LINE.match(line.strip()) for line in block.group(0).splitlines()) if block else ()
+    return next((Path(m.group(1)) for m in hits if m), None)
+
+
 def meta_deny(meta: Path) -> str:
     """The rule that makes Meta read only in a folder that maps it."""
     return f"Edit({rule_path(meta)}/**)"
@@ -410,17 +423,30 @@ def mount(target: Path, modules: list[str], vault_arg: str | None, meta_arg: str
             added.append(folder.as_posix())
     perms["additionalDirectories"] = kept + added
 
-    earlier_denies = {meta_deny(p) for p in mounted}
+    # Only the Meta deny mount wrote goes; a rule that is still wanted stays where it was, so a rerun
+    # changes nothing, and no rule is written twice.
+    wanted = ([meta_deny(meta)] if meta_found else []) + fence
+    earlier_meta = previous_meta(old)
+    gone = {meta_deny(earlier_meta)} - set(wanted) if earlier_meta else set()
     deny = perms.get("deny")
-    deny = [r for r in (deny if isinstance(deny, list) else []) if r not in earlier_denies]
-    deny += [r for r in ([meta_deny(meta)] if meta_found else []) + fence if r not in deny]
+    deny = [r for r in (deny if isinstance(deny, list) else []) if r not in gone]
+    for rule in wanted:
+        if rule not in deny:
+            deny.append(rule)
     perms["deny"] = deny
 
+    env = settings.get("env")
     if marker:
-        env = settings.get("env")
         if not isinstance(env, dict):
             env = settings["env"] = {}
         env["VAULT_ROOT_DIR"], env["VAULT_META_DIR"] = str(target), str(meta)
+    elif isinstance(env, dict) and isinstance(env.get("VAULT_ROOT_DIR"), str) \
+            and safe_norm(env["VAULT_ROOT_DIR"]) == norm(target):
+        # The marker an earlier run wrote no longer applies; a VAULT_ROOT_DIR naming another folder isn't ours.
+        env.pop("VAULT_ROOT_DIR")
+        env.pop("VAULT_META_DIR", None)
+        if not env:
+            del settings["env"]
     if plugin and meta_found:
         declare_plugin(settings, meta)
 
