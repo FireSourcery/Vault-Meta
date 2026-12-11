@@ -3,7 +3,7 @@
 The structure of the core that every vault built on Meta shares. Claude's instructions, the shared rules, are in `CLAUDE.md`, which loads this file.
 
 ## What it is
-The framework of a modular Obsidian vault: the rules Claude follows, the templates and classes they name, the Bases that show the notes, the module templates, the wiki tools, the vault plugin and the design notes. What it is for, and the vault around it: `README.md`. It is one git repository, cloned into every vault as `Meta/`, so every path in it starts `Meta/` from the vault root.
+The framework of a modular Obsidian vault: the rules Claude follows, the templates and classes they name, the Bases that show the notes, the module templates, the wiki tools, the vault plugin and the design notes. What it is for, and the vault around it: `README.md`. It is one git repository, cloned as `Meta/` into a Root Vault or a module vault, or mapped from where it sits; either way, a path starting `Meta/` means Meta's folder.
 
 ## Folders
 | Folder                  | What lives there                                                                                                                                                                                                                                                       | Who writes it                                                                                        |

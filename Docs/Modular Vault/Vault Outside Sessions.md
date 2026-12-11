@@ -30,7 +30,7 @@ Meta adopts the main way because a project or agent keeps its mounts in its own 
 For a project or an agent that keeps its own folder:
 1. Run the setup script's `mount` step with the modules it reads: `mount <folder> Meta Personal`. It finds Meta, the Root Vault and each module as the README in `Meta/vault-plugin/` says, then writes:
    - an `@` import of each module's guide into the folder's `CLAUDE.local.md` (an import in its `CLAUDE.md` would work the same);
-   - the module folders into `additionalDirectories` in its `.claude/settings.local.json`, with an `Edit` deny that keeps Meta read only and the Root Vault's own `Read` and `Edit` denies.
+   - the module folders into `additionalDirectories` in its `.claude/settings.local.json`, with an `Edit` deny that keeps Meta read only and, when it uses a Root Vault, that vault's project-relative `Read` and `Edit` denies, rewritten as absolute rules.
 2. Approve the imports in the first interactive session. Until then, print-mode runs (`claude -p`) skip them.
 
 Adding `Meta` this way brings the shared rules (`Meta/CLAUDE.md`) as well. Imports and settings take no variables, which is why the script writes the paths out; run it again after the vault or Meta moves.
@@ -100,7 +100,7 @@ The same permissions serve either way in, for a project and an agent alike:
 ```
 - `<vault>` is the vault's path in permission-rule form: drive letter in lower case, no colon, forward slashes. `D:\Notes\MyVault` becomes `d/Notes/MyVault`.
 - `<vault name>` is the vault folder's own name, `MyVault` in that example.
-- `mount` writes the `Edit` deny that keeps Meta read only and, whenever it finds a Root Vault, that vault's own `Read` and `Edit` denies, such as its private folders. Add the rest of the fence to the same `settings.local.json` by hand.
+- `mount` writes the `Edit` deny that keeps Meta read only and, when it uses a Root Vault, that vault's project-relative `Read` and `Edit` denies, such as its private folders, rewritten as absolute rules. Rules the Root Vault's settings already write with an absolute path (`//…`), such as a deny on another drive, aren't carried. Add those you need, and the rest of the fence, to the same `settings.local.json` by hand.
 
 | Setting | What it does |
 |---|---|
@@ -131,7 +131,7 @@ A module with a wiki, such as `Coding/`, cloned on its own and opened as a vault
 Mapped, the module vaults on a machine can all read the same Meta, so one pull updates them all, though each `mount` can name a different one. But Obsidian's vault ends at the module vault's folder, so a Meta mapped from elsewhere is outside it: the templates, the Fileclass classes and the Bases are missing, and wiki covers can't be rendered there. A clone puts them back, at the price of one more repository to pull. A junction to a shared Meta would give Obsidian the same files without a clone, but Claude follows a junction to the real folder and loads the guides above it ([[Modular Vault Constraints]]), so a junction into a Root Vault would bring the Root Vault's guide too.
 
 ### The module vault's own files stay out of its repository.
-`CLAUDE.local.md` and `.claude/settings.local.json` hold this machine's paths, and a cloned `Meta/` is a repository of its own, so none of the three belongs in the module's history. The module templates' `.gitignore` lists `CLAUDE.local.md` and `/Meta/`. `mount` prints a warning when the target is in a git repository that doesn't ignore `CLAUDE.local.md`, and leaves `.gitignore` to you.
+`CLAUDE.local.md` and `.claude/settings.local.json` hold this machine's paths, and a cloned `Meta/` is a repository of its own, so none of the three belongs in the module's history. The module templates' `.gitignore` lists all three. `mount` warns about each of the two files when the target is in a git repository that doesn't ignore it, and leaves `.gitignore` to you.
 
 ## Limits
 - **A workspace reads and adds sources only.** Wiki pages follow [[Wiki Pages]], the templates and the classes, and all of them sit outside the added folders. New sources wait in `raw/` for `/ingest` in a vault session. The shared rules, templates and classes are all in Meta now, which a workspace can map; what still holds this back is the routines, which take the folder the session starts in as the vault.

@@ -15,12 +15,12 @@ The shared core of an Obsidian vault that Claude Code helps keep. It holds the r
 | Kept by the vault or the machine, not Meta | Why |
 |---|---|
 | The root `CLAUDE.md` | Your folders, your modules, you. It imports Meta's shared rules with one line |
-| `.claude/settings.json` | The only place the vault's absolute path is written (`VAULT_ROOT_DIR`) |
+| `.claude/settings.json` | The vault's absolute path (`VAULT_ROOT_DIR`), written nowhere else in a Root Vault. A module vault opened on its own has it in `settings.local.json` instead (below) |
 | `.obsidian/` | Starts as a copy of `Meta/example.obsidian/`, then is yours |
 | `Meta/Claude/Wiki Layout/wiki-layout.toml` | Which wiki folders this vault has. Git ignores it; copy `wiki-layout.example.toml` to start |
 | Your own domain hubs | Made from `Templates/Domain.template.md`, in any folder. Meta ships default hubs in `Domains/` |
 | `VAULT_DEFAULT_DIR`, in your user settings | Which folder is the default vault on this machine, usually your Personal module |
-| A workspace's or module vault's `CLAUDE.local.md` and `settings.local.json` | The modules it maps, Meta among them. `vault_setup.py mount` writes them on each machine; keep them out of git |
+| A workspace's or module vault's `CLAUDE.local.md` and `settings.local.json` | The modules it maps, Meta among them, and a module vault's own absolute path. `vault_setup.py mount` writes them on each machine; keep them out of git |
 | The outer folders: `Inbox/`, `Daily/`, `Thinking/`, `Projects/` … | Features some rules use. Keep the ones you want, in the vault's own repository or none |
 
 ## One vault, many repositories
