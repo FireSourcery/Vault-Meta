@@ -46,15 +46,44 @@ def is_mapped(folder: Path, user_memory: Path) -> bool:
     return False
 
 
+def meta_marker(folder: Path) -> Path | None:
+    """The Meta folder a module vault maps: VAULT_META_DIR in the env block of folder/.claude/settings.local.json."""
+    try:
+        data = json.loads((folder / ".claude" / "settings.local.json").read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError, RecursionError):
+        return None
+    env = data.get("env") if isinstance(data, dict) else None
+    value = env.get("VAULT_META_DIR") if isinstance(env, dict) else None
+    return Path(value) if isinstance(value, str) and value.strip() else None
+
+
+def _is_file(path: Path) -> bool:
+    try:
+        return path.is_file()
+    except (OSError, ValueError):
+        return False
+
+
+def meta_guide(default: Path) -> Path | None:
+    """Meta's guide for the default vault: the Meta it maps, else the nearest Meta at or above it."""
+    mapped = meta_marker(default)
+    if mapped is not None and _is_file(mapped / "CLAUDE.md"):
+        return mapped / "CLAUDE.md"
+    for d in (default, *default.parents):
+        if _is_file(d / "Meta" / "CLAUDE.md"):
+            return d / "Meta" / "CLAUDE.md"
+    return None
+
+
 def context(default: Path, inbox: bool = False) -> str:
-    meta = default.parent / "Meta" / "CLAUDE.md"
+    meta = meta_guide(default)
     guide = default / "CLAUDE.md"
     if inbox:
-        rules = f" and the Inboxes rules in `{meta}`" if meta.is_file() else ""
+        rules = f" and the Inboxes rules in `{meta}`" if meta else ""
         filing = (f"file it as a capture in `{default / 'Inbox'}`, creating the folder if needed, "
                   f"after reading `{guide}`{rules}. A vault session files captures later. ")
     else:
-        rules = f" and the shared rules in `{meta}`" if meta.is_file() else ""
+        rules = f" and the shared rules in `{meta}`" if meta else ""
         filing = f"file it there as a session in that vault would: read `{guide}`{rules} first, and follow them. "
     return (
         "No vault is mapped to this folder: it isn't in a project or a vault, and neither it nor any "
