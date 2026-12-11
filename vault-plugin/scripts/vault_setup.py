@@ -18,8 +18,9 @@ vault   A new vault on a machine: VAULT_ROOT holds a clone of Meta and the
 
 mount   A project, agent or module vault outside the Root Vault, that reads some
         modules, named on the command line. TARGET must be a folder, and not
-        inside a Root Vault (a folder holding Meta/CLAUDE.md), whose guide
-        already loads Meta. A MODULE is a name or a path:
+        inside a Root Vault, whose guide already loads Meta. A Root Vault is a
+        folder that holds Meta/CLAUDE.md and a CLAUDE.md importing it
+        (@Meta/CLAUDE.md), as the vault command writes. A MODULE is a name or a path:
           Meta                    --meta, else $VAULT_META_DIR, else the Meta
                                   that holds this script, else the Root Vault's
                                   Meta
@@ -43,7 +44,8 @@ mount   A project, agent or module vault outside the Root Vault, that reads some
 
 The Root Vault comes from --vault, then the one holding this script, then
 $VAULT_ROOT_DIR, then the env block of TARGET/.claude/settings.local.json; each
-must hold Meta/CLAUDE.md and not be TARGET. Names other than Meta need one.
+must be a Root Vault and not be TARGET. Names other than Meta need one. A
+malformed TARGET/.claude/settings.local.json is kept as .bak and replaced.
 Claude Code doesn't expand variables in @ imports or settings, so the resolved
 paths are written out; run mount again after something moves. Both files are
 machine-local and belong in .gitignore.
@@ -67,13 +69,47 @@ BLOCK_END = "<!-- /vault-mounts -->"
 # Any block mount has written, whatever its start marker said in earlier versions.
 BLOCK = re.compile(r"<!-- vault-mounts:[^>]*-->.*?" + re.escape(BLOCK_END), re.S)
 GUIDE_HEADING = "# Vault guide for Claude"
+# What a Root Vault's root guide holds: the import of Meta's guide, as `vault` writes it.
+ROOT_IMPORT = "@Meta/CLAUDE.md"
 
 
-def read_json(path: Path) -> dict:
-    if not path.is_file():
+def json_object(text: str) -> dict:
+    """The JSON object in text; empty text is {}. Anything else that isn't an object is a ValueError."""
+    text = text.strip()
+    data = json.loads(text) if text else {}
+    if not isinstance(data, dict):
+        raise ValueError("not a JSON object")
+    return data
+
+
+def read_json(path: Path, strict: bool = False) -> dict:
+    """A settings file as a dict, read through a BOM. A missing or empty file is {}. A malformed one
+    is {} too, and never raises, unless strict: then the script stops, for the files whose loss
+    would do harm (a vault's settings.json holds its denies, and is rewritten by `vault`)."""
+    try:
+        return json_object(path.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
         return {}
-    text = path.read_text(encoding="utf-8").strip()
-    return json.loads(text) if text else {}
+    except (OSError, ValueError, RecursionError) as e:
+        if strict:
+            sys.exit(f"{path} isn't valid JSON ({e}): fix or remove it, then run this again.")
+        return {}
+
+
+def keep_malformed_aside(path: Path, dry: bool) -> None:
+    """mount reads a malformed settings file as {} and writes a fresh one; keep its old text as .bak."""
+    if not path.is_file():
+        return
+    try:
+        json_object(path.read_text(encoding="utf-8-sig"))
+        return
+    except (OSError, ValueError, RecursionError):
+        pass
+    backup = path.with_name(path.name + ".bak")
+    if not dry:
+        shutil.copyfile(path, backup)
+    print(f"{path} isn't valid JSON: {'would keep' if dry else 'kept'} its text as {backup.name}, "
+          "and write a fresh file.")
 
 
 def write_json(path: Path, data: dict, dry: bool) -> None:
@@ -112,11 +148,31 @@ def norm(path: str | Path) -> str:
     return os.path.normcase(str(Path(path).resolve()))
 
 
+def root_vault_problem(folder: Path) -> str | None:
+    """What keeps folder from being a Root Vault, or None if it is one. A Root Vault holds Meta's
+    guide and a root guide that imports it, as `vault` writes; a folder that only has a Meta
+    cloned beside other repositories, or around a standalone clone, doesn't count."""
+    if not (folder / "Meta" / "CLAUDE.md").is_file():
+        return "it holds no Meta/CLAUDE.md"
+    guide = folder / "CLAUDE.md"
+    if not guide.is_file():
+        return f"it holds no CLAUDE.md that imports {ROOT_IMPORT}"
+    try:
+        text = guide.read_text(encoding="utf-8-sig", errors="replace")
+    except OSError:
+        text = ""
+    return None if ROOT_IMPORT in text else f"its CLAUDE.md doesn't import {ROOT_IMPORT}"
+
+
+def is_root_vault(folder: Path) -> bool:
+    return root_vault_problem(folder) is None
+
+
 def root_vault_of(start: Path) -> Path | None:
-    """The Root Vault start is in: the nearest folder at or above it that holds Meta/CLAUDE.md."""
+    """The Root Vault start is in: the nearest folder at or above it that is one."""
     start = start.resolve()
     for d in (start, *start.parents):
-        if (d / "Meta" / "CLAUDE.md").is_file():
+        if is_root_vault(d):
             return d
     return None
 
@@ -129,15 +185,18 @@ def own_meta(script_dir: Path) -> Path | None:
 
 def find_root_vault(arg: str | None, target: Path, env: Mapping[str, str], script_dir: Path) -> Path | None:
     """The Root Vault to use, if any: --vault, else the one holding the running script, else
-    $VAULT_ROOT_DIR, else VAULT_ROOT_DIR in target's own settings. A candidate must hold
-    Meta/CLAUDE.md and not be target."""
+    $VAULT_ROOT_DIR, else VAULT_ROOT_DIR in target's own settings. A candidate must be a Root
+    Vault (is_root_vault) and not be target."""
     def usable(p: Path) -> bool:
-        return (p / "Meta" / "CLAUDE.md").is_file() and norm(p) != norm(target)
+        return is_root_vault(p) and norm(p) != norm(target)
 
     if arg:
         vault = Path(arg).resolve()
-        if not usable(vault):
-            sys.exit(f"--vault {arg} is not a Root Vault: it holds no Meta/CLAUDE.md")
+        if norm(vault) == norm(target):
+            sys.exit(f"--vault {arg} is the target folder itself: a Root Vault must hold the target, not be it.")
+        problem = root_vault_problem(vault)
+        if problem:
+            sys.exit(f"--vault {arg} is not a Root Vault: {problem}")
         return vault
 
     def candidates():
@@ -215,7 +274,7 @@ def local_guide(old: str, vault: Path | None, found: list[tuple[str, Path]]) -> 
 def vault_fence(vault: Path) -> list[str]:
     """The vault's project-relative Read and Edit denies, rewritten as absolute rules."""
     rules = []
-    for rule in read_json(vault / ".claude" / "settings.json").get("permissions", {}).get("deny", []):
+    for rule in read_json(vault / ".claude" / "settings.json", strict=True).get("permissions", {}).get("deny", []):
         m = re.fullmatch(r"(Read|Edit)\(/([^/].*)\)", rule)
         if m:
             tool, rel = m.groups()
@@ -256,6 +315,7 @@ def mount(target: Path, modules: list[str], vault_arg: str | None, meta_arg: str
         guide_file.write_text(local_guide(old, vault, found), encoding="utf-8")
 
     settings_file = target / ".claude" / "settings.local.json"
+    keep_malformed_aside(settings_file, dry)
     settings = read_json(settings_file)
     perms = settings.setdefault("permissions", {})
     dirs = perms.get("additionalDirectories", [])
@@ -294,7 +354,7 @@ def mount(target: Path, modules: list[str], vault_arg: str | None, meta_arg: str
 def root_guide(modules: list[str]) -> str:
     lines = [GUIDE_HEADING, "",
              "This vault's own guide, written by Meta's setup script. The rules that every vault built on Meta "
-             "shares are in Meta's guide, loaded here:", "", "@Meta/CLAUDE.md", "",
+             "shares are in Meta's guide, loaded here:", "", ROOT_IMPORT, "",
              "## Modules here", "Each module's own `CLAUDE.md` and `SCHEMA.md` describe it.", ""]
     lines += [f"- `{m}/`" for m in modules] or ["- (none yet)"]
     lines += ["", "## This vault",
@@ -313,15 +373,15 @@ def new_vault(root: Path, dry: bool, plugins: bool = True) -> None:
 
     guide = root / "CLAUDE.md"
     if guide.is_file():
-        if "@Meta/CLAUDE.md" not in guide.read_text(encoding="utf-8"):
-            print(f"Note: {guide} exists and doesn't import @Meta/CLAUDE.md; add the import yourself.")
+        if ROOT_IMPORT not in guide.read_text(encoding="utf-8"):
+            print(f"Note: {guide} exists and doesn't import {ROOT_IMPORT}; add the import yourself.")
     else:
         if not dry:
             guide.write_text(root_guide(modules), encoding="utf-8")
         done.append(str(guide))
 
     settings_file = root / ".claude" / "settings.json"
-    settings = read_json(settings_file)
+    settings = read_json(settings_file, strict=True)
     env = settings.setdefault("env", {})
     env.pop("VAULT_DIR", None)
     env["VAULT_ROOT_DIR"] = str(root)
