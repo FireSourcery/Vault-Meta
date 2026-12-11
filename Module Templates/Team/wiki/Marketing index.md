@@ -12,4 +12,4 @@ created_by: claude
 
 # Marketing index
 
-0 pages, each with its `description`, for searching as text. [[Marketing Dashboard]] shows the same pages as Bases in Obsidian.
+0 pages, each with its `description`, for searching as text. [[Meta/Module Templates/Team/Marketing Dashboard]] shows the same pages as Bases in Obsidian.

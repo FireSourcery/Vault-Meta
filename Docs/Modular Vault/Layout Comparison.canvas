@@ -18,14 +18,14 @@
 		{"id":"9fba1efcfa3ee886","type":"text","text":"### CLAUDE.md · .claude/ · .obsidian/\nThe shared rules, and chosen settings kept in step","x":665,"y":280,"width":470,"height":90,"color":"6"},
 		{"id":"1f82b4aa3b6a4e55","type":"text","text":"### raw/ · wiki/\nA module, its own repository","x":685,"y":700,"width":430,"height":90,"color":"5"},
 		{"id":"29a90e3453438205","type":"text","text":"## Meta as a repository · adopted\nMeta keeps its own `.git`. Every vault clones it as `Meta/`, and the vault root stays the owner's.","x":0,"y":-200,"width":520,"height":140},
-		{"id":"e20115bda0b3a34a","type":"text","text":"### CLAUDE.md · .claude/ · .obsidian/\nThe owner's guide, with an `@Meta` import; settings copied once from Meta","x":25,"y":280,"width":470,"height":90,"color":"#7d7d7d"},
+		{"id":"e20115bda0b3a34a","type":"text","text":"### CLAUDE.md · .claude/ · .obsidian/\nThe owner's guide, with an `@Meta` import; settings copied once from the MetaVault starter","x":25,"y":280,"width":470,"height":90,"color":"#7d7d7d"},
 		{"id":"72e11c812f39fc33","type":"text","text":"### The framework\nRules, templates, classes, Bases, plugins and tools, with a `.git` of their own","x":45,"y":120,"width":430,"height":110,"color":"6"},
-		{"id":"b0e80f30ebb6bbd7","type":"text","text":"### .gitignore\nIgnores Meta/ and each module","x":25,"y":390,"width":470,"height":110,"color":"#7d7d7d"},
+		{"id":"b0e80f30ebb6bbd7","type":"text","text":"### .gitmodules or .gitignore\nRecords Meta and each module as a submodule, or ignores them","x":25,"y":390,"width":470,"height":110,"color":"#7d7d7d"},
 		{"id":"c8ef96b14241f5bb","type":"text","text":"### Inbox/ · Daily/ · Thinking/ …\nThe outer folders: tracked by the root's repo, a repo of their own, or none","x":25,"y":520,"width":470,"height":110},
 		{"id":"1ab97fc26d9390cb","type":"text","text":"### Meta origin\nOnly Meta's files","x":-300,"y":140,"width":260,"height":90,"color":"6"},
 		{"id":"06fde820863f76fa","type":"text","text":"### A new machine\nOne clone brings the shared guide, the settings and Meta; then set the local exclude and clone the modules it wants.\n### Updating Meta\nA pull at the vault root.","x":640,"y":900,"width":520,"height":190},
 		{"id":"1e350d7e6535893e","type":"text","text":"### raw/ · wiki/\nA module, its own repository","x":45,"y":700,"width":430,"height":90,"color":"5"},
-		{"id":"4ef14cce6c885912","type":"text","text":"### A new machine\nClone Meta and the modules it wants; Meta's setup script writes the root guide and Obsidian settings.\n### Updating Meta\nA pull inside `Meta/`, which touches nothing else.","x":0,"y":900,"width":520,"height":190},
+		{"id":"4ef14cce6c885912","type":"text","text":"### A new machine\nClone the MetaVault starter, Meta included as a submodule; Meta's setup script moves Meta's repository into `Meta/.git`, replaces the starter's history and writes this machine's paths. Then clone the modules it wants.\n### Updating Meta\nA pull inside `Meta/`, which touches nothing else.","x":0,"y":900,"width":520,"height":190},
 		{"id":"8c713488063df3b9","type":"text","text":"### CLAUDE.local.md\nThe owner's guide · not in git","x":665,"y":390,"width":225,"height":110},
 		{"id":"098e618c391a0265","type":"text","text":"### .git/info/exclude\nLocal to each machine","x":910,"y":390,"width":225,"height":110},
 		{"id":"9b4a3cd32160541e","type":"text","text":"### Inbox/ · Daily/ · Thinking/ …\nThe outer folders: ignored or included by the local exclude, or a repo of their own","x":665,"y":520,"width":470,"height":110},
@@ -47,7 +47,7 @@
 		{"id":"528d2673695f08e0","fromNode":"f921fc7b2be078fe","fromSide":"right","toNode":"03651c1e0e518921","toSide":"left","fromEnd":"arrow","color":"6"}
 	],
 	"metadata":{
-		"version": "1.0-1.0",
-		"frontmatter": {}
+		"version":"1.0-1.0",
+		"frontmatter":{}
 	}
 }

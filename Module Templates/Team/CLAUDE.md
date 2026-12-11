@@ -28,10 +28,10 @@ Brand assets live in the team's Branding module, beside this one. Pages link the
 - The latest spreadsheet is the source of truth. A product page's properties match it.
 - When a new version arrives, its source page lists what changed, and the product pages are updated to match. Earlier versions stay in `raw/Products/`.
 - Product properties take their names from the spreadsheet's column headers. When the first spreadsheet is ingested, they become a `Product` class in `Meta/Classes/`, and product pages carry `fileClass: Product.class` ([[Classes and Templates]]).
-- [[Marketing Dashboard]] shows the products as a table, which is the spreadsheet view in Obsidian.
+- [[Meta/Module Templates/Team/Marketing Dashboard]] shows the products as a table, which is the spreadsheet view in Obsidian.
 
 ## Rules
 - Customer pages hold business facts only: the company, what it bought, its region, and dates. Contact details and anything about individual people stay in `raw/Customers/`.
 - Every claim cites its source and that source's date.
-- Find things in [[Marketing index]] first: every page with its one-line description, as plain text. [[Marketing Dashboard]] shows the same pages through a Base, which only Obsidian can display.
+- Find things in [[Meta/Module Templates/Team/wiki/Marketing index]] first: every page with its one-line description, as plain text. [[Meta/Module Templates/Team/Marketing Dashboard]] shows the same pages through a Base, which only Obsidian can display.
 - Lint looks for product pages that disagree with the latest spreadsheet, discontinued products still named in collateral, and the same customer under two names.

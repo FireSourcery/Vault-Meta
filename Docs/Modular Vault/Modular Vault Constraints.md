@@ -95,7 +95,9 @@ An added folder brings its own guide files (`CLAUDE.md`, `.claude/CLAUDE.md`, `.
 ## Git's constraints
 | Behaviour | What it means |
 |---|---|
-| A repository inside another is either ignored by the outer one or recorded as a submodule | Modules are ignored by the vault's repository, so each commits and syncs on its own |
+| A repository inside another is either ignored by the outer one or recorded as a submodule | Either way each module commits and syncs on its own; as a submodule, each vault commit also pins the module's commit |
+| A clone with submodules puts each submodule's repository in the outer one's `.git/modules/`, and leaves a `.git` file in its folder that points there[^starter] | Deleting the outer `.git`, as when a vault replaces a starter's history, deletes the submodule's history too, unless its repository has first moved into its own folder |
+| `git submodule add` on a folder that already holds a repository records it in place, without cloning[^starter] | A vault can record a module, or Meta, that is already there |
 | Where an ignored repository sits is the outer vault's business | One module can sit at `Project/Branding/` in one vault and `Marketing/Branding/` in another, pulling from the same origin |
 | A root `.gitignore` is read by every repository whose tree holds it, and outranks each one's `info/exclude`[^gitignore] | Two repositories can't share a root and both carry their own `.gitignore` |
 | A repository's work tree can sit above its `.git` (`core.worktree`), and a sparse checkout leaves out the files its patterns don't name[^worktree] | Meta's `.git` can stay in `Meta/` while its work tree is the vault root, and a vault can check out only `Meta/` of a tree that also holds root files |
@@ -148,6 +150,7 @@ Karpathy's pattern keeps one wiki per purpose, each with its own schema file, an
 [^checks]: Checked on 2026-12-03 and 2026-12-04: Obsidian's file index holds nothing under `.git/`, `[[CLAUDE]]` resolves to the root guide from notes in every folder, and the filters in `Coding/wiki/*.base` name `Coding/wiki/…`.
 [^gitignore]: [gitignore documentation](https://git-scm.com/docs/gitignore): patterns from `.gitignore` files take precedence over `$GIT_DIR/info/exclude`.
 [^worktree]: Tested on 2026-12-11 with git 2.51 in scratch folders: an upstream holding root files and `Meta/`, cloned without checkout into the `Meta/` folder of a vault that had its own `.git`, `CLAUDE.md` and `.obsidian/`, with `core.worktree` set to the vault root and the sparse pattern `/Meta/`.
+[^starter]: Tested on 2026-12-11 with git 2.51 in scratch folders: a starter repository holding Meta as a submodule, cloned with `--recurse-submodules`. Meta's repository was in `.git/modules/Meta` and `Meta/.git` was a file pointing there. Deleting the root's `.git` left `Meta/` without a repository. With Meta's repository first moved into `Meta/.git`, it survived, and `git submodule add` recorded it again ("Adding existing repo at 'Meta' to the index").
 [^sparse]: [git-config documentation](https://git-scm.com/docs/git-config), `sparse.expectFilesOutsideOfPatterns`.
 [^diff]: [git-diff documentation](https://git-scm.com/docs/git-diff): rename detection (`-M`) and its limit (`-l`, `diff.renameLimit`).
 [^karpathy]: [[LLM Wiki idea file (Andrej Karpathy)]].
