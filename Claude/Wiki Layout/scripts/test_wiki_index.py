@@ -3,6 +3,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import os
 import sys
 import tempfile
 import tomllib
@@ -353,6 +354,31 @@ class TestModuleVault(unittest.TestCase):
         out = wiki_index.module_vault_settings(self.v.root, cfg)
         self.assertEqual((out["cover_ratio"], out["index"]["max_kb"]), (1.5, 7))
         self.assertEqual(cfg["index"]["names"], {"Coding/wiki": "X"})  # the input is not changed
+
+    def in_folder(self, rel):
+        previous = Path.cwd()
+        os.chdir(self.v.root / rel)
+        self.addCleanup(os.chdir, previous)
+
+    def test_a_relative_vault_path_names_the_index_after_the_folder(self):
+        self.v.add("wiki/concepts/Thing.md", page("concept", "A thing"))
+        self.in_folder("")
+        cfg = wiki_index.module_vault_settings(Path("."), self.cfg)
+        name = self.v.root.resolve().name
+        self.assertEqual(cfg["index"]["names"], {"wiki": name})
+        wiki_index.run(Path("."), cfg, apply=True, today="2026-12-10")
+        self.assertTrue(self.v.exists(f"wiki/{name} index.md"))
+        self.assertFalse(self.v.exists("wiki/ index.md"))
+
+    def test_a_parent_vault_path_names_the_index_after_the_folder(self):
+        self.v.add("wiki/concepts/Thing.md", page("concept", "A thing"))
+        self.in_folder("wiki")
+        cfg = wiki_index.module_vault_settings(Path(".."), self.cfg)
+        self.assertEqual(cfg["index"]["names"], {"wiki": self.v.root.resolve().name})
+
+    def test_theme_figures_takes_the_module_wiki_for_a_relative_path(self):
+        self.in_folder("")
+        self.assertEqual(theme_figures.module_vault_wikis(Path("."), self.cfg)["wikis"], ["wiki"])
 
 
 if __name__ == "__main__":

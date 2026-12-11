@@ -297,7 +297,7 @@ def module_vault_settings(vault: Path, cfg: dict) -> dict:
     """cfg, or for a module vault (it maps Meta) a copy whose only wiki is the vault's own `wiki/`."""
     if meta_marker(vault) is None:
         return cfg
-    name = existing_index_name(vault / "wiki") or vault.name
+    name = existing_index_name(vault / "wiki") or vault.resolve().name  # Path(".").name is empty
     return {**cfg, "wikis": ["wiki"], "index": {**cfg.get("index", {}), "names": {"wiki": name}}}
 
 
