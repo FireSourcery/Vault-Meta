@@ -89,6 +89,11 @@ class LookupCases:
         mv = self.module_vault("Coding", "{not json")
         self.assertEqual(self.resolve(cwd=mv, env={"VAULT_ROOT_DIR": str(self.tmp / "C")}), self.tmp / "C")
 
+    def test_deeply_nested_settings_are_no_marker(self):
+        mv = self.module_vault("Coding", "[" * 100000)
+        self.assertIsNone(self.module.meta_marker(mv))
+        self.assertEqual(self.resolve(cwd=mv, env={"VAULT_ROOT_DIR": str(self.tmp / "C")}), self.tmp / "C")
+
     def test_bom_settings_are_read(self):
         mv = self.module_vault("Coding", "\ufeff" + json.dumps({"env": {"VAULT_META_DIR": "M"}}))
         self.assertEqual(self.module.meta_marker(mv), Path("M"))

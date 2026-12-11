@@ -4,7 +4,7 @@ created: 2026-12-05
 tags:
   - wiki
   - index
-description: "Every page in this module's wiki/ with its one-line description, as plain text"
+description: "Every page in the Personal wiki with its one-line description, as plain text"
 created_by: claude
 ---
 

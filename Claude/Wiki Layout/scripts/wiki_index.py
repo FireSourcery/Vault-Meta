@@ -168,11 +168,13 @@ def _chunks(items: list, show_type: bool, budget: int) -> list:
     return [(_label([letter for letter, _ in ch]), [l for _, lines in ch for l in lines]) for ch in chunks]
 
 
-def _render(name: str, wiki: str, pages: list, counts: dict, sections: list, created_of, max_bytes: int) -> dict:
+def _render(name: str, pages: list, counts: dict, sections: list, created_of, max_bytes: int) -> dict:
     """{file name: text} for one wiki: the single index, or the index and its parts."""
     groups = _groups(pages, sections)
     title, main = f"{name} index", f"{name} index.md"
-    desc = f"Every page in {wiki}/ with its one-line description, as plain text"
+    # The index is tracked with its module, so its text never names the folder the wiki sits in,
+    # which differs between the Root Vault (`Coding/wiki`) and a module vault (`wiki`).
+    desc = f"Every page in the {name} wiki with its one-line description, as plain text"
     lead = (f"{len(pages)} pages, each with its `description`, for searching as text. "
             f"[[{name} Dashboard]] shows the same pages as Bases in Obsidian.")
     single = _head(created_of(main), desc, title) + [lead]
@@ -222,7 +224,7 @@ def run(vault, cfg: dict, apply: bool = False, prune: bool = False, today: str |
             f = root / fname
             return (frontmatter(f.read_text(encoding="utf-8")).get("created") if f.exists() else None) or today
 
-        files = _render(name, wiki, pages, counts, sections, created_of, max_bytes)
+        files = _render(name, pages, counts, sections, created_of, max_bytes)
         written, unchanged = [], []
         for fname, text in files.items():
             f = root / fname
@@ -252,7 +254,7 @@ def meta_marker(folder: Path) -> Path | None:
     """The Meta folder a module vault maps: VAULT_META_DIR in the env block of folder/.claude/settings.local.json."""
     try:
         data = json.loads((folder / ".claude" / "settings.local.json").read_text(encoding="utf-8-sig"))
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         return None
     env = data.get("env") if isinstance(data, dict) else None
     value = env.get("VAULT_META_DIR") if isinstance(env, dict) else None

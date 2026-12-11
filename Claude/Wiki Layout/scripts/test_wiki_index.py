@@ -376,6 +376,25 @@ class TestModuleVault(unittest.TestCase):
         cfg = wiki_index.module_vault_settings(Path(".."), self.cfg)
         self.assertEqual(cfg["index"]["names"], {"wiki": self.v.root.resolve().name})
 
+    def test_the_index_is_the_same_in_a_root_vault_and_a_module_vault(self):
+        # The index is tracked by the module's repository, so regenerating it in either place must
+        # write the same file; its description doesn't name the folder the wiki sits in.
+        root = Vault()
+        self.addCleanup(root.tmp.cleanup)
+        for v, wiki in ((root, "Coding/wiki"), (self.v, "wiki")):
+            v.add(f"{wiki}/concepts/Thing.md", page("concept", "A thing"))
+            v.add(f"{wiki}/sources/X/Post.md", page("source", "a post"))
+        cfg = {**CFG, "wikis": ["Coding/wiki"], "index": {**CFG["index"], "names": {}}}
+        wiki_index.run(root.root, cfg, apply=True, today="2026-12-11")
+        text = root.read("Coding/wiki/Coding index.md")
+        self.assertEqual(wi.frontmatter(text)["description"],
+                         "Every page in the Coding wiki with its one-line description, as plain text")
+        self.v.add("wiki/Coding index.md", text)  # the clone carries the tracked index
+        report = wiki_index.run(self.v.root, wiki_index.module_vault_settings(self.v.root, cfg),
+                                apply=False, today="2026-12-12")
+        self.assertEqual([(w["wiki"], w["name"], w["status"]) for w in report["wikis"]],
+                         [("wiki", "Coding", "unchanged")])
+
     def test_theme_figures_takes_the_module_wiki_for_a_relative_path(self):
         self.in_folder("")
         self.assertEqual(theme_figures.module_vault_wikis(Path("."), self.cfg)["wikis"], ["wiki"])

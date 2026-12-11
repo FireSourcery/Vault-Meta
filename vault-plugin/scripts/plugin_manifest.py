@@ -244,7 +244,7 @@ def meta_marker(folder: Path) -> Path | None:
     """The Meta folder a module vault maps: VAULT_META_DIR in the env block of folder/.claude/settings.local.json."""
     try:
         data = json.loads((folder / ".claude" / "settings.local.json").read_text(encoding="utf-8-sig"))
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         return None
     env = data.get("env") if isinstance(data, dict) else None
     value = env.get("VAULT_META_DIR") if isinstance(env, dict) else None
