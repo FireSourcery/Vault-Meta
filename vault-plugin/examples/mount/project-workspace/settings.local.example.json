@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "D:/Notes/MyVault/Coding",
+      "D:/Notes/MyVault/Motor"
+    ],
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true,
+    "deny": [
+      "Edit(//d/Notes/MyVault/*/wiki/**)",
+      "Edit(//d/Notes/MyVault/*/.claude/**)",
+      "Edit(//d/Notes/MyVault/*/CLAUDE.md)",
+      "Edit(//d/Notes/MyVault/*/SCHEMA.md)",
+      "Edit(//d/Notes/MyVault/*/Thinking/**)",
+      "Bash(*MyVault*)"
+    ]
+  }
+}

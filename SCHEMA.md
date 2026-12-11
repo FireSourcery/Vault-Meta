@@ -17,7 +17,7 @@ The framework of a modular Obsidian vault: the rules Claude follows, the templat
 | `Docs/`                 | Design notes (`type: doc`) on how a modular vault works, published with Meta, such as [[Modular Vault]]. Records, not rules                                                                                                                                            | Me and you                                                                                           |
 
 ## Packaging and setup
-- `vault-plugin/`: the vault plugin: its commands, skills and scripts, the setup script among them
+- `vault-plugin/`: the vault plugin: its commands, skills and scripts, the setup script among them, and `examples/`, a configuration for each place a session starts
 - `vault-default/`: the default-vault plugin, a session-start hook for sessions that nothing maps
 - `.claude-plugin/`: `marketplace.json`, which makes Meta the `modular-vault` marketplace
 - `example.obsidian/`: the Obsidian settings a new vault starts from

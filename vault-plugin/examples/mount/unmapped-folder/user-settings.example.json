@@ -1,0 +1,13 @@
+{
+  "env": {
+    "VAULT_DEFAULT_DIR": "D:/Notes/MyVault/Personal"
+  },
+  "extraKnownMarketplaces": {
+    "modular-vault": {
+      "source": { "source": "directory", "path": "D:/Notes/MyVault/Meta" }
+    }
+  },
+  "enabledPlugins": {
+    "vault-default@modular-vault": true
+  }
+}

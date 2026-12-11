@@ -32,6 +32,8 @@ Meta keeps no plugin code. `Meta/example.obsidian/` holds each plugin's settings
 A plugin you have patched loses the patch when it is installed again, as with any update: re-apply the patch afterwards.
 
 ## Map modules into a workspace or a module vault
+`examples/` holds a configuration for each place a session starts: a project workspace, an agent workspace, a module vault and an unmapped folder. Which to use, and where each file goes: *Vault Outside Sessions*, in `Meta/Docs/Modular Vault/`. A project workspace needs no `mount`: it adds the folders by hand and imports nothing, so its own guide comes first.
+
 A session started outside the Root Vault gets a module's guide through an `@` import and its files through `additionalDirectories`. Claude Code expands no variables in either, so the script resolves each folder and writes the paths out. The target is a **workspace** (a project's or an agent's folder) or a **module vault** (a module with a wiki, opened on its own); both terms, and *Root Vault*, are defined in *Modular Vault*, in `Meta/Docs/Modular Vault/`.
 
 1. Run, naming the modules the target reads:
@@ -43,7 +45,7 @@ A session started outside the Root Vault gets a module's guide through an `@` im
    | A workspace reads Meta and a module of the Root Vault | `mount <agent folder> Meta Personal` |
    | A module vault maps Meta from where it sits | `mount <module vault> Meta` |
    | A module vault holds its own clone of Meta | `mount <module vault> Meta --meta <module vault>/Meta` |
-   | A workspace reads a module cloned outside any Root Vault | `mount <project folder> Meta D:/repos/Coding` |
+   | A workspace reads a module cloned outside any Root Vault | `mount <agent folder> Meta D:/repos/Coding` |
 2. Start an interactive session in TARGET and approve the imports once. Until then, print-mode runs (`claude -p`) skip them.
 
 ### What it finds
@@ -66,7 +68,7 @@ Only names other than `Meta` need a Root Vault, so a module vault that maps only
 | `env`, in a module vault that maps Meta | The **module vault marker**: `VAULT_ROOT_DIR` is TARGET and `VAULT_META_DIR` is Meta's folder. The vault scripts read it and treat TARGET as the vault root, never the Root Vault in the user settings. A later run that doesn't map Meta removes it, unless `VAULT_ROOT_DIR` names another folder |
 | With `--plugin` | Meta's folder declared as the marketplace, and this plugin turned on. Without Meta among the modules, it does nothing and says so |
 
-The last four rows are in `.claude/settings.local.json`.
+The last four rows are in `.claude/settings.local.json`. Both files, as written for a project workspace, an agent workspace and a module vault with Meta mapped or cloned: `examples/mount/`.
 
 **A Root Vault is used** when `--vault` names it, a name resolves under it, or a mapped folder, Meta among them, sits inside it. One that is only found, such as an unrelated `$VAULT_ROOT_DIR` while a module vault maps its own clone of Meta, is neither named in the block nor fenced.
 

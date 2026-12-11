@@ -2,7 +2,7 @@
 type: doc
 fileClass: Doc.class
 created: 2026-12-03
-updated: 2026-12-10
+updated: 2026-12-11
 status: draft
 domain:
   - "[[AI.domain]]"
@@ -98,6 +98,8 @@ An added folder brings its own guide files (`CLAUDE.md`, `.claude/CLAUDE.md`, `.
 | A repository inside another is either ignored by the outer one or recorded as a submodule | Modules are ignored by the vault's repository, so each commits and syncs on its own |
 | Where an ignored repository sits is the outer vault's business | One module can sit at `Project/Branding/` in one vault and `Marketing/Branding/` in another, pulling from the same origin |
 | A root `.gitignore` is read by every repository whose tree holds it, and outranks each one's `info/exclude`[^gitignore] | Two repositories can't share a root and both carry their own `.gitignore` |
+| A repository's work tree can sit above its `.git` (`core.worktree`), and a sparse checkout leaves out the files its patterns don't name[^worktree] | Meta's `.git` can stay in `Meta/` while its work tree is the vault root, and a vault can check out only `Meta/` of a tree that also holds root files |
+| A sparse checkout clears the skip mark on a left-out file that is already present, unless `sparse.expectFilesOutsideOfPatterns` is set[^sparse]. Patterns outside cone mode are set only from the work tree's top[^worktree] | A vault's own files at the same paths as the repository's left-out ones show as changed without that setting. A checkout made before the patterns apply overwrites them: in testing it replaced the vault's own `CLAUDE.md` and `.obsidian/app.json` |
 | Git records no renames. It infers them from file contents[^diff] | `git mv` and Obsidian's move give the same history. Commit a large move apart from edits: past about 1,000 changed files git can skip pairing them |
 | Pushes to an origin must be fast-forwards | Each clone pulls before it pushes |
 
@@ -145,6 +147,8 @@ Karpathy's pattern keeps one wiki per purpose, each with its own schema file, an
 [^sync]: [Obsidian help: Sync settings](https://help.obsidian.md/sync/settings).
 [^checks]: Checked on 2026-12-03 and 2026-12-04: Obsidian's file index holds nothing under `.git/`, `[[CLAUDE]]` resolves to the root guide from notes in every folder, and the filters in `Coding/wiki/*.base` name `Coding/wiki/…`.
 [^gitignore]: [gitignore documentation](https://git-scm.com/docs/gitignore): patterns from `.gitignore` files take precedence over `$GIT_DIR/info/exclude`.
+[^worktree]: Tested on 2026-12-11 with git 2.51 in scratch folders: an upstream holding root files and `Meta/`, cloned without checkout into the `Meta/` folder of a vault that had its own `.git`, `CLAUDE.md` and `.obsidian/`, with `core.worktree` set to the vault root and the sparse pattern `/Meta/`.
+[^sparse]: [git-config documentation](https://git-scm.com/docs/git-config), `sparse.expectFilesOutsideOfPatterns`.
 [^diff]: [git-diff documentation](https://git-scm.com/docs/git-diff): rename detection (`-M`) and its limit (`-l`, `diff.renameLimit`).
 [^karpathy]: [[LLM Wiki idea file (Andrej Karpathy)]].
 [^0xkkai]: [[Second brain built around a CLAUDE.md file (0xkkai)]].

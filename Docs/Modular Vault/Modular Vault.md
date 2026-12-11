@@ -67,7 +67,7 @@ Two established names come close, and neither is adopted:
 | Knowledge: sources and their wiki | One module per domain or subject |
 | Personal records | A Personal module, with a private origin |
 | One vault's own setup: its guide, `.obsidian/`, deny rules, `VAULT_ROOT_DIR`, `wiki-layout.toml` | The vault root (`wiki-layout.toml` sits in Meta's folder, ignored by Meta's git) |
-| Which modules a workspace or a module vault maps, Meta among them | Its own `CLAUDE.local.md` and `settings.local.json`, written by `vault_setup.py mount` |
+| Which modules a workspace or a module vault maps, Meta among them | Its own `settings.local.json`, with `CLAUDE.local.md` for imports: written by `vault_setup.py mount`, or by hand in a project workspace. Examples for each starting point: `Meta/vault-plugin/examples/` |
 | Which folder is the default vault | `VAULT_DEFAULT_DIR`, in each machine's user settings |
 
 ## Across machines
@@ -121,13 +121,14 @@ The owner's records form a module like any other, Personal, with a private origi
 
 ## Sessions see only what they map
 - **At the root of the Root Vault**, a session loads the vault's guide, Meta's shared rules through it, and the vault's settings.
-- **In a workspace**, another project's folder or an agent's, a session maps only the modules it needs. `vault_setup.py mount` writes an `@` import of each module's guide into the folder's `CLAUDE.local.md`, and the module folders and the denies into its `settings.local.json`; `--add-dir` works too. A firmware project maps Coding and sees nothing else, and an agent harness can give each agent its own set.
+- **In a project workspace**, a session adds only the module folders it needs, by hand from an example, and loads no guide of theirs: the project's own `CLAUDE.md` comes first, and one line in it says when to look in the vault. A firmware project adds Coding and sees nothing else.
+- **In an agent workspace**, a session maps the modules it needs and imports their guides: `vault_setup.py mount` writes an `@` import of each into the folder's `CLAUDE.local.md`, and the folders and the denies into its `settings.local.json`; `--add-dir` works too. An agent harness can give each agent its own set.
 - **In a module vault opened on its own**, such as `Coding/` cloned alone, a session maps Meta, and the module vault is its own vault root: Meta's rules load, and the routines and scripts work on its own wiki, `/tidy` aside. Meta comes one of two ways:
   - **Mapped:** `mount` imports Meta's guide from wherever Meta sits, with or without a Root Vault on the machine, and makes Meta read only there.
   - **Cloned:** a clone of Meta inside the module vault, mapped the same way. Obsidian then gets Meta's templates, classes and Bases too.
 - **Not inside a module of the Root Vault.** A session started there loads the root guide from the parent folder and none of the root's settings, so `mount` refuses such a folder.
 
-How each way loads guides and settings, the two ways for a module vault side by side, and the limits of each: [[Vault Outside Sessions]].
+The four places a session starts, each with its configuration, how each way loads guides and settings, the two ways for a module vault side by side, and the limits of each: [[Vault Outside Sessions]].
 
 ## Why it works this way
 ### Three kinds of content

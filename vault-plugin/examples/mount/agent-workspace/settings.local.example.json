@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "D:/Notes/MyVault/Meta",
+      "D:/Notes/MyVault/Personal"
+    ],
+    "deny": [
+      "Edit(//d/Notes/MyVault/Meta/**)",
+      "Read(//d/Notes/MyVault/Private/**)",
+      "Edit(//d/Notes/MyVault/Private/**)"
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "modular-vault": {
+      "source": {
+        "source": "directory",
+        "path": "D:\\Notes\\MyVault\\Meta"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "vault@modular-vault": true
+  }
+}

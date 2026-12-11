@@ -13,9 +13,32 @@ created_by: claude
 
 # Vault Outside Sessions
 
-How a Claude Code session started in a workspace, such as a firmware repo in VS Code or a research agent's folder, uses `Motor/`, `Coding/` and `Knowledge/` without seeing the rest of the vault. **Meta's way is `additionalDirectories` with an `@` import** of each module's guide; `--add-dir` is the alternate. A module vault opened on its own gets Meta the same way: [[#A module vault]]. The terms are defined in [[Modular Vault#Terms]].
+How a Claude Code session started outside the Root Vault, in a project, an agent's folder, a module vault or a folder nothing maps, reaches the modules it needs without seeing the rest of the vault. A project workspace maps folders only and keeps its own guide first; an agent workspace and a module vault also **import** the guides they need. The terms are defined in [[Modular Vault#Terms]].
 
-## Two ways in
+## Where a session starts
+| Starting point | Starts in | Loads at start | Reaches the vault through | Set up with | Example, in `Meta/vault-plugin/examples/` |
+|---|---|---|---|---|---|
+| **Project workspace** | A project's own folder, its own repository | Its own `CLAUDE.md`, with one line saying when to look in the vault | `additionalDirectories` and the fence; no imports | The example, by hand | `project-workspace/` |
+| **Agent workspace** | One folder per agent, started by a harness | Meta's shared rules and the guides of the modules it uses | `@` imports in `CLAUDE.local.md`, `additionalDirectories`, the fence | `mount <agent folder> Meta Knowledge` | `agent-workspace/` |
+| **Module vault** | A module's own folder, such as `Coding/` cloned anywhere | The module's guide and Meta's shared rules | Meta mapped read only, and the module vault marker | `mount <module vault> Meta` | `module-vault/` |
+| **Unmapped folder** | Any folder with no guide, repository or vault at or above it | Nothing from the vault | The default-vault hook, which names `VAULT_DEFAULT_DIR` | User settings and the `vault-default` plugin | `unmapped-folder/` |
+
+Each example holds the files the starting point needs, named `*.example.*`: copy one, drop `.example`, and put it where the table below says. Replace the sample paths (`D:/Notes/MyVault` for the Root Vault, `D:/repos/Coding` for a module vault cloned elsewhere).
+
+| Example file | Goes to |
+|---|---|
+| `CLAUDE.example.md` | A line in the project's own `CLAUDE.md` |
+| `CLAUDE.local.example.md` | The folder's `CLAUDE.local.md`. `mount` writes it |
+| `settings.local.example.json` | The folder's `.claude/settings.local.json`. `mount` writes it, except in a project workspace |
+| `user-settings.example.json` | Merged into `~/.claude/settings.json` |
+
+### Any starting point can reach a vault outside the Root Vault.
+A workspace's folders can be module vaults cloned anywhere, not only modules of the Root Vault; a module vault maps any Meta, the Root Vault's or a clone of its own; and the default vault can be a module vault too. The Root Vault is only where everything sits together on the main machine.
+
+### A project workspace keeps its own docs first.
+Claude Code loads no guide from a folder in `additionalDirectories` ([[Modular Vault Constraints]]), so a project that only adds the folders starts with its own `CLAUDE.md` alone. Its one line says when the vault matters, and sends the session to a module's own `CLAUDE.md` before it writes there; that guide then decides what the session may do. An agent workspace that works in the wiki all the time imports the guides instead, so they load every session.
+
+## Two ways to import
 |  | **Main: settings and an import** (Meta's way) | Alternate: `--add-dir` |
 |---|---|---|
 | Folders added by | `additionalDirectories` in the project's `.claude/settings.local.json` | `--add-dir` at launch, or `/add-dir` in a running session |
@@ -24,10 +47,10 @@ How a Claude Code session started in a workspace, such as a firmware repo in VS 
 | Set up | Once per machine, by the setup script's `mount` step | On every launch |
 | Launch flags | None, so it works in any client | One per folder |
 
-Meta adopts the main way because a project or agent keeps its mounts in its own folder and needs nothing at launch, which a client such as Claudian or VS Code can't pass anyway. The alternate suits a one-off CLI session, or an agent a script launches.
+Meta adopts the main way because an agent workspace or a module vault keeps its mounts in its own folder and needs nothing at launch, which a client such as Claudian or VS Code can't pass anyway. The alternate suits a one-off CLI session, or an agent a script launches.
 
 ### Main: settings and an import
-For a project or an agent that keeps its own folder:
+For an agent workspace or a module vault, which keeps its own folder:
 1. Run the setup script's `mount` step with the modules it reads: `mount <folder> Meta Personal`. It finds Meta, the Root Vault and each module as the README in `Meta/vault-plugin/` says, then writes:
    - an `@` import of each module's guide into the folder's `CLAUDE.local.md` (an import in its `CLAUDE.md` would work the same);
    - the module folders into `additionalDirectories` in its `.claude/settings.local.json`, with an `Edit` deny that keeps Meta read only and, when it uses a Root Vault, that vault's project-relative `Read` and `Edit` denies, rewritten as absolute rules.
@@ -70,7 +93,7 @@ Without it, a folder added with `--add-dir` brings no guide.
 
 | Part of the vault | In an outside session, with the fence below |
 |---|---|
-| [[Motor/CLAUDE]], [[Coding/CLAUDE]], [[Knowledge/CLAUDE]] | Loaded at start, one per added folder: through the import, or through the variable with `--add-dir` |
+| [[Motor/CLAUDE]], [[Coding/CLAUDE]], [[Knowledge/CLAUDE]] | In an agent workspace, loaded at start, one per added folder: through the import, or through the variable with `--add-dir`. In a project workspace, read when its line sends the session there |
 | `<folder>/raw/` | Read; new sources added at the top |
 | `<folder>/wiki/`, `<folder>/.claude/` | Read only |
 | The vault guide (the root `CLAUDE.md`), rule files, templates | Not loaded; reads refused |

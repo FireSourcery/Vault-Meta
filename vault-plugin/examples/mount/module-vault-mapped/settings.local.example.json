@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "D:/Notes/MyVault/Meta"
+    ],
+    "deny": [
+      "Edit(//d/Notes/MyVault/Meta/**)",
+      "Read(//d/Notes/MyVault/Private/**)",
+      "Edit(//d/Notes/MyVault/Private/**)"
+    ]
+  },
+  "env": {
+    "VAULT_ROOT_DIR": "D:\\Repos\\Coding",
+    "VAULT_META_DIR": "D:\\Notes\\MyVault\\Meta"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "additionalDirectories": [],
+    "deny": [
+      "Edit(//d/Repos/Motor/Meta/**)"
+    ]
+  },
+  "env": {
+    "VAULT_ROOT_DIR": "D:\\Repos\\Motor",
+    "VAULT_META_DIR": "D:\\Repos\\Motor\\Meta"
+  }
+}

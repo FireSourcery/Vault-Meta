@@ -1,0 +1,1 @@
+- **The owner's vault:** some of its modules are added to this session as extra folders (`.claude/settings.local.json`). Look in them only when a task needs the owner's notes on <topics>; before writing in one, read its `CLAUDE.md` and follow it.
