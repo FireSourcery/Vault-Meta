@@ -42,6 +42,6 @@ Generic - Hobby, Course/
 1. Copy this folder without this note to where the module goes, named for the hobby or course: `Woodworking/`.
 2. Replace `Subject` with that name everywhere, file names included: `Woodworking index.md`, `Woodworking Dashboard.md`, `Woodworking Wiki.base`, `[[Woodworking.domain]]`.
 3. Set it up as [[Domain Folders]] says for a new domain folder: its hub, its line in `wikis`, its line on [[Knowledge Dashboard]]. The Dashboard and the Base are already here, and the Base filters by its own folder, so it needs no path.
-4. Make the folder a git repository and add it to the vault's `.gitignore`, like the other modules.
+4. Make the folder a git repository, then add it to the vault as a submodule (`git submodule add <origin> <folder>`) or list it in the vault's `.gitignore`, as the vault's other modules are.
 
 [^karpathy-uses]: [[LLM Wiki idea file (Andrej Karpathy)#The core idea]], the uses he lists.
