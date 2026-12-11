@@ -7,7 +7,7 @@ The marketing team's wiki: products, customers, the market, and published materi
 |---|---|
 | The vault's own guide, headed "Vault guide for Claude", is also in your context | That guide, with this file for what is particular to this module |
 | Started elsewhere, with this folder added | This file |
-| Started in this folder, with Meta's shared rules in your context (a module vault) | This file and Meta's rules, as a vault's own guide: compile the wiki as Meta's rules say |
+| Started in this folder, with Meta's shared rules in your context but not the Root Vault's guide (a module vault) | This file and Meta's rules, as a vault's own guide: compile the wiki as Meta's rules say |
 
 ## Layout
 | Path | Holds | Who writes |

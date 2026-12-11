@@ -1,13 +1,13 @@
 # Modular vault: shared rules
 
-The rules that every vault built on Meta shares. Each vault's own guide adds what is particular to that vault: its modules, its own folders, its owner. A Root Vault's guide loads this file with `@Meta/CLAUDE.md`; a module vault or workspace loads it through its `CLAUDE.local.md` ([[Vault Outside Sessions]]). Meta's folders are described in `SCHEMA.md`, loaded here:
+The rules that every vault built on Meta shares. Each vault's own guide adds what is particular to that vault: its modules, its own folders, its owner. A Root Vault's guide loads this file with `@Meta/CLAUDE.md`; a module vault opened on its own, or a workspace, loads it through its `CLAUDE.local.md` ([[Vault Outside Sessions]]). Meta's folders are described in `SCHEMA.md`, loaded here:
 
 @SCHEMA.md
 
-- Paths in this file start at the vault root: the Root Vault's folder, or a module vault's own folder. A path starting `Meta/` is in Meta's folder, wherever the session maps it. A session started elsewhere finds the vault root in `$VAULT_ROOT_DIR`.
-- Where Meta is mapped into the session, in a module vault or workspace, it is read only: it is changed where it lives.
+- Paths in this file start at the vault root: the Root Vault's folder, or the folder of a module vault opened on its own. A path starting `Meta/` is in Meta's folder, wherever it sits. A session started elsewhere finds the vault root in `$VAULT_ROOT_DIR`.
+- Where `mount` maps Meta into a session (a module vault opened on its own, or a workspace), it is read only: it is changed where it lives.
 - These rules govern files inside the vault. A session started in another project follows its own guide for its own folders.
-- Rules about a folder the vault doesn't have, such as `Thinking/`, `Daily/` or `Projects/` in a module vault, don't apply.
+- Rules about a folder the vault doesn't have, such as `Thinking/`, `Daily/` or `Projects/` in a module vault, don't apply; `Inbox/`, below, is the exception.
 - Where the vault's own guide adds to or differs from this file, the vault's guide wins.
 - **When the vault's `CLAUDE.md` and `SCHEMA.md` files don't settle where a note goes**, put it in the vault's `Inbox/`, creating the folder if needed, and ask me where it goes. Until I decide, it waits there, and `/process-inbox` asks again.
 ## Safety
