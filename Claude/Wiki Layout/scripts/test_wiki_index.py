@@ -1,9 +1,29 @@
 """Tests for wiki_index.py. Run: python -I -B -m unittest discover -s "Meta/Claude/Wiki Layout/scripts" -p "test_wiki_index.py" """
+import contextlib
+import importlib.util
+import io
+import json
+import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
+import wiki_index
 import wiki_index as wi
+
+SCRIPTS = Path(__file__).resolve().parent
+
+
+def load(name: str):
+    spec = importlib.util.spec_from_file_location(name, SCRIPTS / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module  # dataclasses look their module up here
+    spec.loader.exec_module(module)
+    return module
+
+
+theme_figures = load("theme_figures")
 
 CFG = {
     "wikis": ["wiki", "Motor/wiki", "Team/Vault/wiki"],
@@ -272,6 +292,67 @@ class TestSplit(unittest.TestCase):
         report = wi.run(self.v.root, small(400), apply=True, prune=True, today="2026-12-05")
         self.assertNotIn("Motor index - Notes.md", motor(report)["stale"])
         self.assertTrue(self.v.exists("Motor/wiki/Motor index - Notes.md"))
+
+
+class TestModuleVault(unittest.TestCase):
+    def setUp(self):
+        self.v = Vault()
+        self.addCleanup(self.v.tmp.cleanup)
+        self.v.add(".claude/settings.local.json", json.dumps({"env": {"VAULT_META_DIR": "M"}}))
+        self.cfg = {"wikis": ["Coding/wiki"], "index": {"names": {}}}
+
+    def test_wikis_become_the_module_wiki(self):
+        self.assertEqual(wiki_index.module_vault_settings(self.v.root, self.cfg)["wikis"], ["wiki"])
+
+    def test_index_keeps_its_existing_name(self):
+        self.v.add("wiki/Coding index.md", wiki_index.MARK + "\n")
+        self.v.add("wiki/Coding index - A.md", wiki_index.MARK + "\n")
+        cfg = wiki_index.module_vault_settings(self.v.root, self.cfg)
+        self.assertEqual(cfg["index"]["names"], {"wiki": "Coding"})
+
+    def test_name_falls_back_to_the_folder(self):
+        self.assertEqual(wiki_index.module_vault_settings(self.v.root, self.cfg)["index"]["names"]["wiki"], self.v.root.name)
+
+    def test_a_root_vault_keeps_its_settings(self):
+        plain = Vault()
+        self.addCleanup(plain.tmp.cleanup)
+        self.assertEqual(wiki_index.module_vault_settings(plain.root, self.cfg), self.cfg)
+
+    def test_theme_figures_takes_the_module_wiki(self):
+        self.assertEqual(theme_figures.module_vault_wikis(self.v.root, self.cfg)["wikis"], ["wiki"])
+
+    def test_missing_settings_fall_back_to_the_example(self):
+        example = SCRIPTS.parent / "wiki-layout.example.toml"
+        missing = self.v.root / "none.toml"
+        for module in (wiki_index, theme_figures):
+            with self.subTest(module=module.__name__), contextlib.redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(module.load_settings(missing), tomllib.loads(example.read_text(encoding="utf-8")))
+                self.assertEqual(err.getvalue(), f"No {missing}: using wiki-layout.example.toml.\n")
+
+    def test_present_settings_are_read_quietly(self):
+        self.v.add("mine.toml", 'wikis = ["X/wiki"]\n')
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(wiki_index.load_settings(self.v.root / "mine.toml"), {"wikis": ["X/wiki"]})
+        self.assertEqual(err.getvalue(), "")
+
+    def test_a_handwritten_index_is_not_the_name(self):
+        self.v.add("wiki/Coding index.md", "# mine\n")
+        self.assertIsNone(wiki_index.existing_index_name(self.v.root / "wiki"))
+
+    def test_parts_alone_are_not_the_name(self):
+        self.v.add("wiki/Coding index - A.md", wiki_index.MARK + "\n")
+        self.assertIsNone(wiki_index.existing_index_name(self.v.root / "wiki"))
+
+    def test_two_generated_indexes_give_no_name(self):
+        self.v.add("wiki/Coding index.md", wiki_index.MARK + "\n")
+        self.v.add("wiki/Old index.md", wiki_index.MARK + "\n")
+        self.assertIsNone(wiki_index.existing_index_name(self.v.root / "wiki"))
+
+    def test_other_settings_survive(self):
+        cfg = {**self.cfg, "cover_ratio": 1.5, "index": {"max_kb": 7, "names": {"Coding/wiki": "X"}}}
+        out = wiki_index.module_vault_settings(self.v.root, cfg)
+        self.assertEqual((out["cover_ratio"], out["index"]["max_kb"]), (1.5, 7))
+        self.assertEqual(cfg["index"]["names"], {"Coding/wiki": "X"})  # the input is not changed
 
 
 if __name__ == "__main__":

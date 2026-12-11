@@ -275,6 +275,32 @@ def resolve_vault(arg: str | None, cwd: Path, env: Mapping[str, str], script_dir
     return enclosing_vault(cwd) or (Path(root) if root.strip() else None) or enclosing_vault(script_dir)
 
 
+def load_settings(path: Path) -> dict:
+    """The TOML at path; if it is missing, the shipped wiki-layout.example.toml, with a note on stderr."""
+    try:
+        return tomllib.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        example = Path(__file__).resolve().parent.parent / "wiki-layout.example.toml"
+        print(f"No {path}: using {example.name}.", file=sys.stderr)
+        return tomllib.loads(example.read_text(encoding="utf-8"))
+
+
+def existing_index_name(wiki: Path) -> str | None:
+    """<Name> of the one `<Name> index.md` in wiki that this script wrote (it holds MARK); parts never count."""
+    suffix = " index"
+    names = [p.stem[:-len(suffix)] for p in sorted(wiki.glob(f"*{suffix}.md"))
+             if len(p.stem) > len(suffix) and MARK in p.read_text(encoding="utf-8", errors="replace")]
+    return names[0] if len(names) == 1 else None
+
+
+def module_vault_settings(vault: Path, cfg: dict) -> dict:
+    """cfg, or for a module vault (it maps Meta) a copy whose only wiki is the vault's own `wiki/`."""
+    if meta_marker(vault) is None:
+        return cfg
+    name = existing_index_name(vault / "wiki") or vault.name
+    return {**cfg, "wikis": ["wiki"], "index": {**cfg.get("index", {}), "names": {"wiki": name}}}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--vault")
@@ -286,7 +312,7 @@ def main(argv=None) -> int:
     a.vault = resolve_vault(a.vault, Path.cwd(), os.environ, Path(__file__).resolve().parent)
     if not a.vault:
         ap.error("no vault: pass --vault, run inside a vault, or set VAULT_ROOT_DIR")
-    cfg = tomllib.loads(Path(a.config).read_text(encoding="utf-8"))
+    cfg = module_vault_settings(a.vault, load_settings(Path(a.config)))
     report = run(a.vault, cfg, apply=a.apply, prune=a.prune)
     sys.stdout.reconfigure(encoding="utf-8")
     if a.json:

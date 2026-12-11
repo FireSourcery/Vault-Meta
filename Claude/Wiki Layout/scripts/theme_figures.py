@@ -84,6 +84,21 @@ def resolve_vault(arg: str | None, cwd: Path, env: Mapping[str, str], script_dir
     return enclosing_vault(cwd) or (Path(root) if root.strip() else None) or enclosing_vault(script_dir)
 
 
+def load_settings(path: Path) -> dict:
+    """The TOML at path; if it is missing, the shipped wiki-layout.example.toml, with a note on stderr."""
+    try:
+        return tomllib.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        example = Path(__file__).resolve().parent.parent / "wiki-layout.example.toml"
+        print(f"No {path}: using {example.name}.", file=sys.stderr)
+        return tomllib.loads(example.read_text(encoding="utf-8"))
+
+
+def module_vault_wikis(vault: Path, cfg: dict) -> dict:
+    """cfg, or for a module vault (it maps Meta) a copy whose only wiki is the vault's own `wiki/`."""
+    return cfg if meta_marker(vault) is None else {**cfg, "wikis": ["wiki"]}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--vault")
@@ -93,7 +108,7 @@ def main(argv=None) -> int:
     a.vault = resolve_vault(a.vault, Path.cwd(), os.environ, Path(__file__).resolve().parent)
     if not a.vault:
         ap.error("no vault: pass --vault, run inside a vault, or set VAULT_ROOT_DIR")
-    cfg = tomllib.loads(Path(a.config).read_text(encoding="utf-8"))
+    cfg = module_vault_wikis(a.vault, load_settings(Path(a.config)))
     sys.stdout.reconfigure(encoding="utf-8")
     counts: dict[str, int] = {}
     for w in cfg["wikis"]:
