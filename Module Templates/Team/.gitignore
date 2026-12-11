@@ -11,3 +11,7 @@ Desktop.ini
 .trash/
 .DS_Store
 Thumbs.db
+
+# Claude: the local guide written by mount, and a clone of Meta
+CLAUDE.local.md
+/Meta/

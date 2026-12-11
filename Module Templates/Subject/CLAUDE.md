@@ -12,7 +12,9 @@ Paths in this file and in `SCHEMA.md` are relative to this module's folder, wher
 | Your session | Follow |
 |---|---|
 | The vault's own guide, headed "Vault guide for Claude", is also in your context | That guide, with this file for what is particular to this module |
-| Started in another project with this folder added, or in this folder outside the vault | This file. Add sources to `raw/` and read the wiki; ingesting waits for a session in the vault, which holds the rules for wiki pages |
+| Started in another project with this folder added | This file. Add sources to `raw/` and read the wiki; ingesting waits for a session with Meta's rules, which include those for wiki pages |
+| Started in this folder, with Meta's shared rules in your context (a module vault) | This file and Meta's rules, as a vault's own guide: compile the wiki as Meta's rules say |
+| Started in this folder, without Meta's rules | This file. Add sources to `raw/` and read the wiki; ingesting waits for a session with Meta's rules, which include those for wiki pages |
 
 ## Ingesting a lesson or reading
 1. Its source page, from `Meta/Templates/Source Summary.template.md`, sits in the mirror of its `raw/` folder: what it teaches, step by step, citing the source's own places (timestamps, pages).
