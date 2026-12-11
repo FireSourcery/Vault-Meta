@@ -1,6 +1,6 @@
 # Meta
 
-The shared core of an Obsidian vault that Claude Code helps keep. It holds the rules Claude follows, the templates, classes and Bases those rules name, the default domain hubs, the wiki tools, and two Claude Code plugins. Every vault clones it as `Meta/`.
+The shared core of an Obsidian vault that Claude Code helps keep. It holds the rules Claude follows, the templates, classes and Bases those rules name, the default domain hubs, the wiki tools, and two Claude Code plugins. Every vault clones it as `Meta/`, or maps it from wherever it sits.
 
 **Setup:** `vault-plugin/README.md`, and `vault-default/README.md` for the default vault. **What each folder in Meta holds:** `SCHEMA.md`. **The rules themselves:** `CLAUDE.md` and `Claude/`.
 
@@ -8,7 +8,7 @@ The shared core of an Obsidian vault that Claude Code helps keep. It holds the r
 | Feature | What it gives you | Where in Meta | Design notes, in `Docs/`   |
 |---|---|---|---|
 | **LLM wiki** | Claude compiles the sources you drop into `raw/` into a linked wiki: a page per source, concept and named thing, each with footnote citations, a visual layer above the prose, and a one-line description. An index lists every page for Claude, and a Dashboard lists them for you | `Claude/` rule files, `Claude/Wiki Layout/` tools, the wiki templates, the `Wiki …` Bases and lenses, the plugin's `/ingest`, `/ask`, `/tidy` | *LLM Wikis by Purpose* |
-| **Modular vault** | One Obsidian vault, many git repositories. Each module (a domain, a team wiki, a subject) has its own history and origin, so it can be cloned onto another machine, shared with a team, or mapped into a project or an agent. Your personal records get a module of their own, with a private origin, and it can be the default vault for sessions that nothing else maps | `Module Templates/`, the setup script (`vault_setup.py vault` and `mount`), the `vault-default` plugin, Bases that filter from the module's own root | *Modular Vault*, *Vault Packaging Comparison*, *Modular Vault Constraints*, *Vault Outside Sessions* |
+| **Modular vault** | One Obsidian vault, many git repositories. Each module (a domain, a team wiki, a subject) has its own history and origin, so it can be cloned onto another machine, shared with a team, mapped into a project or an agent, or opened as a vault of its own. Your personal records get a module of their own, with a private origin, and it can be the default vault for sessions that nothing else maps | `Module Templates/`, the setup script (`vault_setup.py vault` and `mount`), the `vault-default` plugin, Bases that filter from the module's own root | *Modular Vault*, *Vault Packaging Comparison*, *Modular Vault Constraints*, *Vault Outside Sessions* |
 | **Object notes** | Typed records such as a person, a meeting, an account or a project. Each type is a template, a Fileclass class and a Base, paired by name, so notes are made, checked and listed the same way | `Templates/`, `Classes/`, `Bases/` | *Object Notes* |
 
 ## What each vault keeps for itself
@@ -20,7 +20,7 @@ The shared core of an Obsidian vault that Claude Code helps keep. It holds the r
 | `Meta/Claude/Wiki Layout/wiki-layout.toml` | Which wiki folders this vault has. Git ignores it; copy `wiki-layout.example.toml` to start |
 | Your own domain hubs | Made from `Templates/Domain.template.md`, in any folder. Meta ships default hubs in `Domains/` |
 | `VAULT_DEFAULT_DIR`, in your user settings | Which folder is the default vault on this machine, usually your Personal module |
-| A project's or agent's `CLAUDE.local.md` and `settings.local.json` | The modules it maps. `vault_setup.py mount` writes them on each machine; keep them out of git |
+| A workspace's or module vault's `CLAUDE.local.md` and `settings.local.json` | The modules it maps, Meta among them. `vault_setup.py mount` writes them on each machine; keep them out of git |
 | The outer folders: `Inbox/`, `Daily/`, `Thinking/`, `Projects/` … | Features some rules use. Keep the ones you want, in the vault's own repository or none |
 
 ## One vault, many repositories
@@ -131,10 +131,11 @@ A **module is the unit of sharing**, like a repository or a notebook:
 
 - Another machine clones only the modules it needs.
 - A team shares its wiki as a module.
-- A project or an agent maps only the modules it uses. A session in a firmware repo can map the Coding module and see nothing else, and an agent harness can give each agent its own set. `vault_setup.py mount` writes the guide imports and folder access into the project's or agent's own local files.
+- A **workspace**, a project's or an agent's folder, maps only the modules it uses. A session in a firmware repo can map the Coding module and see nothing else, and an agent harness can give each agent its own set. `vault_setup.py mount` writes the guide imports and folder access into the workspace's own local files.
+- A module with a wiki can open on its own, as a **module vault**, with no **Root Vault** (the vault that hosts the modules) on the machine. `mount` maps Meta into it from wherever Meta sits, read only, or the module vault holds its own clone of Meta, which also gives Obsidian Meta's templates, classes and Bases. Claude then compiles the module's wiki there, as it would in the Root Vault.
 - Your personal records, such as health, money and home, form a Personal module whose origin stays private. It can also be the **default vault**: a session started in a folder that no guide, repository or vault maps is pointed at it by the `vault-default` plugin, and files there by its guide, or queues captures in its `Inbox/`.
 
-Because a module may sit at a different path in each vault, its Bases filter by paths from the module's own root and its links are name links. *Modular Vault Constraints* records what Obsidian, Claude Code and git each allow. *Vault Outside Sessions* covers sessions started in other projects and the default vault.
+The terms, workspace, module vault and Root Vault among them, are defined in *Modular Vault*. Because a module may sit at a different path in each vault, its Bases filter by paths from the module's own root and its links are name links. *Modular Vault Constraints* records what Obsidian, Claude Code and git each allow. *Vault Outside Sessions* covers sessions started in workspaces, module vaults, and the default vault.
 
 ## Object notes
 Some notes are writing, read from top to bottom. Others are records, where the properties are the point. Meta treats records as typed objects. Each type has a template (an empty note of the type), a class for the Fileclass plugin (its fields, types and options), and a Base (a table of every note of the type), paired by name. The class's frontmatter is the schema's only copy, and the template and the class can each be derived from the other. Entity pages are where the two halves meet: wiki pages about named things that also have a class. *Object Notes* compares the classes with CMS content types and sketches the agent commands still to build.

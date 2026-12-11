@@ -2,7 +2,7 @@
 type: doc
 fileClass: Doc.class
 created: 2026-12-04
-updated: 2026-12-09
+updated: 2026-12-10
 status: stable
 domain:
   - "[[AI.domain]]"
@@ -20,9 +20,9 @@ created_by: claude
 # Modular Vault
 
 > [!abstract] Summary
-> A **modular vault** is one Obsidian vault made of many git repositories. **Meta**, the shared core, is one repository, cloned into every vault. Each **module**, the wiki of one domain, team or subject, is another. The **vault root** stays the owner's: a repository of its own, or none. A module is the unit of sharing: another machine clones it, a team syncs it, a project or an agent maps it, and a session that nothing maps files into the default one.
+> A **modular vault** is one Obsidian vault made of many git repositories. **Meta**, the shared core, is one repository, cloned into every Root Vault. Each **module**, the wiki of one domain, team or subject, is another. The **vault root** stays the owner's: a repository of its own, or none. A module is the unit of sharing: another machine clones it, a team syncs it, a project or an agent maps it, and a session that nothing maps files into the default one. A module with a wiki can also open on its own as a **module vault**, with Meta mapped in or cloned in.
 >
-> What each tool allows: [[Modular Vault Constraints]]. Sessions in other projects: [[Vault Outside Sessions]]. Why Meta is a repository of its own: [[Vault Packaging Comparison]].
+> The terms: [[#Terms]]. What each tool allows: [[Modular Vault Constraints]]. Sessions in other projects and module vaults: [[Vault Outside Sessions]]. Why Meta is a repository of its own: [[Vault Packaging Comparison]].
 
 ## Decisions
 | Decided | Instead of | Because | More |
@@ -33,6 +33,27 @@ created_by: claude
 | **A module never names its own folder** | Bases that name `Coding/wiki/…`, path links | A clone works at any path, under any name | [[Base Filters and Views]] |
 | **Sessions elsewhere map the modules they use** | Starting a session inside a module of the main vault | That session loads the root guide from the parent folder, and none of the root's settings | [[Vault Outside Sessions]] |
 | **A session that nothing maps files into the default vault** | Losing what the session learns | One folder, usually the Personal module, catches it | [[Vault Outside Sessions#A session with no vault mapped]] |
+| **A module vault maps Meta from wherever it sits**, read only; a clone of Meta inside it stays an option | The vault plugin loading Meta; a junction to a shared Meta | Meta's location becomes one setting, which can later point into plugin space; a junction loads the guide above Meta's real folder | [[Vault Outside Sessions#A module vault]] |
+
+## Terms
+| Term | Means | Example |
+|---|---|---|
+| modular vault | The design: one Obsidian vault made of many git repositories | — |
+| **Root Vault** | A vault that hosts modules: a clone of Meta and module repositories, beside the owner's own folders | `my-vault/` |
+| vault root | The top folder of any vault, `VAULT_ROOT_DIR` | — |
+| vault | A Root Vault or a module vault | — |
+| module | A git repository with its own `CLAUDE.md` and `SCHEMA.md`: Meta, or a module vault | `Meta/`, `Coding/` |
+| **module vault** (also vault module) | A module holding a wiki or records, and a vault in its own right: inside a Root Vault, or opened on its own with Meta mapped or cloned in | `Coding/`, `Personal/` |
+| Meta | The core module every vault uses | `Meta/` |
+| **workspace** | A folder outside any vault whose sessions map modules | — |
+| project workspace | A project's own folder | a firmware repository |
+| agent workspace | The folder an agent harness runs one agent in | — |
+
+**Casing:** "Root Vault" is capitalized, which also keeps it apart from "vault root", the folder. Every other term is lowercase; Meta is a name. "Module vault" is preferred over "vault" wherever the kind matters.
+
+Two established names come close, and neither is adopted:
+- A Root Vault is a **meta repo** in the sense of `mateodelnorte/meta`: a git repository that lists the others and keeps their folders out of its own history[^meta-readme].
+- A workspace that maps several folders is close to a VS Code **multi-root workspace**, several project folders in one window[^vscode-multi-root].
 
 ## Where everything goes
 | What | Where |
@@ -46,7 +67,7 @@ created_by: claude
 | Knowledge: sources and their wiki | One module per domain or subject |
 | Personal records | A Personal module, with a private origin |
 | One vault's own setup: its guide, `.obsidian/`, deny rules, `VAULT_ROOT_DIR`, `wiki-layout.toml` | The vault root (`wiki-layout.toml` sits in Meta's folder, ignored by Meta's git) |
-| Which modules a project or agent reads | Its own `CLAUDE.local.md` and `settings.local.json`, written by `vault_setup.py mount` |
+| Which modules a workspace or a module vault maps, Meta among them | Its own `CLAUDE.local.md` and `settings.local.json`, written by `vault_setup.py mount` |
 | Which folder is the default vault | `VAULT_DEFAULT_DIR`, in each machine's user settings |
 
 ## Across machines
@@ -99,12 +120,14 @@ The root holds what is particular to one vault. Its guide imports Meta's shared 
 The owner's records form a module like any other, Personal, with a private origin. It is usually the **default vault** as well. A session started in a folder that no guide, repository or vault maps would otherwise lose what it learns. With `VAULT_DEFAULT_DIR` set in the user settings and the `vault-default` plugin on, a session-start hook names that folder and tells Claude to file there by its guide. With `VAULT_DEFAULT_FILING` set to `inbox`, it queues captures in the folder's `Inbox/` instead. The hook names the folder rather than importing its guide, so nothing from the module enters the session until something is filed.
 
 ## Sessions see only what they map
-- **At the vault root**, a session loads the vault's guide, Meta's shared rules through it, and the vault's settings.
-- **In another project or an agent's folder**, a session maps only the modules it needs. `vault_setup.py mount` writes an `@` import of each module's guide into the folder's `CLAUDE.local.md`, and the module folders and the vault's denies into its `settings.local.json`; `--add-dir` works too. A firmware project maps Coding and sees nothing else, and an agent harness can give each agent its own set.
-- **Not inside a module of the main vault.** A session started there loads the root guide from the parent folder and none of the root's settings.
-- **A vault outside the Root Vault** isn't designed yet. `mount` maps one vault per folder, and the scripts and the default hook recognize a vault by its `Meta/CLAUDE.md`, so such a vault keeps its own clone of Meta.
+- **At the root of the Root Vault**, a session loads the vault's guide, Meta's shared rules through it, and the vault's settings.
+- **In a workspace**, another project's folder or an agent's, a session maps only the modules it needs. `vault_setup.py mount` writes an `@` import of each module's guide into the folder's `CLAUDE.local.md`, and the module folders and the denies into its `settings.local.json`; `--add-dir` works too. A firmware project maps Coding and sees nothing else, and an agent harness can give each agent its own set.
+- **In a module vault opened on its own**, such as `Coding/` cloned alone, a session maps Meta, and the module vault is its own vault root: Meta's rules load, and the routines and scripts work on its own wiki, `/tidy` aside. Meta comes one of two ways:
+  - **Mapped:** `mount` imports Meta's guide from wherever Meta sits, with or without a Root Vault on the machine, and makes Meta read only there.
+  - **Cloned:** a clone of Meta inside the module vault, mapped the same way. Obsidian then gets Meta's templates, classes and Bases too.
+- **Not inside a module of the Root Vault.** A session started there loads the root guide from the parent folder and none of the root's settings, so `mount` refuses such a folder.
 
-How each way loads guides and settings, and the limits of an outside session: [[Vault Outside Sessions]].
+How each way loads guides and settings, the two ways for a module vault side by side, and the limits of each: [[Vault Outside Sessions]].
 
 ## Why it works this way
 ### Three kinds of content
@@ -119,10 +142,11 @@ One repository can't serve all three. It would carry the personal history to eve
 Obsidian, git and Claude Code each draw a boundary, and a modular vault lets them differ: one Obsidian vault around everything, one repository for Meta and each module, and one Claude context per session holding only the modules it uses. A separate vault would change only Obsidian's behaviour; git decides what travels together. What each boundary controls: [[Modular Vault Constraints#Three boundaries, drawn separately]].
 
 ## Open
-> [!question] Not yet designed or tested
-> - **Not yet designed:** a vault outside the Root Vault, such as a firmware project's own small vault. For now it keeps its own clone of Meta ([[Vault Outside Sessions#A vault outside the Root Vault]]).
+> [!question] Not yet tested
 > - **To test:** the root guide's `@Meta/…` import loads in Claudian, as it does in the CLI.
 > - **To test:** Obsidian's excluded files keep the plugin's notes (commands, `SKILL.md` files) out of search and the graph.
 > - **To test:** a module's Bases still show their notes after the module moves.
 
 [^layout]: The two-layer wiki layout, applied on 2026-12-03: four templates, the `/ingest` command, thirteen Bases and the Wiki Pages rule changed together, and the command's edit waited uncommitted in the plugin collection's repository.
+[^meta-readme]: `mateodelnorte/meta`, README: a meta repo is "a git repo holding a `.meta.yaml` that lists the others", and its setup example writes the child folders into `.gitignore`, since "the child repos keep their own history". https://github.com/mateodelnorte/meta
+[^vscode-multi-root]: Visual Studio Code documentation, *Multi-root Workspaces*: "You can work with multiple project folders in Visual Studio Code with multi-root workspaces." https://code.visualstudio.com/docs/editing/workspaces/multi-root-workspaces

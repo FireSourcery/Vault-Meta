@@ -39,7 +39,7 @@ Settings alone map nothing. `additionalDirectories` grants access to folders, an
 Without `VAULT_DEFAULT_DIR`, or when it names no existing folder, the hook does nothing.
 
 ## Queue captures in the Inbox instead
-By default, Claude files in the default folder as a session in that vault would: it reads the folder's `CLAUDE.md`, and the shared rules in `Meta/CLAUDE.md` when Meta sits in the folder above, and follows them. To have it queue captures in the folder's `Inbox/` instead, for a vault session to file later as Meta's Inboxes rules describe, set `VAULT_DEFAULT_FILING` in the same `env` block:
+By default, Claude files in the default folder as a session in that vault would: it reads the folder's `CLAUDE.md`, and Meta's shared rules when it finds them, and follows them. It finds Meta mapped into the default folder (`VAULT_META_DIR` in the `env` block of its `.claude/settings.local.json`, as `vault_setup.py mount` writes for a module vault), else the nearest `Meta/` in that folder or above it. To have it queue captures in the folder's `Inbox/` instead, for a vault session to file later as Meta's Inboxes rules describe, set `VAULT_DEFAULT_FILING` in the same `env` block:
 ```json
 { "env": { "VAULT_DEFAULT_FILING": "inbox" } }
 ```

@@ -5,7 +5,7 @@ A wiki compiled from records about one life: health, money, home, work and corre
 > [!warning] Ingesting means sending
 > Whatever Claude reads here goes to the model's provider. A record that must never be read belongs in a private folder that the vault's settings keep Claude out of, not in `raw/`.
 
-Paths in this file are relative to this module's folder, wherever it sits; a path starting `Meta/` is in the vault's Meta module.
+Paths in this file are relative to this module's folder, wherever it sits; a path starting `Meta/` is in Meta's folder.
 
 ## Layout
 | Folder            | Holds                                                                                                                       | Who writes                           |

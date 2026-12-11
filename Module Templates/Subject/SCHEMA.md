@@ -31,4 +31,4 @@ A hobby or a course, learned over time: the lessons and readings it is learned f
 - A concept page keeps teaching and practice apart: what the sources teach, then its practice log, a table with the newest row first: date, what was tried, how it went, and a footnote to the practice record's source page.
 - Nothing in the module names its own path from the vault root.
 
-The full rules for writing pages, and the templates and classes they use, are in the vault's Meta module ([[Wiki Pages]]), not here.
+The full rules for writing pages, and the templates and classes they use, are in Meta's folder ([[Wiki Pages]]), not here.

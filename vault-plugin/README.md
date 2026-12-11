@@ -1,6 +1,6 @@
 # vault plugin
 
-The modular vault's plugin: the routines `/ingest`, `/process-inbox`, `/ask`, `/tidy` and `/weekly-review`, and the setup script. It lives in Meta, the core that every vault clones, and Meta is its marketplace, `modular-vault`: add the Meta folder, or Meta's repository, as a marketplace. Why it is packaged this way: *Modular Vault* and *Vault Packaging Comparison*, in `Meta/Docs/Modular Vault/`. The same marketplace holds a second plugin, `vault-default`, which gives sessions that nothing maps a default vault folder: its [README](../vault-default/README.md).
+The modular vault's plugin: the routines `/ingest`, `/process-inbox`, `/ask`, `/tidy` and `/weekly-review`, and the setup script. It lives in Meta, the core that every vault clones or maps, and Meta is its marketplace, `modular-vault`: add the Meta folder, or Meta's repository, as a marketplace. Why it is packaged this way: *Modular Vault* and *Vault Packaging Comparison*, in `Meta/Docs/Modular Vault/`. The same marketplace holds a second plugin, `vault-default`, which gives sessions that nothing maps a default vault folder: its [README](../vault-default/README.md).
 
 ## Set up a vault on a new machine
 1. Clone Meta into the vault folder as `Meta/`, and beside it the modules this machine uses.
@@ -31,19 +31,58 @@ Meta keeps no plugin code. `Meta/example.obsidian/` holds each plugin's settings
 
 A plugin you have patched loses the patch when it is installed again, as with any update: re-apply the patch afterwards.
 
-## Let an agent or project read modules
-A session started outside the vault gets a module's guide through an `@` import and its files through `additionalDirectories`. Claude Code expands no variables in either, so the script resolves the vault and writes the paths out.
+## Map modules into a workspace or a module vault
+A session started outside the Root Vault gets a module's guide through an `@` import and its files through `additionalDirectories`. Claude Code expands no variables in either, so the script resolves each folder and writes the paths out. The target is a **workspace** (a project's or an agent's folder) or a **module vault** (a module with a wiki, opened on its own); both terms, and *Root Vault*, are defined in *Modular Vault*, in `Meta/Docs/Modular Vault/`.
 
-1. Run, naming the modules the agent or project reads:
+1. Run, naming the modules the target reads:
    ```
-   python -I <vault>/Meta/vault-plugin/scripts/vault_setup.py mount <agent folder> Meta Personal [--plugin]
+   python -I <Meta>/vault-plugin/scripts/vault_setup.py mount TARGET MODULE [MODULE ...] [--vault ROOT_VAULT] [--meta META] [--plugin] [--dry-run]
    ```
-   - **The vault:** `--vault`, else `$VAULT_ROOT_DIR`, else `VAULT_ROOT_DIR` in the `env` block of the agent's `.claude/settings.local.json`, else the vault this script sits in.
-   - **A module:** the folder of that name directly under the vault root that holds a `CLAUDE.md`, else the one such folder a level further down (`FireSourcery/Personal`), skipping dot-folders. Two such folders stop the command, naming both.
-   - **`--plugin`:** also declares and turns on this plugin for the agent.
+   | Case | Command |
+   |---|---|
+   | A workspace reads Meta and a module of the Root Vault | `mount <agent folder> Meta Personal` |
+   | A module vault maps Meta from where it sits | `mount <module vault> Meta` |
+   | A module vault holds its own clone of Meta | `mount <module vault> Meta --meta <module vault>/Meta` |
+   | A workspace reads a module cloned outside any Root Vault | `mount <project folder> Meta D:/repos/Coding` |
+2. Start an interactive session in TARGET and approve the imports once. Until then, print-mode runs (`claude -p`) skip them.
 
-   It writes `CLAUDE.local.md` (a sentence naming the vault, and one import per module found) and adds to `.claude/settings.local.json`: the module folders, and the vault's own `Read` and `Edit` denies as absolute rules. Both files belong to the machine: keep them out of git. Run it again after the vault moves or the modules change. A `.claude/vault.json` from an earlier version is no longer read.
-2. Start an interactive session in the agent's folder and approve the imports once. Until then, print-mode runs (`claude -p`) skip them.
+### What it finds
+| Argument | Resolves to, the first that applies |
+|---|---|
+| **TARGET** | A workspace, or a module vault: a folder holding a `CLAUDE.md` and a `wiki/` folder |
+| **`Meta`** | `--meta`, else `$VAULT_META_DIR`, else the Meta that holds the script you ran, else the Root Vault's `Meta/`. A `--meta` folder without a `CLAUDE.md` stops the command |
+| **A path**, absolute or starting with `.` | That folder, which must hold a `CLAUDE.md`. Its import is labelled with the folder's name |
+| **Any other name** | The folder of that name directly under the Root Vault that holds a `CLAUDE.md`, else the one such folder a level further down (`FireSourcery/Personal`), skipping dot-folders |
+| **The Root Vault** | `--vault`, else the Root Vault that holds the script you ran, else `$VAULT_ROOT_DIR`, else `VAULT_ROOT_DIR` in the `env` block of TARGET's `.claude/settings.local.json`. Each must be a Root Vault, a folder holding `Meta/CLAUDE.md` and a `CLAUDE.md` that imports `@Meta/CLAUDE.md`, and not TARGET itself |
+
+Only names other than `Meta` need a Root Vault, so a module vault that maps only Meta needs none on the machine. A folder holding a clone of Meta beside other clones, such as `D:/repos/`, isn't a Root Vault, since no guide there imports Meta's.
+
+### What it writes
+| Where | What |
+|---|---|
+| `CLAUDE.local.md` | One block of its own, replaced on each run; text outside it is kept. It holds a line naming the Root Vault, when one was found; a line saying that a path starting `Meta/` means the Meta folder found, when Meta is mapped; a line saying TARGET is its own vault root, when it is a module vault that maps Meta; and an `@` import of each module's guide |
+| `additionalDirectories` | Each module folder outside TARGET. The folders an earlier run imported, and any folder inside the Root Vault, are replaced; others are kept |
+| `deny` | `Edit` on Meta's folder, so Meta is read only here, a clone inside TARGET included; and the Root Vault's own `Read` and `Edit` denies, as absolute rules, when a Root Vault was found. An earlier run's Meta deny is replaced; a deny added by hand is kept |
+| `env`, in a module vault that maps Meta | The **module vault marker**: `VAULT_ROOT_DIR` is TARGET and `VAULT_META_DIR` is Meta's folder. The vault scripts read it and treat TARGET as the vault root, never the Root Vault in the user settings. A later run that doesn't map Meta removes it, unless `VAULT_ROOT_DIR` names another folder |
+| With `--plugin` | Meta's folder declared as the marketplace, and this plugin turned on. Without Meta among the modules, it does nothing and says so |
+
+The last four rows are in `.claude/settings.local.json`.
+
+### When it stops
+`mount` writes nothing, and says why, when:
+- TARGET isn't a folder, or sits inside a Root Vault, whose guide already loads Meta. A TARGET that holds its own clone of Meta is allowed.
+- `--vault` names TARGET, or a folder that isn't a Root Vault.
+- `--meta` holds no `CLAUDE.md`.
+- A name needs a Root Vault and none is found, or the name is in two places under it.
+- No module is named.
+- The Root Vault's own `.claude/settings.json` isn't valid JSON: it holds the denies `mount` carries over.
+
+A module that isn't found is reported and skipped. A malformed `settings.local.json` is kept as `.bak` and replaced.
+
+### Run it again after something moves
+The paths are written out, so they go stale when Meta, the Root Vault or a module moves: run `mount` again. A run replaces what an earlier one wrote, wherever those modules were, and keeps what was added by hand; with nothing changed, it changes nothing. A `.claude/vault.json` from an earlier version is no longer read.
+
+Both files belong to the machine: keep them out of git. When TARGET is in a git repository that doesn't ignore `CLAUDE.local.md`, `mount` prints a warning saying to add it to `.gitignore`; it doesn't edit `.gitignore` itself.
 
 ## Tests
 ```

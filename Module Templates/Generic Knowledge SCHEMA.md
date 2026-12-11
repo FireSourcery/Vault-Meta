@@ -28,4 +28,4 @@ Until `raw/` and `wiki/` move here from the vault root, this folder holds only t
 - Concept, synthesis and analysis pages have two layers: a visual layer, one `---`, then the prose. Entity and source pages have one.
 - Nothing in the module names its own path from the vault root.
 
-The full rules for writing pages, and the templates and classes they use, are in the vault's Meta module ([[Wiki Pages]]), not here.
+The full rules for writing pages, and the templates and classes they use, are in Meta's folder ([[Wiki Pages]]), not here.

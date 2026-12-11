@@ -2,6 +2,7 @@
 type: doc
 fileClass: Doc.class
 created: 2026-12-03
+updated: 2026-12-10
 domain:
   - "[[AI.domain]]"
   - "[[Coding.domain]]"
@@ -12,7 +13,7 @@ created_by: claude
 
 # Vault Outside Sessions
 
-How a Claude Code session started in another project, such as a firmware repo in VS Code or a research agent, uses `Motor/`, `Coding/` and `Knowledge/` without seeing the rest of the vault. **Meta's way is `additionalDirectories` with an `@` import** of each module's guide; `--add-dir` is the alternate.
+How a Claude Code session started in a workspace, such as a firmware repo in VS Code or a research agent's folder, uses `Motor/`, `Coding/` and `Knowledge/` without seeing the rest of the vault. **Meta's way is `additionalDirectories` with an `@` import** of each module's guide; `--add-dir` is the alternate. A module vault opened on its own gets Meta the same way: [[#A module vault]]. The terms are defined in [[Modular Vault#Terms]].
 
 ## Two ways in
 |  | **Main: settings and an import** (Meta's way) | Alternate: `--add-dir` |
@@ -27,12 +28,12 @@ Meta adopts the main way because a project or agent keeps its mounts in its own 
 
 ### Main: settings and an import
 For a project or an agent that keeps its own folder:
-1. Run the setup script's `mount` step with the modules it reads: `mount <folder> Meta Personal`. It finds the vault root and each module as the README in `Meta/vault-plugin/` says, then writes:
+1. Run the setup script's `mount` step with the modules it reads: `mount <folder> Meta Personal`. It finds Meta, the Root Vault and each module as the README in `Meta/vault-plugin/` says, then writes:
    - an `@` import of each module's guide into the folder's `CLAUDE.local.md` (an import in its `CLAUDE.md` would work the same);
-   - the module folders into `additionalDirectories` in its `.claude/settings.local.json`, with the vault's own `Read` and `Edit` denies.
+   - the module folders into `additionalDirectories` in its `.claude/settings.local.json`, with an `Edit` deny that keeps Meta read only and the Root Vault's own `Read` and `Edit` denies.
 2. Approve the imports in the first interactive session. Until then, print-mode runs (`claude -p`) skip them.
 
-Adding `Meta` this way brings the shared rules (`Meta/CLAUDE.md`) as well. Imports and settings take no variables, which is why the script writes the paths out; run it again after the vault moves.
+Adding `Meta` this way brings the shared rules (`Meta/CLAUDE.md`) as well. Imports and settings take no variables, which is why the script writes the paths out; run it again after the vault or Meta moves.
 
 ### Alternate: `--add-dir`
 The folders come from the launch flag, and their guides from the environment variable:
@@ -111,16 +112,31 @@ The same permissions serve either way in, for a project and an agent alike:
 ## A session with no vault mapped
 A session started in a folder that nothing maps, with no guide (`CLAUDE.md`, `CLAUDE.local.md`), no git repository and no vault at or above it, can still keep what's worth keeping. With `VAULT_DEFAULT_DIR` set in the user settings and the `vault-default` plugin on, its session-start hook names that folder, usually one module, and tells Claude to file there by its guide, as a session in that vault would; with `VAULT_DEFAULT_FILING` set to `inbox`, it queues captures in the folder's `Inbox/` instead, for a vault session to file later. The hook names the folder rather than importing its guide, so nothing from the module enters the session until something is filed. Setup and opting a folder out: the README in `Meta/vault-default/`.
 
-## A vault outside the Root Vault
-> [!question] Not yet designed: recorded as it stands
-> A project, such as a firmware repository, can map a vault of its own instead of the Root Vault: a smaller vault beside it, holding only what the project needs. Today that runs on the same `mount` step, pointed at the other vault with `--vault <folder>` or with `VAULT_ROOT_DIR` in the project's `.claude/settings.local.json`. Two limits shape it:
-> - **One vault per folder.** `mount` writes one block of imports into `CLAUDE.local.md`, naming one vault. Running it for another vault replaces those imports.
-> - **Meta comes from the mapped vault.** The shared rules, templates and plugins load only from a `Meta/` in that vault, and scripts and the `vault-default` hook recognize a vault by its `Meta/CLAUDE.md`.
->
-> So, for now, such a vault keeps its own clone of Meta, pulled from Meta's origin like any other. [[Modular Vault.canvas]] shows the case.
+## A module vault
+A module with a wiki, such as `Coding/`, cloned on its own and opened as a vault of its own. It gets Meta one of two ways:
+
+|  | **Mapped** (Meta's way) | **Cloned** (an option) |
+|---|---|---|
+| Where Meta sits | Anywhere: in a Root Vault, or a clone of its own; no Root Vault is needed | Inside the module vault, as `<module vault>/Meta/` |
+| Set up | `mount <module vault> Meta`, from the script of the Meta to map, or with `--meta <folder>` | `git clone <Meta's origin> <module vault>/Meta`, then `mount <module vault> Meta --meta <module vault>/Meta` |
+| Claude gets | Meta's shared rules beside the module's guide, and the routines and scripts, working on the module vault's own wiki (`/tidy` aside, below) | The same |
+| Obsidian gets | The module's own notes. Meta's templates, classes, Bases and the cover script don't work there | Meta's object-note system too: its templates, classes and Bases |
+| Meta in the session | Read only: `mount` writes an `Edit` deny on it, and it is changed where it lives | Read only the same way; updated with a pull inside `Meta/` |
+| Costs | Run `mount` again after Meta moves | One more clone to pull |
+
+### Both ways mark the folder as its own vault root.
+`mount` takes a target that holds a `CLAUDE.md` and a `wiki/` folder as a module vault. When Meta is among the modules it maps there, it writes `VAULT_ROOT_DIR` (the module vault) and `VAULT_META_DIR` (Meta's folder) into the `env` block of the module vault's `.claude/settings.local.json`: the **module vault marker**. The vault scripts read it, or find the cloned `Meta/CLAUDE.md`, and treat the module vault as the vault root, so they never reach a Root Vault that `VAULT_ROOT_DIR` in the user settings may name. `CLAUDE.local.md` gains a line saying that a path starting `Meta/` means the mapped folder, so Meta's rules read the same in either way.
+
+### Mapped keeps one Meta for every vault; cloned gives Obsidian the rest.
+Mapped, every module vault on a machine reads the same Meta, so one pull updates them all. But Obsidian's vault ends at the module vault's folder, so a Meta mapped from elsewhere is outside it: the templates, the Fileclass classes and the Bases are missing, and wiki covers can't be rendered there. A clone puts them back, at the price of one more repository to pull. A junction to a shared Meta would give Obsidian the same files without a clone, but Claude follows a junction to the real folder and loads the guides above it ([[Modular Vault Constraints]]), so a junction into a Root Vault would bring the Root Vault's guide too.
+
+### The module vault's own files stay out of its repository.
+`CLAUDE.local.md` and `.claude/settings.local.json` hold this machine's paths, and a cloned `Meta/` is a repository of its own, so none of the three belongs in the module's history. The module templates' `.gitignore` lists `CLAUDE.local.md` and `/Meta/`. `mount` prints a warning when the target is in a git repository that doesn't ignore `CLAUDE.local.md`, and leaves `.gitignore` to you.
 
 ## Limits
-- **Read and add sources only.** Wiki pages follow [[Wiki Pages]], the templates and the classes, and all of them sit outside the added folders. New sources wait in `raw/` for `/ingest` in a vault session. The shared rules, templates and classes are all in Meta now, which an outside session can add; what still holds this back is the routines, which take the folder the session starts in as the vault.
+- **A workspace reads and adds sources only.** Wiki pages follow [[Wiki Pages]], the templates and the classes, and all of them sit outside the added folders. New sources wait in `raw/` for `/ingest` in a vault session. The shared rules, templates and classes are all in Meta now, which a workspace can map; what still holds this back is the routines, which take the folder the session starts in as the vault.
+- **A module vault with Meta compiles its own wiki.** Its session follows the module's guide with Meta's rules, as a vault's own guide, and `/ingest`, `/ask` and the index script work on its `wiki/`. The index keeps the name the wiki already uses, else the folder's name.
+- **`/tidy` runs from the Root Vault.** In a module vault, mapped or cloned, its checks stop and say so. With Meta mapped, every link into Meta would show as missing.
 - **The shell fence works by name.** It catches commands that spell out the vault's folder name. A command that reaches the vault without naming it, through a relative path for example, isn't caught.
 - **The blocks cover everything outside the project,** such as an SDK or toolchain folder. Add each folder a project needs to `additionalDirectories`, or with `--add-dir`, as well.
 - **Links can be followed only into added folders.** A link to a domain hub or into a personal folder can't be. The modules' guides tell the session to say so when an answer depends on one.
