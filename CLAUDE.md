@@ -7,7 +7,7 @@ The rules that every vault built on Meta shares. Each vault's own guide loads th
 - Paths in this file start at the vault root, the folder that holds `Meta/`. A session started elsewhere finds the vault root in `$VAULT_ROOT_DIR`.
 - These rules govern files inside the vault. A session started in another project follows its own guide for its own folders.
 - Where the vault's own guide adds to or differs from this file, the vault's guide wins.
-
+- **When the vault's `CLAUDE.md` and `SCHEMA.md` files don't settle where a note goes**, put it in the vault's `Inbox/`, creating the folder if needed, and ask me where it goes. Until I decide, it waits there, and `/process-inbox` asks again.
 ## Safety
 - Ask before deleting anything, renaming folders, or moving more than 10 files at once.
 - Never edit `.obsidian/` settings.
@@ -42,7 +42,7 @@ The rules that every vault built on Meta shares. Each vault's own guide loads th
 ## Domains
 - Notes name their domains as a list of links: `domain: ["[[Motor.domain]]", "[[Coding.domain]]"]`. Give `domain` to every new project, entity, concept, source summary, synthesis, analysis, clipping, resource, snippet and dev log. Don't add it to notes in any `raw/` or `Thinking/` folder, or in `Daily/`.
 - Pick from the existing hubs, the `type: domain` notes listed by `Meta/Domains/Domains.md`. A hub can sit in any folder; Meta's default hubs are in `Meta/Domains/`. Propose a new domain instead of creating one.
-- A wiki page lives in the domain folder of its first domain, if that domain has one. Otherwise it lives in `Knowledge/`. A source is filed in `raw/` the same way, and its source page then follows the raw file ([[Wiki Pages]]). Wherever this guide or a command names a shared folder (`raw/`, `wiki/sources/`…), use the domain folder's matching folder for such a note. Never copy a note into two folders.
+- A wiki page lives in the domain folder of its first domain, if that domain has one.  
 - Domain hubs are named `<Domain>.domain.md` and linked as `[[Motor.domain]]`. A domain folder keeps the plain name (`Motor/`).
 
 ## Paths
