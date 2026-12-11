@@ -17,38 +17,61 @@ vault   A new vault on a machine: VAULT_ROOT holds a clone of Meta and the
         plugin enabled.
 
 mount   A project, agent or module vault outside the Root Vault, that reads some
-        modules, named on the command line. TARGET must be a folder, and not
-        inside a Root Vault, whose guide already loads Meta. A Root Vault is a
-        folder that holds Meta/CLAUDE.md and a CLAUDE.md importing it
-        (@Meta/CLAUDE.md), as the vault command writes. A MODULE is a name or a path:
+        modules, named on the command line, and Meta, the shared core. TARGET is
+        its folder. A module vault is a module cloned outside the Root Vault: a
+        folder that holds CLAUDE.md and a wiki/ folder. A Root Vault is a folder
+        that holds Meta/CLAUDE.md and a CLAUDE.md importing it (@Meta/CLAUDE.md),
+        as the vault command writes. A MODULE is a name or a path:
           Meta                    --meta, else $VAULT_META_DIR, else the Meta
                                   that holds this script, else the Root Vault's
                                   Meta
           an absolute path, or one starting with .
-                                  that folder, which must hold a CLAUDE.md
+                                  that folder, which must hold a CLAUDE.md; the
+                                  guide block labels it with its folder's name
           any other name          the folder of that name directly under the
                                   Root Vault that holds a CLAUDE.md; failing
                                   that, the one such folder a level further
                                   down, skipping dot-folders
         Writes:
-          CLAUDE.local.md         a sentence naming the Root Vault (when there is
-                                  one) and an @ import of each module's
-                                  CLAUDE.md, in a block of its own; text outside
-                                  it is kept
+          CLAUDE.local.md         one block of its own, text outside it kept:
+                                  a line naming the Root Vault (when there is
+                                  one); a line saying that a path starting
+                                  Meta/ means the Meta folder found (when Meta
+                                  is among the modules); a line saying that
+                                  TARGET is a module vault, its own vault root
+                                  (when it is one and Meta is among the
+                                  modules); and an @ import of each module's
+                                  CLAUDE.md
           .claude/settings.local.json
-                                  permissions.additionalDirectories: the module
-                                  folders, replacing earlier ones in the vault;
-                                  permissions.deny: the Root Vault's own Read
-                                  and Edit denies, as absolute rules; with
-                                  --plugin, the vault plugin as well
+                                  permissions.additionalDirectories: each module
+                                  folder not inside TARGET, replacing the
+                                  folders an earlier run imported and every
+                                  folder inside the Root Vault, the rest kept;
+                                  permissions.deny: Edit on Meta, so that Meta
+                                  is read only here, and the Root Vault's own
+                                  Read and Edit denies, as absolute rules; the
+                                  Meta denies of an earlier run are replaced;
+                                  env, when TARGET is a module vault and Meta
+                                  is among the modules: VAULT_ROOT_DIR (TARGET)
+                                  and VAULT_META_DIR (Meta), the marker the
+                                  vault scripts read to treat TARGET as a vault
+                                  root that maps Meta; with --plugin, the vault
+                                  plugin as well, its marketplace being Meta
 
 The Root Vault comes from --vault, then the one holding this script, then
 $VAULT_ROOT_DIR, then the env block of TARGET/.claude/settings.local.json; each
-must be a Root Vault and not be TARGET. Names other than Meta need one. A
-malformed TARGET/.claude/settings.local.json is kept as .bak and replaced.
+must be a Root Vault and not be TARGET. Names other than Meta need one.
+mount stops, writing nothing, when TARGET isn't a folder or is inside a Root
+Vault; when --vault names TARGET or a folder that isn't a Root Vault; when
+--meta holds no CLAUDE.md; when a name has no Root Vault to look in, or is in
+two places under it; when no module is named; and when the Root Vault's own
+.claude/settings.json isn't valid JSON, since it holds the denies mount would
+carry over. A module that isn't found is reported and skipped. A malformed
+TARGET/.claude/settings.local.json is kept as .bak and replaced.
 Claude Code doesn't expand variables in @ imports or settings, so the resolved
 paths are written out; run mount again after something moves. Both files are
-machine-local and belong in .gitignore.
+machine-local and belong in .gitignore; mount says so when git is there and
+doesn't ignore CLAUDE.local.md.
 """
 from __future__ import annotations
 
@@ -71,6 +94,9 @@ BLOCK = re.compile(r"<!-- vault-mounts:[^>]*-->.*?" + re.escape(BLOCK_END), re.S
 GUIDE_HEADING = "# Vault guide for Claude"
 # What a Root Vault's root guide holds: the import of Meta's guide, as `vault` writes it.
 ROOT_IMPORT = "@Meta/CLAUDE.md"
+# One import line of mount's block: its label, then the folder's guide.
+IMPORT_LINE = re.compile(r"^- [^:]+: @(.+)/CLAUDE\.md$")
+LOCAL_GUIDE_NAME = "CLAUDE.local.md"
 
 
 def json_object(text: str) -> dict:
@@ -260,15 +286,60 @@ def resolve_module(arg: str, root_vault: Path | None, meta: Path | None) -> Path
     return find_module(root_vault, arg)
 
 
-def local_guide(old: str, vault: Path | None, found: list[tuple[str, Path]]) -> str:
+def is_module_vault(folder: Path) -> bool:
+    """A module cloned outside a Root Vault: a guide and a wiki/ folder."""
+    return (folder / "CLAUDE.md").is_file() and (folder / "wiki").is_dir()
+
+
+def safe_norm(path: str) -> str | None:
+    """norm(path), or None for an entry that isn't a path at all, so a bad entry never stops mount."""
+    try:
+        return norm(path)
+    except (ValueError, OSError, RuntimeError):
+        return None
+
+
+def local_guide(old: str, found: list[tuple[str, Path]], root_vault: Path | None, meta: Path | None,
+                module_vault: bool) -> str:
+    """CLAUDE.local.md with mount's block written or replaced: each line only when it applies."""
     lines = [BLOCK_START]
-    if vault:
-        lines.append(f"The vault at `{vault.as_posix()}` is mapped here; each module's guide loads below:")
-    lines += [f"- {name}: @{(folder / 'CLAUDE.md').as_posix()}" for name, folder in found]
+    if root_vault:
+        lines.append(f"The Root Vault at `{root_vault.as_posix()}` is mapped here.")
+    if meta:
+        lines.append(f"Meta is mapped from `{meta.as_posix()}`: a path starting `Meta/` in any guide or "
+                     "command means that folder.")
+    if module_vault:
+        lines.append("This folder is a module vault: it is its own vault root.")
+    # A colon in a label would end it early in previous_mounts' parse.
+    lines += [f"- {name.replace(':', '_')}: @{(folder / 'CLAUDE.md').as_posix()}" for name, folder in found]
     block = "\n".join([*lines, BLOCK_END])
     if BLOCK.search(old):
         return BLOCK.sub(lambda _: block, old, count=1)
     return (old.rstrip() + "\n\n" if old.strip() else "") + block + "\n"
+
+
+def previous_mounts(old: str) -> list[Path]:
+    """The folders an earlier block imported, read line by line so a space in a path survives."""
+    block = BLOCK.search(old)
+    if not block:
+        return []
+    hits = (IMPORT_LINE.match(line.strip()) for line in block.group(0).splitlines())
+    return [Path(m.group(1)) for m in hits if m]
+
+
+def meta_deny(meta: Path) -> str:
+    """The rule that makes Meta read only in a folder that maps it."""
+    return f"Edit({rule_path(meta)}/**)"
+
+
+def git_ignores(folder: Path, name: str) -> bool | None:
+    """Whether git ignores name in folder: True or False, or None when it can't say (no git, no repository)."""
+    try:
+        done = subprocess.run(["git", "-C", str(folder), "check-ignore", "-q", name],
+                              capture_output=True, stdin=subprocess.DEVNULL, timeout=15)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return {0: True, 1: False}.get(done.returncode)
 
 
 def vault_fence(vault: Path) -> list[str]:
@@ -308,26 +379,54 @@ def mount(target: Path, modules: list[str], vault_arg: str | None, meta_arg: str
         else:
             missing.append(arg)
     folders = [f for _, f in found]
+    meta_found = meta is not None and any(norm(folder) == norm(meta) for folder in folders)
+    # Everything that can stop the script comes before the first write; the Root Vault's own
+    # settings are read strictly, since losing their denies would do harm.
+    fence = vault_fence(vault) if vault else []
 
-    guide_file = target / "CLAUDE.local.md"
+    guide_file = target / LOCAL_GUIDE_NAME
     old = guide_file.read_text(encoding="utf-8") if guide_file.is_file() else ""
-    if not dry:
-        guide_file.write_text(local_guide(old, vault, found), encoding="utf-8")
+    mounted = previous_mounts(old)
+    marker = meta_found and is_module_vault(target)
+    guide = local_guide(old, found, vault, meta if meta_found else None, marker)
 
     settings_file = target / ".claude" / "settings.local.json"
-    keep_malformed_aside(settings_file, dry)
     settings = read_json(settings_file)
-    perms = settings.setdefault("permissions", {})
-    dirs = perms.get("additionalDirectories", [])
-    if vault:
-        dirs = [d for d in dirs if not inside(d, vault)]
-    perms["additionalDirectories"] = dirs + [f.as_posix() for f in folders]
-    deny = perms.setdefault("deny", [])
-    if vault:
-        deny += [r for r in vault_fence(vault) if r not in deny]
-    meta_found = meta is not None and any(norm(folder) == norm(meta) for folder in folders)
+    perms = settings.get("permissions")
+    if not isinstance(perms, dict):
+        perms = settings["permissions"] = {}
+
+    # The folders an earlier run mounted go, wherever they were, however their paths were spelled.
+    earlier = {n for n in map(safe_norm, map(str, mounted)) if n}
+    dirs = perms.get("additionalDirectories")
+    kept = [d for d in (dirs if isinstance(dirs, list) else [])
+            if not (isinstance(d, str) and ((vault and inside(d, vault)) or safe_norm(d) in earlier))]
+    have = {n for n in (safe_norm(d) for d in kept if isinstance(d, str)) if n}
+    added = []
+    for folder in folders:
+        # A folder inside TARGET is already in reach, and one already listed needs no second entry.
+        if not inside(str(folder), target) and norm(folder) not in have:
+            have.add(norm(folder))
+            added.append(folder.as_posix())
+    perms["additionalDirectories"] = kept + added
+
+    earlier_denies = {meta_deny(p) for p in mounted}
+    deny = perms.get("deny")
+    deny = [r for r in (deny if isinstance(deny, list) else []) if r not in earlier_denies]
+    deny += [r for r in ([meta_deny(meta)] if meta_found else []) + fence if r not in deny]
+    perms["deny"] = deny
+
+    if marker:
+        env = settings.get("env")
+        if not isinstance(env, dict):
+            env = settings["env"] = {}
+        env["VAULT_ROOT_DIR"], env["VAULT_META_DIR"] = str(target), str(meta)
     if plugin and meta_found:
         declare_plugin(settings, meta)
+
+    keep_malformed_aside(settings_file, dry)
+    if not dry:
+        guide_file.write_text(guide, encoding="utf-8")
     write_json(settings_file, settings, dry)
     if plugin and not meta_found:
         print("--plugin did nothing: Meta isn't among the modules found, and the plugin lives in Meta.")
@@ -345,8 +444,12 @@ def mount(target: Path, modules: list[str], vault_arg: str | None, meta_arg: str
             why = "not under the vault"
         print(f"  {arg}: not found ({why}); skipped")
     print(("Would write" if dry else "Wrote") + f" {guide_file} and {settings_file}")
+    if marker:
+        print(f"{target} is a module vault: its settings name it as the vault root, and Meta at {meta}.")
     if not dry and found:
         print("The next session asks once to approve the imports from outside its folder.")
+    if git_ignores(target, LOCAL_GUIDE_NAME) is False:
+        print(f"{LOCAL_GUIDE_NAME} isn't ignored by git here: add it to .gitignore.")
 
 
 # ---------------------------------------------------------------- vault
