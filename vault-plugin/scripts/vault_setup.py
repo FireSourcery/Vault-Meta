@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Set up a vault built on Meta, or a project or agent that uses its modules.
+"""Set up a vault built on Meta, or a project, agent or module vault that uses its modules.
 
     python vault_setup.py vault VAULT_ROOT [--no-plugins] [--dry-run]
-    python vault_setup.py mount AGENT_DIR MODULE [MODULE ...] [--vault VAULT] [--plugin] [--dry-run]
+    python vault_setup.py mount TARGET MODULE [MODULE ...] [--vault VAULT] [--meta META] [--plugin] [--dry-run]
 
 vault   A new vault on a machine: VAULT_ROOT holds a clone of Meta and the
         modules this machine uses. Writes, only where missing:
@@ -16,24 +16,36 @@ vault   A new vault on a machine: VAULT_ROOT holds a clone of Meta and the
         .claude-plugin/marketplace.json lists Meta/vault-plugin) with the
         plugin enabled.
 
-mount   A project or agent outside the vault that reads some of its modules,
-        named on the command line. A module is the folder of that name directly
-        under the vault root that holds a CLAUDE.md; failing that, the one such
-        folder a level further down, skipping dot-folders. Writes:
-          CLAUDE.local.md         a sentence naming the vault and an @ import of
-                                  each module's CLAUDE.md, in a block of its
-                                  own; text outside it is kept
+mount   A project, agent or module vault outside the Root Vault, that reads some
+        modules, named on the command line. TARGET must be a folder, and not
+        inside a Root Vault (a folder holding Meta/CLAUDE.md), whose guide
+        already loads Meta. A MODULE is a name or a path:
+          Meta                    --meta, else $VAULT_META_DIR, else the Meta
+                                  that holds this script, else the Root Vault's
+                                  Meta
+          an absolute path, or one starting with .
+                                  that folder, which must hold a CLAUDE.md
+          any other name          the folder of that name directly under the
+                                  Root Vault that holds a CLAUDE.md; failing
+                                  that, the one such folder a level further
+                                  down, skipping dot-folders
+        Writes:
+          CLAUDE.local.md         a sentence naming the Root Vault (when there is
+                                  one) and an @ import of each module's
+                                  CLAUDE.md, in a block of its own; text outside
+                                  it is kept
           .claude/settings.local.json
                                   permissions.additionalDirectories: the module
                                   folders, replacing earlier ones in the vault;
-                                  permissions.deny: the vault's own Read and
-                                  Edit denies, as absolute rules; with --plugin,
-                                  the vault plugin as well
+                                  permissions.deny: the Root Vault's own Read
+                                  and Edit denies, as absolute rules; with
+                                  --plugin, the vault plugin as well
 
-The vault root comes from --vault, then $VAULT_ROOT_DIR, then the env block of
-AGENT_DIR/.claude/settings.local.json, then the vault holding this script.
+The Root Vault comes from --vault, then the one holding this script, then
+$VAULT_ROOT_DIR, then the env block of TARGET/.claude/settings.local.json; each
+must hold Meta/CLAUDE.md and not be TARGET. Names other than Meta need one.
 Claude Code doesn't expand variables in @ imports or settings, so the resolved
-paths are written out; run mount again after the vault moves. Both files are
+paths are written out; run mount again after something moves. Both files are
 machine-local and belong in .gitignore.
 """
 from __future__ import annotations
@@ -45,6 +57,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections.abc import Mapping
 from pathlib import Path
 
 MARKETPLACE = "modular-vault"
@@ -86,32 +99,72 @@ def inside(child: str, parent: Path) -> bool:
         return False
 
 
-def declare_plugin(settings: dict, vault: Path) -> None:
+def declare_plugin(settings: dict, meta: Path) -> None:
     settings.setdefault("extraKnownMarketplaces", {})[MARKETPLACE] = {
-        "source": {"source": "directory", "path": str(vault / "Meta")}}
+        "source": {"source": "directory", "path": str(meta)}}
     settings.setdefault("enabledPlugins", {})[PLUGIN] = True
 
 
 # ---------------------------------------------------------------- mount
 
-def enclosing_vault(start: Path) -> Path | None:
-    """The vault start is in: the nearest folder at or above it that holds Meta/CLAUDE.md."""
+def norm(path: str | Path) -> str:
+    """A path in the form two spellings of one folder share, to compare them."""
+    return os.path.normcase(str(Path(path).resolve()))
+
+
+def root_vault_of(start: Path) -> Path | None:
+    """The Root Vault start is in: the nearest folder at or above it that holds Meta/CLAUDE.md."""
+    start = start.resolve()
     for d in (start, *start.parents):
         if (d / "Meta" / "CLAUDE.md").is_file():
             return d
     return None
 
 
-def find_vault(arg: str | None, agent: Path, script_dir: Path) -> Path:
-    settings = agent / ".claude" / "settings.local.json"
-    local = read_json(settings).get("env", {}).get("VAULT_ROOT_DIR")
-    value = arg or os.environ.get("VAULT_ROOT_DIR", "").strip() or local or enclosing_vault(script_dir)
-    if not value:
-        sys.exit(f"No vault: pass --vault, set VAULT_ROOT_DIR, or put VAULT_ROOT_DIR in the env block of {settings}")
-    vault = Path(value).resolve()
-    if not vault.is_dir():
-        sys.exit(f"Vault folder not found: {vault}")
-    return vault
+def own_meta(script_dir: Path) -> Path | None:
+    """The Meta that holds the running script: script_dir is Meta/vault-plugin/scripts."""
+    meta = script_dir.parent.parent
+    return meta if (meta / "CLAUDE.md").is_file() and (meta / "vault-plugin").is_dir() else None
+
+
+def find_root_vault(arg: str | None, target: Path, env: Mapping[str, str], script_dir: Path) -> Path | None:
+    """The Root Vault to use, if any: --vault, else the one holding the running script, else
+    $VAULT_ROOT_DIR, else VAULT_ROOT_DIR in target's own settings. A candidate must hold
+    Meta/CLAUDE.md and not be target."""
+    def usable(p: Path) -> bool:
+        return (p / "Meta" / "CLAUDE.md").is_file() and norm(p) != norm(target)
+
+    if arg:
+        vault = Path(arg).resolve()
+        if not usable(vault):
+            sys.exit(f"--vault {arg} is not a Root Vault: it holds no Meta/CLAUDE.md")
+        return vault
+
+    def candidates():
+        yield root_vault_of(script_dir)
+        yield env.get("VAULT_ROOT_DIR", "").strip()
+        block = read_json(target / ".claude" / "settings.local.json").get("env")
+        yield block.get("VAULT_ROOT_DIR") if isinstance(block, dict) else None
+
+    for c in candidates():
+        if isinstance(c, (str, Path)) and c:
+            vault = Path(c).resolve()
+            if usable(vault):
+                return vault
+    return None
+
+
+def find_meta(arg: str | None, env: Mapping[str, str], script_dir: Path, root_vault: Path | None) -> Path | None:
+    """Meta's folder: --meta, else $VAULT_META_DIR, else the Meta holding the running script, else
+    the Root Vault's. Each must hold CLAUDE.md; a --meta that doesn't is an error, not skipped."""
+    if arg:
+        if not (Path(arg) / "CLAUDE.md").is_file():
+            sys.exit(f"--meta {arg} holds no CLAUDE.md")
+        return Path(arg).resolve()
+    for c in (env.get("VAULT_META_DIR", "").strip(), own_meta(script_dir), root_vault and root_vault / "Meta"):
+        if c and (Path(c) / "CLAUDE.md").is_file():
+            return Path(c).resolve()
+    return None
 
 
 def find_module(vault: Path, name: str) -> Path | None:
@@ -126,8 +179,32 @@ def find_module(vault: Path, name: str) -> Path | None:
     return hits[0] if hits else None
 
 
-def local_guide(old: str, vault: Path, found: list[tuple[str, Path]]) -> str:
-    lines = [BLOCK_START, f"The vault at `{vault.as_posix()}` is mapped here; each module's guide loads below:"]
+def is_meta(arg: str) -> bool:
+    return arg.rstrip("/\\") == "Meta"
+
+
+def is_path(arg: str) -> bool:
+    """A MODULE argument that is a path: absolute, or starting with . (or a slash a drive didn't make absolute)."""
+    return Path(arg).is_absolute() or arg.startswith((".", "/", "\\"))
+
+
+def resolve_module(arg: str, root_vault: Path | None, meta: Path | None) -> Path | None:
+    """A MODULE argument's folder: Meta, a path (absolute, or starting with .), or a name under
+    the Root Vault. None when nothing holds a CLAUDE.md there."""
+    if is_meta(arg):
+        return meta
+    if is_path(arg):
+        folder = Path(arg).resolve()
+        return folder if (folder / "CLAUDE.md").is_file() else None
+    if root_vault is None:
+        sys.exit(f"Module {arg} needs a Root Vault: pass --vault or set VAULT_ROOT_DIR.")
+    return find_module(root_vault, arg)
+
+
+def local_guide(old: str, vault: Path | None, found: list[tuple[str, Path]]) -> str:
+    lines = [BLOCK_START]
+    if vault:
+        lines.append(f"The vault at `{vault.as_posix()}` is mapped here; each module's guide loads below:")
     lines += [f"- {name}: @{(folder / 'CLAUDE.md').as_posix()}" for name, folder in found]
     block = "\n".join([*lines, BLOCK_END])
     if BLOCK.search(old):
@@ -146,47 +223,67 @@ def vault_fence(vault: Path) -> list[str]:
     return rules
 
 
-def mount(agent: Path, modules: list[str], vault_arg: str | None, plugin: bool, dry: bool) -> None:
-    agent = agent.resolve()
+def mount(target: Path, modules: list[str], vault_arg: str | None, meta_arg: str | None,
+          plugin: bool, dry: bool) -> None:
+    target = target.resolve()
     if not modules:
-        leftover = agent / ".claude" / "vault.json"
+        leftover = target / ".claude" / "vault.json"
         note = f" {leftover} is no longer read: name its modules here instead." if leftover.is_file() else ""
-        sys.exit("usage: vault_setup.py mount AGENT_DIR MODULE [MODULE ...] [--vault VAULT] [--plugin]"
+        sys.exit("usage: vault_setup.py mount TARGET MODULE [MODULE ...] [--vault VAULT] [--meta META] [--plugin]"
                  f" [--dry-run]\nName at least one module.{note}")
-    vault = find_vault(vault_arg, agent, Path(__file__).resolve().parent)
+    if not target.is_dir():
+        sys.exit(f"Not a folder: {target}")
+    enclosing = root_vault_of(target.parent)
+    if enclosing:
+        sys.exit(f"{target} is inside the Root Vault at {enclosing}, whose guide already loads Meta.")
+
+    script_dir = Path(__file__).resolve().parent
+    vault = find_root_vault(vault_arg, target, os.environ, script_dir)
+    meta = find_meta(meta_arg, os.environ, script_dir, vault)
     found, missing = [], []
-    for name in modules:
-        folder = find_module(vault, name)
+    for arg in modules:
+        folder = resolve_module(arg, vault, meta)
+        # A path would put its colon and slashes in the block's name column, so a path is named by its folder.
         if folder:
-            found.append((name, folder))
+            found.append((folder.name if is_path(arg) else arg, folder))
         else:
-            missing.append(name)
+            missing.append(arg)
     folders = [f for _, f in found]
 
-    guide_file = agent / "CLAUDE.local.md"
+    guide_file = target / "CLAUDE.local.md"
     old = guide_file.read_text(encoding="utf-8") if guide_file.is_file() else ""
     if not dry:
         guide_file.write_text(local_guide(old, vault, found), encoding="utf-8")
 
-    settings_file = agent / ".claude" / "settings.local.json"
+    settings_file = target / ".claude" / "settings.local.json"
     settings = read_json(settings_file)
     perms = settings.setdefault("permissions", {})
-    dirs = [d for d in perms.get("additionalDirectories", []) if not inside(d, vault)]
+    dirs = perms.get("additionalDirectories", [])
+    if vault:
+        dirs = [d for d in dirs if not inside(d, vault)]
     perms["additionalDirectories"] = dirs + [f.as_posix() for f in folders]
     deny = perms.setdefault("deny", [])
-    deny += [r for r in vault_fence(vault) if r not in deny]
-    meta_found = any(folder.name == "Meta" for _, folder in found)
+    if vault:
+        deny += [r for r in vault_fence(vault) if r not in deny]
+    meta_found = meta is not None and any(norm(folder) == norm(meta) for folder in folders)
     if plugin and meta_found:
-        declare_plugin(settings, vault)
+        declare_plugin(settings, meta)
     write_json(settings_file, settings, dry)
     if plugin and not meta_found:
         print("--plugin did nothing: Meta isn't among the modules found, and the plugin lives in Meta.")
 
-    print(f"Vault: {vault}")
+    if vault:
+        print(f"Vault: {vault}")
     for name, folder in found:
         print(f"  {name}: {folder}")
-    for name in missing:
-        print(f"  {name}: not found under the vault; skipped")
+    for arg in missing:
+        if is_meta(arg):
+            why = "pass --meta or set VAULT_META_DIR"
+        elif is_path(arg):
+            why = "no CLAUDE.md there"
+        else:
+            why = "not under the vault"
+        print(f"  {arg}: not found ({why}); skipped")
     print(("Would write" if dry else "Wrote") + f" {guide_file} and {settings_file}")
     if not dry and found:
         print("The next session asks once to approve the imports from outside its folder.")
@@ -228,7 +325,7 @@ def new_vault(root: Path, dry: bool, plugins: bool = True) -> None:
     env = settings.setdefault("env", {})
     env.pop("VAULT_DIR", None)
     env["VAULT_ROOT_DIR"] = str(root)
-    declare_plugin(settings, root)
+    declare_plugin(settings, meta)
     write_json(settings_file, settings, dry)
     done.append(str(settings_file))
 
@@ -264,17 +361,19 @@ def main() -> None:
     v.add_argument("root")
     v.add_argument("--no-plugins", action="store_true", help="don't download the Obsidian plugins")
     v.add_argument("--dry-run", action="store_true")
-    m = sub.add_parser("mount", help="let a project or agent read the vault's modules")
-    m.add_argument("agent")
-    m.add_argument("modules", nargs="*", metavar="MODULE", help="the modules to read, such as Meta Personal")
-    m.add_argument("--vault")
+    m = sub.add_parser("mount", help="let a project, agent or module vault read modules and Meta")
+    m.add_argument("target", help="the project, agent or module vault to map the modules into")
+    m.add_argument("modules", nargs="*", metavar="MODULE",
+                   help="the modules to read: a name, such as Meta or Personal, or a path to a module's folder")
+    m.add_argument("--vault", help="the Root Vault that holds the modules named by name")
+    m.add_argument("--meta", help="Meta's folder, wherever it is")
     m.add_argument("--plugin", action="store_true", help="also declare and turn on the vault plugin")
     m.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     if args.command == "vault":
         new_vault(Path(args.root), args.dry_run, not args.no_plugins)
     else:
-        mount(Path(args.agent), args.modules, args.vault, args.plugin, args.dry_run)
+        mount(Path(args.target), args.modules, args.vault, args.meta, args.plugin, args.dry_run)
 
 
 if __name__ == "__main__":
