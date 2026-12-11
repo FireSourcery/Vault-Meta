@@ -2,7 +2,7 @@
 type: doc
 fileClass: Doc.class
 created: 2026-12-03
-updated: 2026-12-10
+updated: 2026-12-11
 domain:
   - "[[AI.domain]]"
   - "[[Coding.domain]]"
@@ -100,7 +100,7 @@ The same permissions serve either way in, for a project and an agent alike:
 ```
 - `<vault>` is the vault's path in permission-rule form: drive letter in lower case, no colon, forward slashes. `D:\Notes\MyVault` becomes `d/Notes/MyVault`.
 - `<vault name>` is the vault folder's own name, `MyVault` in that example.
-- `mount` writes only the vault's own `Read` and `Edit` denies, such as its private folders. Add the rest of the fence to the same `settings.local.json` by hand.
+- `mount` writes the `Edit` deny that keeps Meta read only and, whenever it finds a Root Vault, that vault's own `Read` and `Edit` denies, such as its private folders. Add the rest of the fence to the same `settings.local.json` by hand.
 
 | Setting | What it does |
 |---|---|
@@ -118,7 +118,7 @@ A module with a wiki, such as `Coding/`, cloned on its own and opened as a vault
 |  | **Mapped** (Meta's way) | **Cloned** (an option) |
 |---|---|---|
 | Where Meta sits | Anywhere: in a Root Vault, or a clone of its own; no Root Vault is needed | Inside the module vault, as `<module vault>/Meta/` |
-| Set up | `mount <module vault> Meta`, from the script of the Meta to map, or with `--meta <folder>` | `git clone <Meta's origin> <module vault>/Meta`, then `mount <module vault> Meta --meta <module vault>/Meta` |
+| Set up | `mount <module vault> Meta`. Meta is `--meta`, else `$VAULT_META_DIR`, else the Meta whose script you ran, else the Root Vault's (the README in `Meta/vault-plugin/`) | `git clone <Meta's origin> <module vault>/Meta`, then `mount <module vault> Meta --meta <module vault>/Meta` |
 | Claude gets | Meta's shared rules beside the module's guide, and the routines and scripts, working on the module vault's own wiki (`/tidy` aside, below) | The same |
 | Obsidian gets | The module's own notes. Meta's templates, classes, Bases and the cover script don't work there | Meta's object-note system too: its templates, classes and Bases |
 | Meta in the session | Read only: `mount` writes an `Edit` deny on it, and it is changed where it lives | Read only the same way; updated with a pull inside `Meta/` |
@@ -127,8 +127,8 @@ A module with a wiki, such as `Coding/`, cloned on its own and opened as a vault
 ### Both ways mark the folder as its own vault root.
 `mount` takes a target that holds a `CLAUDE.md` and a `wiki/` folder as a module vault. When Meta is among the modules it maps there, it writes `VAULT_ROOT_DIR` (the module vault) and `VAULT_META_DIR` (Meta's folder) into the `env` block of the module vault's `.claude/settings.local.json`: the **module vault marker**. The vault scripts read it, or find the cloned `Meta/CLAUDE.md`, and treat the module vault as the vault root, so they never reach a Root Vault that `VAULT_ROOT_DIR` in the user settings may name. `CLAUDE.local.md` gains a line saying that a path starting `Meta/` means the mapped folder, so Meta's rules read the same in either way.
 
-### Mapped keeps one Meta for every vault; cloned gives Obsidian the rest.
-Mapped, every module vault on a machine reads the same Meta, so one pull updates them all. But Obsidian's vault ends at the module vault's folder, so a Meta mapped from elsewhere is outside it: the templates, the Fileclass classes and the Bases are missing, and wiki covers can't be rendered there. A clone puts them back, at the price of one more repository to pull. A junction to a shared Meta would give Obsidian the same files without a clone, but Claude follows a junction to the real folder and loads the guides above it ([[Modular Vault Constraints]]), so a junction into a Root Vault would bring the Root Vault's guide too.
+### Mapped, module vaults can share one Meta; cloned gives Obsidian the rest.
+Mapped, the module vaults on a machine can all read the same Meta, so one pull updates them all, though each `mount` can name a different one. But Obsidian's vault ends at the module vault's folder, so a Meta mapped from elsewhere is outside it: the templates, the Fileclass classes and the Bases are missing, and wiki covers can't be rendered there. A clone puts them back, at the price of one more repository to pull. A junction to a shared Meta would give Obsidian the same files without a clone, but Claude follows a junction to the real folder and loads the guides above it ([[Modular Vault Constraints]]), so a junction into a Root Vault would bring the Root Vault's guide too.
 
 ### The module vault's own files stay out of its repository.
 `CLAUDE.local.md` and `.claude/settings.local.json` hold this machine's paths, and a cloned `Meta/` is a repository of its own, so none of the three belongs in the module's history. The module templates' `.gitignore` lists `CLAUDE.local.md` and `/Meta/`. `mount` prints a warning when the target is in a git repository that doesn't ignore `CLAUDE.local.md`, and leaves `.gitignore` to you.

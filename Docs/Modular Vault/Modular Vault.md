@@ -2,7 +2,7 @@
 type: doc
 fileClass: Doc.class
 created: 2026-12-04
-updated: 2026-12-10
+updated: 2026-12-11
 status: stable
 domain:
   - "[[AI.domain]]"
@@ -27,7 +27,7 @@ created_by: claude
 ## Decisions
 | Decided | Instead of | Because | More |
 |---|---|---|---|
-| **Meta is a repository of its own**, cloned into every vault | A framework repository at the vault root, with Meta one of its folders | An existing vault keeps its root, an update touches only `Meta/`, and nothing personal can reach Meta's origin | [[Vault Packaging Comparison]] |
+| **Meta is a repository of its own**, cloned into every Root Vault | A framework repository at the vault root, with Meta one of its folders | An existing vault keeps its root, an update touches only `Meta/`, and nothing personal can reach Meta's origin | [[Vault Packaging Comparison]] |
 | **One repository per module**, ignored by the vault's repository | Submodules, `git subtree`, sparse copies of one repository | Each module commits, syncs and is cloned on its own | [[Modular Vault Constraints#Git's constraints]] |
 | **One Obsidian vault** around everything | A nested vault per module, or sibling vaults | Links, Bases and backlinks work across modules; nested vaults fail on mobile for some users | [[Modular Vault Constraints#Obsidian's constraints]] |
 | **A module never names its own folder** | Bases that name `Coding/wiki/…`, path links | A clone works at any path, under any name | [[Base Filters and Views]] |
