@@ -15,6 +15,7 @@ Idempotent: a figure that already carries the marker is skipped.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -56,10 +57,21 @@ def theme(svg: str) -> tuple[str, str]:
     return MARK + "\n" + out, note
 
 
+def meta_marker(folder: Path) -> Path | None:
+    """The Meta folder a module vault maps: VAULT_META_DIR in the env block of folder/.claude/settings.local.json."""
+    try:
+        data = json.loads((folder / ".claude" / "settings.local.json").read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return None
+    env = data.get("env") if isinstance(data, dict) else None
+    value = env.get("VAULT_META_DIR") if isinstance(env, dict) else None
+    return Path(value) if isinstance(value, str) and value.strip() else None
+
+
 def enclosing_vault(start: Path) -> Path | None:
-    """The vault start is in: the nearest folder at or above it that holds Meta/CLAUDE.md."""
+    """The vault start is in: the nearest folder at or above it that holds Meta/CLAUDE.md or maps Meta (a module vault)."""
     for d in (start, *start.parents):
-        if (d / "Meta" / "CLAUDE.md").is_file():
+        if (d / "Meta" / "CLAUDE.md").is_file() or meta_marker(d) is not None:
             return d
     return None
 

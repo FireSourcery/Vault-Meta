@@ -1,5 +1,6 @@
 """How wiki_index.py and theme_figures.py find their vault. Run: python -I -B -m unittest discover -s "Meta/Claude/Wiki Layout/scripts" -p "test_*.py" """
 import importlib.util
+import json
 import sys
 import tempfile
 import unittest
@@ -63,6 +64,34 @@ class LookupCases:
         scripts = d / "Meta" / "vault-plugin" / "scripts"
         scripts.mkdir(parents=True)
         self.assertEqual(self.resolve(script_dir=scripts), d)
+
+    def module_vault(self, name, settings=None):
+        root = self.tmp / name
+        (root / "wiki").mkdir(parents=True)
+        (root / "CLAUDE.md").write_text("# m\n", encoding="utf-8")
+        (root / ".claude").mkdir()
+        text = settings if settings is not None else json.dumps({"env": {"VAULT_META_DIR": str(self.tmp / "Meta")}})
+        (root / ".claude" / "settings.local.json").write_text(text, encoding="utf-8")
+        return root
+
+    def test_module_vault_marker_beats_env(self):
+        mv = self.module_vault("Coding")
+        self.assertEqual(self.resolve(cwd=mv / "wiki", env={"VAULT_ROOT_DIR": str(self.tmp / "C")}), mv)
+
+    def test_meta_marker_reads_the_path(self):
+        self.assertEqual(self.module.meta_marker(self.module_vault("Coding")), self.tmp / "Meta")
+
+    def test_env_block_without_meta_dir_is_no_marker(self):
+        mv = self.module_vault("Coding", json.dumps({"env": {"VAULT_ROOT_DIR": "x"}}))
+        self.assertEqual(self.resolve(cwd=mv, env={"VAULT_ROOT_DIR": str(self.tmp / "C")}), self.tmp / "C")
+
+    def test_malformed_settings_are_no_marker(self):
+        mv = self.module_vault("Coding", "{not json")
+        self.assertEqual(self.resolve(cwd=mv, env={"VAULT_ROOT_DIR": str(self.tmp / "C")}), self.tmp / "C")
+
+    def test_bom_settings_are_read(self):
+        mv = self.module_vault("Coding", "\ufeff" + json.dumps({"env": {"VAULT_META_DIR": "M"}}))
+        self.assertEqual(self.module.meta_marker(mv), Path("M"))
 
 
 class WikiIndexLookup(LookupCases, unittest.TestCase):
