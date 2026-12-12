@@ -1,0 +1,12 @@
+.
+├── raw/
+│   ├── Products/
+│   ├── Customers/
+│   ├── Market/
+│   └── Collateral/
+└── wiki/
+    ├── sources/
+    ├── entities/
+    ├── concepts/
+    ├── synthesis/
+    └── analyses/

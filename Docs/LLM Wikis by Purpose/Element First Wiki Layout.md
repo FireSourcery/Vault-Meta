@@ -1,7 +1,7 @@
 ---
 type: idea
 created: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-11
 aliases:
   - Inverted Raw Layout
 tags:
@@ -22,6 +22,8 @@ inputs:
 
 ## Pitch
 A layout option for a module's wiki. Each **element** (a legal matter's filings, a health record area, a course unit) gets one folder that holds its sources, its source pages and its drafts. That replaces `raw/<element>/` plus a mirrored `wiki/sources/<element>/`. Access then comes from a **configured path pattern** instead of the top folder. Today's access-first layout stays the default.
+
+**Access by path pattern is the one step.** Once access is held by a pattern such as `**/_raw/` instead of the top folder `raw/`, the tree is free to follow the subject: space first, the way people think of things as places and objects, with qualifiers such as `_raw/` or `_draft/` as subfolders. Everything else in this note follows from that step ([[#Access by path pattern]]).
 
 | | Access first: now, the default | Element first: this feature |
 |---|---|---|
@@ -129,6 +131,14 @@ Access first is layer first, one folder per layer. Anthropic points out that the
 It pays where each element is worked on as a unit and drafts are written from its own sources, as in a case file. A knowledge wiki of articles gains less: each source stands alone and feeds many concept pages, so access first costs only the mirror.
 
 ## Access by path pattern
+| Qualifier | Access first: a place | Element first: a pattern |
+|---|---|---|
+| Read-only sources | `raw/` | `**/_raw/` |
+| Pages not yet settled | `Drafts/`, or a property | `**/_draft/` |
+| Kept from the agent | One private folder the settings deny | `**/_private/`, beside the element it belongs to |
+
+This is the only step that makes the system follow human spatial, object-first thinking: access moves from a place to a qualifier that can sit anywhere. The element takes the folder, and what may be done with a file is read from its subfolder's name. Each qualifier is one more pattern, not another parallel tree: `**/_private/` would let any element keep material from the agent beside the rest of it, where today it must go to a separate folder. The patterns in the table are shorthand: the rule written in `settings.json` may need to be more specific, such as anchored to the vault's root or written once per tool, but the idea is the same.
+
 | Pattern | Read-only sources | Pages |
 |---|---|---|
 | Stage folders inside each element | `*/_raw/` | The element folder, and `*/_draft/` for pages not yet settled |
@@ -139,6 +149,14 @@ The LLM wiki pattern is **access first**: the top folder says who may change a f
 
 - Today nothing in `.claude/settings.json` denies edits to `raw/`: "never edit `raw/`" holds by the rule text alone. A configured pattern could become the first deny rule for it. Untested: the existing deny rules name fixed folders.
 - The leading underscore sorts stage folders first and marks them as stages, not elements. Jekyll's `_drafts/` folder is a precedent.
+
+## How much the tree still matters
+| Layer | Shows | Works without |
+|---|---|---|
+| The file tree | One fixed arrangement, by element | Everything: any file manager, git, another editor, a module cloned and opened on its own |
+| Dashboards and Bases | Any slice, by property | Nothing: they need Obsidian and views kept working |
+
+The real question is how much weight browsing the file tree by hand carries, when a dashboard layer can show the same notes in any arrangement. Bases already find notes by property, so the tree no longer has to carry every view. The case for element first is that the tree is the one view that holds when nothing else is there. Keep it element first wherever that can be done, as the backup: a module opened in a file manager or cloned on its own still reads by subject. It is also Obsidian's native way: the file explorer, folder notes and note-relative links all work on folders.
 
 ## What has to change
 | Part | Keys off `raw/` today | With the option |
@@ -160,6 +178,7 @@ The LLM wiki pattern is **access first**: the top folder says who may change a f
 - **Package by feature, not by layer** (vertical slices), argued in Robert C. Martin's "Screaming Architecture" (blog.cleancoder.com, 2011). Here the layers are a source's stages (read-only, draft, compiled), not code roles.
 - **GitHub CODEOWNERS** (docs.github.com, "About code owners"): ownership by path pattern, set per repository. It only names reviewers; blocking edits is a separate setting. The pattern here would set both.
 - Jekyll keeps unpublished posts in a `_drafts/` folder, a precedent for the name.
+- Python's style guide, PEP 8 (peps.python.org/pep-0008, "Naming Conventions"), uses a single leading underscore as a weak "internal use" indicator, the same signal `_private/` would carry.
 
 [^karpathy]: [[llm-wiki (Clipping)#Architecture]].
 [^karpathy-core]: [[llm-wiki (Clipping)#The core idea]].

@@ -1,0 +1,21 @@
+.
+├── raw/
+│   ├── Health/
+│   ├── Money/
+│   ├── Home/
+│   ├── Work/
+│   └── Mail/
+└── wiki/
+    ├── sources/
+    ├── entities/
+    ├── concepts/
+    ├── synthesis/
+    ├── analyses/
+    ├── projects/
+    ├── meetings/
+    ├── decisions/
+    ├── tasks/
+    ├── daily/
+    ├── logs/
+    ├── reviews/
+    └── agenda/

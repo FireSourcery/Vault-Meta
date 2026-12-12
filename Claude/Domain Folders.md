@@ -21,7 +21,7 @@ Part of [[CLAUDE]]. Read it before filing a source or wiki page whose domain has
 ## A domain's module
 - A domain's folder is a **module**: a folder with a git repository of its own, which the vault's repository records as a submodule or ignores, so it can be cloned onto another machine, shared with a team, or mapped into a project, at any path ([[Modular Vault]]). A domain has a module when the vault's own guide lists one for it.
 - I choose which domains get a module. Never create one yourself; suggest one when a domain's pages start to crowd `Knowledge/`.
-- A new module starts from `Meta/Module Templates/`: `Generic Knowledge SCHEMA.md` for a knowledge domain, `Subject/` for a subject learned over time (a hobby, a course), `Team/` or `Dev Team/` for a team wiki, `Personal/` for personal records. Whatever its template, it has this shape:
+- A new module starts from `Meta/Module Templates/`: `Knowledge/` for a knowledge domain, `Subject/` for a subject learned over time (a hobby, a course), `Team/` or `Dev Team/` for a team wiki, `Personal/` for personal records. Whatever its template, it has this shape:
   - `CLAUDE.md` and `SCHEMA.md`: the module's guide, which loads its schema, the module's structure and conventions. The guide serves a session from another project that maps this folder, or one started in the folder when it's cloned on its own ([[Vault Outside Sessions]]). A session that also has the vault's guide follows that guide and reads this one as a description of the folder. These are the two file names the vault repeats: `[[CLAUDE]]` still opens the vault's guide.
   - `Inbox/`: quick captures, filed as CLAUDE.md's Inboxes rules say.
   - `raw/`: sources for this domain only. Never edit, rename or delete them.

@@ -22,6 +22,8 @@ A hobby or a course, learned over time: the lessons and readings it is learned f
 | `wiki/Subject index.md` | For Claude: every wiki page with its one-line description, as plain text, generated from the pages and split into parts when large | A script |
 | `wiki/Subject Wiki.base`, `wiki/Subject Dashboard.md` | For the owner: Obsidian database views of the same pages | Claude |
 
+The same folders as a tree, for tools that build them: `tree.txt`. Git keeps no empty folders, so the template ships none.
+
 ## Pages
 - Every wiki page has a one-line `description` property, and `domain: ["[[Subject.domain]]"]` naming its hub.
 - Links are Obsidian wikilinks by file name: `[[Page name]]` points to `Page name.md`. File names are unique across the vault, so a link resolves wherever the module sits; a link to a page outside the module resolves only in a vault that holds it.

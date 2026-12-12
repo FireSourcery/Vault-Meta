@@ -22,6 +22,8 @@ The marketing team's wiki: products, customers, the market, and published materi
 | `wiki/synthesis/` | The product line overview and the market overview | Claude |
 | `wiki/analyses/` | Competitor comparisons, pricing analyses | Claude |
 
+The same folders as a tree, for tools that build them: `tree.txt`. Git keeps no empty folders, so the template ships none.
+
 Brand assets live in the team's Branding module, beside this one. Pages link them rather than copy them.
 
 ## Static information

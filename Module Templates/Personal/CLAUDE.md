@@ -29,6 +29,8 @@ Paths in this file are relative to this module's folder, wherever it sits; a pat
 | `wiki/reviews/`   | Not yet defined                                                                                                             | Claude                               |
 | `wiki/agenda/`    | Not yet defined                                                                                                             | Claude                               |
 
+The same folders as a tree, for tools that build them: `tree.txt`. Git keeps no empty folders, so the template ships none.
+
 Records are named by the record's own date, not the day they were saved: `raw/Health/2026-11-03 Lab results.pdf`.
 
 ## Ingesting a record

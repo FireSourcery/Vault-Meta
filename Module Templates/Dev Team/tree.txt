@@ -1,0 +1,15 @@
+.
+├── raw/
+│   ├── Transcripts/
+│   ├── Threads/
+│   ├── Tickets/
+│   └── Specs/
+└── wiki/
+    ├── tasks/
+    ├── meetings/
+    ├── sources/
+    ├── decisions/
+    ├── entities/
+    ├── concepts/
+    ├── synthesis/
+    └── analyses/
