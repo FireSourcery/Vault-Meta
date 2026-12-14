@@ -37,7 +37,7 @@ Object types now: Account, Agent Context, Doc, Entity, Idea, Meeting, Person, Pr
   - `fieldsOrder`: the field names, in order.
   - `fields`: each field has a `name`, an `id` (6 letters or digits, unique within the class), a `type`, `options` and `path: ""`.
 - Body, as `Meta/Classes/Class.template.md` lays it out: a line or two for me, saying what the class covers and linking its template; `## Fields`, only for what a field holds when its name doesn't say, never its type or options; then the Base under `## Every <name>`, so the class note is also the type's index page. Fileclass ignores the body.
-- The frontmatter is the schema's only copy. Keep comments out of it: Fileclass rewrites it when a field is edited, and comments are lost. Why: [[Object Notes]].
+- The frontmatter is the schema's only copy. Keep comments out of it: Fileclass rewrites it when a field is edited, and comments are lost. Why: [[Meta/Docs/Object Notes/Object Notes]].
 
 ## Bases
 - An object type's Base is `Meta/Bases/<Name>.base`, named like its class in the singular.

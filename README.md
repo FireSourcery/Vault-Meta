@@ -1,6 +1,6 @@
 # Meta
 
-The shared core of an Obsidian vault that Claude Code helps keep. It holds the rules Claude follows, the templates, classes and Bases those rules name, the default domain hubs, the wiki tools, and two Claude Code plugins. Every vault clones it as `Meta/`, or maps it from wherever it sits.
+The shared core of an Obsidian vault that Claude Code helps keep. It holds the rules Claude follows, the templates, classes, and Bases those rules name, the default domain hubs, the wiki tools, and two Claude Code plugins. Every vault clones it as `Meta/`, or maps it from wherever it sits.
 
 **Setup:** `vault-plugin/README.md`, and `vault-default/README.md` for the default vault. **What each folder in Meta holds:** `SCHEMA.md`. **The rules themselves:** `CLAUDE.md` and `Claude/`.
 

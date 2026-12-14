@@ -4,13 +4,17 @@ tags: []
 created_by: claude
 ---
 
-A **domain** is a broad field a note belongs to, such as Motor or Coding. A note names its domains in its `domain` property, as links to their hubs: `domain: ["[[Motor.domain]]", "[[Coding.domain]]"]`. Each hub, `<Domain>.domain.md`, lists the notes that name it through views of [[Domain Lens.base]].
+> [!info] 
+> A domain is a **glorified tag** for a **topic**.
+> A **domain** is a broad field a note belongs to, such as Motor or Coding. Like a tag, it is a label many notes share; unlike a tag, the label is a note of its own, the domain's hub, with a scope and views of its notes. Domains group notes by **topic, not by type of thing**: a project, a concept and a source on motors all belong to Motor, and what kind of note each one is stays in its `type` and its class.
 
-| Compared with         | Shared                                                         | Different                                                                                                                                                                                 |
-| --------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Categories**[^ango] | A note links its hub, and the hub lists the notes that link it | Domains cut across kinds of note: a project, a concept and a source can share one. A category that stands for one kind of object note (books, people) is a class here, in `Meta/Classes/` |
-| **Tags**              | A label many notes share                                       | The label is a note of its own, with a scope and views of its notes: a glorified tag                                                                                                      |
-| **Areas** (PARA)      | A standing field with no end date                              | Not necessarily something you are working on now                                                                                                                                          |
+A note names its domains in its `domain` property, as links to their hubs: `domain: ["[[Motor.domain]]", "[[Coding.domain]]"]`. Each hub, `<Domain>.domain.md`, lists the notes that name it through views of [[Domain Lens.base]].
+
+| Compared with         | Shared                                                         | Different                                                                                                                                     |
+| --------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Categories**[^ango] | A note links its hub, and the hub lists the notes that link it | A category can stand for a type of thing (books, people). Here a type of object note is a class, in `Meta/Classes/`; a domain is only a topic |
+| **Areas** (PARA)      | A standing field with no end date                              | Not necessarily something you are working on now                                                                                              |
+|                       |                                                                |                                                                                                                                               |
 
 Hubs can sit in any folder: a note joins a domain by linking its hub, wherever the hub is. The default hubs are the ones here, in `Meta/Domains/`.
 
