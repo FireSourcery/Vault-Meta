@@ -33,8 +33,10 @@ fields:
     path: ""
   - name: area
     id: a2r6e9
-    type: Input
-    options: {}
+    type: File
+    options:
+      baseFile: Meta/Bases/Area.base
+      viewName: Table
     path: ""
   - name: domain
     id: m7d3n5
@@ -64,6 +66,7 @@ The fields of a project: an effort with a goal and an end. Its template is [[Pro
   - A project with no folder of its own: `Projects/<Name>.md`.
   - A project with a folder of its own: inside that folder, named after the project, such as `Acme/Acme Website/Acme Website.md`.
 - The Pipeline view of the Base below shows every coversheet by status, in any folder.
+- `area` links the [[Area.class|area]] the project belongs to, chosen from [[Area.base]]. The project then shows on that area's page even when it sits in another folder.
 
 ## Every project
 ![[Project.base]]

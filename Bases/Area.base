@@ -1,0 +1,93 @@
+filters:
+  and:
+    - file.ext == "md"
+    - type == "area"
+    - not:
+        - file.basename.endsWith(".template")
+        - file.inFolder(".trash")
+properties:
+  file.name:
+    displayName: Area
+  file.folder:
+    displayName: Folder
+  note.status:
+    displayName: Status
+  note.tier:
+    displayName: Tier
+  note.parent:
+    displayName: Parent
+  note.description:
+    displayName: Description
+  note.domain:
+    displayName: Domain
+views:
+  - type: cards
+    name: Cards
+    filters:
+      and:
+        - status != "archived"
+    groupBy:
+      property: tier
+      direction: ASC
+    order:
+      - file.name
+      - description
+      - status
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+    sort:
+      - property: file.folder
+        direction: ASC
+  - type: cards
+    name: Top
+    filters:
+      and:
+        - status != "archived"
+        - tier == 1
+    order:
+      - file.name
+      - description
+      - status
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Table
+    order:
+      - file.name
+      - tier
+      - parent
+      - status
+      - description
+      - domain
+      - file.folder
+    sort:
+      - property: tier
+        direction: ASC
+      - property: file.folder
+        direction: ASC
+  - type: table
+    name: Tree
+    filters:
+      and:
+        - status != "archived"
+    groupBy:
+      property: parent
+      direction: ASC
+    order:
+      - file.name
+      - tier
+      - status
+      - description
+      - file.folder
+    sort:
+      - property: tier
+        direction: ASC
+      - property: file.name
+        direction: ASC

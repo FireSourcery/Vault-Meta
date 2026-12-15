@@ -1,7 +1,7 @@
 ---
 type: idea
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-14
 aliases:
   - Inverted Raw Layout
 tags:
@@ -25,7 +25,7 @@ A layout option for a module's wiki. Each **element** (a legal matter's filings,
 
 **Access by path pattern is the one step.** Once access is held by a pattern such as `**/_raw/` instead of the top folder `raw/`, the tree is free to follow the subject: space first, the way people think of things as places and objects, with qualifiers such as `_raw/` or `_draft/` as subfolders. Everything else in this note follows from that step ([[#Access by path pattern]]).
 
-| | Access first: now, the default | Element first: this feature |
+| | [[Access First Wiki Layout\|Access first]]: now, the default | Element first: this feature |
 |---|---|---|
 | Top folder inside a module says | Who may write: `raw/`, `wiki/` | What it is about: the element |
 | One element's files | In two or three trees | In one folder |
@@ -173,6 +173,7 @@ The real question is how much weight browsing the file tree by hand carries, whe
 > - **Where the option lives.** A module carries its layout wherever it is cloned, so the setting belongs to the module, such as a line in its `SCHEMA.md` or a file beside it. `wiki-layout.toml` is each vault's own, so it can't carry it. Rules, commands and scripts must all read the same place.
 > - **Mixed modules:** element first for the elements, with a plain `raw/` kept for sources that belong to none?
 > - **Cover pages:** an element's folder note (`Filings/Filings.md`) could replace the `covers:` cover page that marks an ingested folder today.
+> - **Feature folders at a module's root**, such as `Equipment/` and `Meetings/` beside `raw/` and `wiki/`, each with its own rules and generally one object type, the wiki being the feature that compiles `raw/`. Halfway to element first, so it was set aside from [[Access First Layout Comparison]] to be explored here, together with the gains of the layout not chosen there, `notes/` beside `raw/`: one writer per top folder, review by path, and a wiki that can be rebuilt from its sources. The Root Vault's `People/` and `Todo/` already work this way, and Bases find notes by `type`, so a folder per type costs the views nothing.
 
 ## Known patterns it resembles
 - **Package by feature, not by layer** (vertical slices), argued in Robert C. Martin's "Screaming Architecture" (blog.cleancoder.com, 2011). Here the layers are a source's stages (read-only, draft, compiled), not code roles.

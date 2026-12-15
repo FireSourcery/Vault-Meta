@@ -1,0 +1,97 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.path != this.file.path
+    - not:
+        - file.basename.endsWith(".template")
+        - file.inFolder(".trash")
+formulas:
+  group: if(file.folder == this.file.folder, "Here", file.folder.slice(this.file.folder.length + 1).split("/")[0])
+properties:
+  file.name:
+    displayName: Name
+  file.folder:
+    displayName: Folder
+  formula.group:
+    displayName: Under
+  note.type:
+    displayName: Type
+  note.status:
+    displayName: Status
+  note.description:
+    displayName: Description
+  note.area:
+    displayName: Area
+  note.parent:
+    displayName: Parent
+views:
+  - type: cards
+    name: Sub-areas
+    filters:
+      and:
+        - type == "area"
+        - list(parent).contains(this)
+    order:
+      - file.name
+      - description
+      - status
+    sort:
+      - property: file.name
+        direction: ASC
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 0.5
+    cardSize: 200
+  - type: cards
+    name: Inside
+    filters:
+      and:
+        - file.inFolder(this.file.folder)
+        - type == "area" || type == "dashboard"
+        - not:
+            - list(parent).contains(this)
+    groupBy:
+      property: formula.group
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - status
+      - description
+    sort:
+      - property: file.name
+        direction: ASC
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 0.5
+    cardSize: 200
+  - type: table
+    name: Projects
+    filters:
+      and:
+        - type == "project"
+        - file.inFolder(this.file.folder) || list(area).contains(this)
+    order:
+      - file.name
+      - status
+      - due
+      - file.folder
+    sort:
+      - property: status
+        direction: ASC
+  - type: table
+    name: All notes
+    filters:
+      and:
+        - file.inFolder(this.file.folder)
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - status
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC

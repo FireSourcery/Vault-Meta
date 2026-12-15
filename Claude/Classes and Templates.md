@@ -19,7 +19,7 @@ An **object type** is one kind of note made of properties: a person, a project, 
 | `Meta/Classes/<Name>.class.md` | The type's fields, for the Fileclass plugin, and a page that shows the type's Base |
 | `Meta/Bases/<Name>.base` | A table of every note of the type |
 
-Object types now: Account, Agent Context, Doc, Entity, Idea, Meeting, Person, Project, Todo List, Zettel. [[Media.class]] is a parent class with no notes of its own; each kind of media gets a child class with its own template and Base.
+Object types now: Account, Agent Context, Area, Doc, Entity, Idea, Issue, Meeting, Person, Project, Todo List, Zettel. [[Media.class]] is a parent class with no notes of its own; each kind of media gets a child class with its own template and Base.
 
 ## Templates
 - Every template is named `<Name>.template.md`, object type or not (`Daily Note.template.md`, `Weekly Review.template.md`). The suffix marks a template wherever it sits, so a Base or `/tidy` can leave templates out by name rather than by folder.

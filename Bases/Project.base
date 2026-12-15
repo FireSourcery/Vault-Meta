@@ -37,6 +37,8 @@ properties:
     displayName: Tags
   repo:
     displayName: Repo
+  note.area:
+    displayName: Area
 views:
   - type: kanban
     name: Pipeline
@@ -122,6 +124,7 @@ views:
       - priority
       - effort
       - domain
+      - area
       - file.folder
       - created
     sort:

@@ -1,0 +1,41 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.path != this.file.path
+    - or:
+        - list(parent).contains(this)
+        - list(blocked_by).contains(this)
+        - file.hasLink(this.file)
+    - not:
+        - file.basename.endsWith(".template")
+formulas:
+  relation: if(list(parent).contains(this), "Sub-issue", if(list(blocked_by).contains(this), "Blocking", "Mention"))
+properties:
+  formula.relation:
+    displayName: Relation
+  file.name:
+    displayName: Note
+  note.type:
+    displayName: Type
+  note.status:
+    displayName: Status
+  note.description:
+    displayName: Description
+views:
+  - type: table
+    name: Relationships
+    groupBy:
+      property: formula.relation
+      direction: DESC
+    groupOrder:
+      - Sub-issue
+      - Blocking
+      - Mention
+    order:
+      - file.name
+      - type
+      - status
+      - description
+    sort:
+      - property: file.name
+        direction: ASC

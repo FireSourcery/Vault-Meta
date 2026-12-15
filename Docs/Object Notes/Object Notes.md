@@ -2,7 +2,7 @@
 type: doc
 fileClass: Doc.class
 created: 2026-12-05
-updated: 2026-12-10
+updated: 2026-12-14
 status: draft
 domain:
   - "[[AI.domain]]"
@@ -81,7 +81,7 @@ Fileclass is the most developed tool for this in Obsidian, and nothing here shou
 ## Reference: what an object notes system needs
 | # | Capability | What it means | Here now | Gap |
 |---|---|---|---|---|
-| 1 | Types | A list of the kinds of object | `Meta/Classes/`, 11 classes | |
+| 1 | Types | A list of the kinds of object | `Meta/Classes/`, 13 classes | |
 | 2 | Schema | Fields, each with a type and options | Class frontmatter; Fileclass offers 28 field types[^fc] | |
 | 3 | Constraints | Required fields, allowed values, formats | Fileclass checks `required`, Select lists and formats[^fc] | Not used yet |
 | 4 | Binding | How a note says what it is | `fileClass`, plain text, beside `type` | Two properties for one fact |

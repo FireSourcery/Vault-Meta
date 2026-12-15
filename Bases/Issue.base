@@ -1,0 +1,156 @@
+filters:
+  and:
+    - type == "issue"
+    - file.ext == "md"
+    - not:
+        - file.basename.endsWith(".template")
+formulas:
+  status_icon: if(status == "open", "🟢", if(status == "active", "🔵", if(status == "on-hold", "⏸️", if(status == "completed", "✅", if(status == "not-planned", "⚪", if(status == "duplicate", "🔁", "❔"))))))
+  priority_rank: if(priority == "urgent", 0, if(priority == "high", 1, if(priority == "medium", 2, if(priority == "low", 3, 4))))
+  recently_closed: if(closed, (today() - date(closed)).days <= 14, false)
+properties:
+  formula.status_icon:
+    displayName: " "
+  file.name:
+    displayName: Issue
+  file.folder:
+    displayName: Folder
+  note.status:
+    displayName: Status
+  note.kind:
+    displayName: Kind
+  note.priority:
+    displayName: Priority
+  note.assignees:
+    displayName: Assignees
+  note.project:
+    displayName: Project
+  note.parent:
+    displayName: Parent
+  note.blocked_by:
+    displayName: Blocked by
+  note.domain:
+    displayName: Domain
+  note.repo:
+    displayName: Repo
+  note.url:
+    displayName: URL
+  note.due:
+    displayName: Due
+  note.closed:
+    displayName: Closed
+  note.description:
+    displayName: Description
+views:
+  - type: kanban
+    name: Board
+    filters:
+      or:
+        - status == "open"
+        - status == "active"
+        - status == "on-hold"
+        - formula.recently_closed
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - open
+      - active
+      - on-hold
+      - completed
+      - not-planned
+      - duplicate
+    order:
+      - file.name
+      - kind
+      - priority
+      - assignees
+      - project
+    columnWidth: 220
+  - type: table
+    name: Open
+    filters:
+      or:
+        - status == "open"
+        - status == "active"
+        - status == "on-hold"
+    order:
+      - formula.status_icon
+      - file.name
+      - kind
+      - priority
+      - assignees
+      - project
+      - blocked_by
+      - due
+      - description
+    sort:
+      - property: formula.priority_rank
+        direction: ASC
+      - property: due
+        direction: ASC
+    columnSize:
+      formula.status_icon: 40
+  - type: table
+    name: By project
+    filters:
+      or:
+        - status == "open"
+        - status == "active"
+        - status == "on-hold"
+    groupBy:
+      property: project
+      direction: ASC
+    order:
+      - formula.status_icon
+      - file.name
+      - kind
+      - priority
+      - assignees
+      - due
+    sort:
+      - property: formula.priority_rank
+        direction: ASC
+    columnSize:
+      formula.status_icon: 40
+  - type: table
+    name: Closed
+    filters:
+      or:
+        - status == "completed"
+        - status == "not-planned"
+        - status == "duplicate"
+    order:
+      - formula.status_icon
+      - file.name
+      - status
+      - kind
+      - project
+      - closed
+    sort:
+      - property: closed
+        direction: DESC
+    columnSize:
+      formula.status_icon: 40
+  - type: table
+    name: All
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - formula.status_icon
+      - file.name
+      - kind
+      - priority
+      - assignees
+      - project
+      - parent
+      - blocked_by
+      - domain
+      - repo
+      - url
+      - due
+      - closed
+      - file.folder
+    columnSize:
+      formula.status_icon: 40

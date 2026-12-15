@@ -21,7 +21,7 @@ The rules that every vault built on Meta shares. Each vault's own guide adds wha
 - Every new note starts with properties:
   ```yaml
   ---
-  type: note        # note | project | source | concept | analysis | synthesis | domain | person | organization | tool | product | channel | devlog | snippet | index | review | todo | prompt | dashboard | thinking | zettel | suggestion | account | decision | class | doc | agent-context
+  type: note        # note | project | area | issue | source | concept | analysis | synthesis | domain | person | organization | tool | product | channel | devlog | snippet | index | review | todo | prompt | dashboard | thinking | zettel | suggestion | account | decision | class | doc | agent-context
   created: YYYY-MM-DD
   tags: []
   created_by: claude
@@ -42,7 +42,7 @@ The rules that every vault built on Meta shares. Each vault's own guide adds wha
 - When sources disagree or you're unsure, say so in a `> [!question]` callout instead of silently picking a side.
 
 ## Domains
-- Notes name their domains as a list of links: `domain: ["[[Motor.domain]]", "[[Coding.domain]]"]`. Give `domain` to every new project, entity, concept, source summary, synthesis, analysis, clipping, resource, snippet and dev log. Don't add it to notes in any `raw/` or `Thinking/` folder, or in `Daily/`.
+- Notes name their domains as a list of links: `domain: ["[[Motor.domain]]", "[[Coding.domain]]"]`. Give `domain` to every new project, area, issue, entity, concept, source summary, synthesis, analysis, clipping, resource, snippet and dev log. Don't add it to notes in any `raw/` or `Thinking/` folder, or in `Daily/`.
 - Pick from the existing hubs, the `type: domain` notes listed by `Meta/Domains/Domains.md`. A hub can sit in any folder; Meta's default hubs are in `Meta/Domains/`. Propose a new domain instead of creating one.
 - A wiki page lives in the domain folder of its first domain, if that domain has one.  
 - Domain hubs are named `<Domain>.domain.md` and linked as `[[Motor.domain]]`. A domain folder keeps the plain name (`Motor/`).
