@@ -23,6 +23,8 @@ created: "{{date:YYYY-MM-DD}}"
 > [!summary]
 > 
 
+%% Under the summary, the report. For a bug: what happened, what you expected, and how to make it happen again. %%
+
 ## Analysis
 
 ## Tasks

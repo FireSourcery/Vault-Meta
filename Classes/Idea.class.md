@@ -37,7 +37,7 @@ fields:
 
 # Idea.class
 
-The fields of an idea: something I might make or do, not yet a project. Name the note after the idea; a thought to work out rather than a thing to do belongs in a Thinking thread. Its template is [[Idea.template|Idea]]. It inherits `status` and `domain` from [[Project.class]] and drops `area`, `repo` and `due`, so an idea and a project share one `status` list and show on one board.
+The fields of an idea: something I might make or do, not yet a project. Its template is [[Idea.template|Idea]]. It inherits `status` and `domain` from [[Project.class]] and drops `area`, `repo` and `due`, so an idea and a project share one `status` list and show on one board.
 
 Its one field of its own is `effort`: the time the work itself would take, in steps of about ×10: `hours` (under a day), `days` (~1 day), `weeks` (~10 days), `months` (~100 days), `years` (~1000 days). A new idea starts at `unsized`, a real value rather than an empty one, so it has a column on the [[Ideas]] kanban and can be dragged to its size. Status says whether an idea matters now, and `effort` sorts the rest, so the **Ideas** view in [[Project.base]] shows the smallest first, with unsized ideas last.
 
@@ -58,10 +58,10 @@ What the type's Base and the lenses that list it compute. Each expression lives 
 | `effort_rank` | [[Meta/Bases/Idea.base\|Idea]], [[Meta/Bases/Project.base\|Project]] | `effort` as a number to sort by: 1 hours, 2 days, 3 weeks, 4 months, 5 years, 9 unsized, so the smallest come first |
 | `status_icon` | [[Meta/Bases/Project.base\|Project]] | An icon for `status`, shared with projects: 💡 idea, ⚪ planning, 🟢 active, ⏸️ on-hold, ✅ completed, ✖️ dropped, 📦 archived |
 
-### Expressions, read from the Bases
-```dataviewjs
-await dv.view("Meta/Classes/scripts/formula-expressions")
-```
+> [!example]- Expressions, read from the Bases
+> ```dataviewjs
+> await dv.view("Meta/Classes/scripts/formula-expressions")
+> ```
 
 ## Every idea
 ![[Idea.base]]

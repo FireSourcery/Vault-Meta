@@ -51,10 +51,10 @@ What the type's Base and the lenses that list it compute. Each expression lives 
 |---|---|---|
 |  |  |  |
 
-### Expressions, read from the Bases
-```dataviewjs
-await dv.view("Meta/Classes/scripts/formula-expressions")
-```
+> [!example]- Expressions, read from the Bases
+> ```dataviewjs
+> await dv.view("Meta/Classes/scripts/formula-expressions")
+> ```
 
 ## Every {{name}}
 %% The Base shows the notes; this note only embeds it. Views, filters and columns belong in the Base. %%

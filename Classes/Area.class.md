@@ -81,15 +81,15 @@ The `##` headings every note of this type has, in this order, and what each hold
 ## Formulas
 What the type's Base and the lenses that list it compute. Each expression lives in its Base; this says what it gives.
 
-| Formula | Base | Gives |
-|---|---|---|
-| `tier` | [[Meta/Bases/Area.base\|Area]] | How deep the area sits: one more than the number of area notes in the folders above it. `KellyControls/KellyControls.md` is tier 1, and an area note in `KellyControls/Dev Team/` would be tier 2; `Areas/` is a plain folder, so its areas are tier 1. Groups **Cards**, filters **Top** to tier 1 (shown on [[Home]]), sorts **Table** and **Tree**. It follows the folders only: `parent` doesn't change it |
-| `group` | [[Meta/Bases/Area Lens.base\|Area Lens]] | The first subfolder below the area note's folder, or `Here` for notes beside it. Groups **Inside** |
+| Formula | Base                                     | Gives                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tier`  | [[Meta/Bases/Area.base\|Area]]           | How deep the area sits: one more than the number of area notes in the folders above it. `KellyControls/KellyControls.md` is tier 1, and an area note in `KellyControls/Dev Team/` would be tier 2; `Areas/` is a plain folder, so its areas are tier 1. Groups **Cards**, filters **Top** to tier 1 (shown on [[Home]]), sorts **Table** and **Tree**. It follows the folders only: `parent` doesn't change it |
+| `group` | [[Meta/Bases/Area Lens.base\|Area Lens]] | The first subfolder below the area note's folder, or `Here` for notes beside it. Groups **Inside**                                                                                                                                                                                                                                                                                                             |
 
-### Expressions, read from the Bases
-```dataviewjs
-await dv.view("Meta/Classes/scripts/formula-expressions")
-```
+> [!example]- Expressions, read from the Bases
+> ```dataviewjs
+> await dv.view("Meta/Classes/scripts/formula-expressions")
+> ```
 
 ## Every area
 ![[Area.base]]

@@ -115,8 +115,8 @@ The fields of an account with a service: where and how to sign in, what it costs
 | `renews` | The next renewal or expiry date |
 | `status` | `active`, `dormant` or `closed` |
 | `launcher` | `true` pins it to the Launcher view |
-| `icon` | An image for the launcher card, such as `[[github.png]]`; `account_icons.py` fills it |
-| `cover`, `page_view` | The site's preview image and a signed-out screenshot, for the Gallery view. Leave them empty and run `Resources/Accounts/scripts/account_covers.py` |
+| `icon` | An image for the launcher card, such as `[[github.png]]` |
+| `cover`, `page_view` | The site's preview image and a signed-out screenshot, for the Gallery view |
 
 ## Sections
 The `##` headings every note of this type has, in this order, and what each holds. What they hold is specified here; the template carries the headings and, at most, hints in comments.
@@ -140,10 +140,10 @@ What the type's Base and the lenses that list it compute. Each expression lives 
 | `favicon_image` | [[Meta/Bases/Account.base\|Account]] | `favicon` shown as an image, for the table's first column |
 | `missing` | [[Meta/Bases/Account.base\|Account]] | Which of login, sign-in, 2FA and password entry are still empty, joined with ` · ` |
 
-### Expressions, read from the Bases
-```dataviewjs
-await dv.view("Meta/Classes/scripts/formula-expressions")
-```
+> [!example]- Expressions, read from the Bases
+> ```dataviewjs
+> await dv.view("Meta/Classes/scripts/formula-expressions")
+> ```
 
 ## Every account
 ![[Account.base]]

@@ -61,10 +61,10 @@ What the type's Base and the lenses that list it compute. Each expression lives 
 |---|---|---|
 | `days_since_update` | [[Meta/Bases/Person.base\|Person]] | Days since the `updated` date; empty without one |
 
-### Expressions, read from the Bases
-```dataviewjs
-await dv.view("Meta/Classes/scripts/formula-expressions")
-```
+> [!example]- Expressions, read from the Bases
+> ```dataviewjs
+> await dv.view("Meta/Classes/scripts/formula-expressions")
+> ```
 
 ## Every person
 ![[Person.base]]

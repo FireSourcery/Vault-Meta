@@ -24,6 +24,8 @@ created: "{{date:YYYY-MM-DD}}"
 > [!warning] No secrets in this note
 > Passwords, recovery codes and TOTP seeds stay in the password manager. This note records only *where* to find them (`pw_entry`).
 
+%% Leave icon, cover and page_view empty, then run Resources/Accounts/scripts/account_icons.py and account_covers.py to fill them. %%
+
 ## What it's for
 
 ## Recovery and closing

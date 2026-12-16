@@ -68,10 +68,10 @@ What the type's Base and the lenses that list it compute. Each expression lives 
 | `wiki`              | [[Meta/Bases/Wiki Entities.base\|Wiki Entities]], [[Meta/Bases/Wikis.base\|Wikis]]                           | The module the page belongs to: its path before `/wiki`                                 |
 | `picture`           | [[Meta/Bases/Wiki Entities.base\|Wiki Entities]], [[Meta/Bases/Wiki Entities Lens.base\|Wiki Entities Lens]] | The card's picture: `cover`, else the first `thumbnail` among the notes that link to it |
 
-### Expressions, read from the Bases
-```dataviewjs
-await dv.view("Meta/Classes/scripts/formula-expressions")
-```
+> [!example]- Expressions, read from the Bases
+> ```dataviewjs
+> await dv.view("Meta/Classes/scripts/formula-expressions")
+> ```
 
 ## Every entity
 ![[Entity.base]]

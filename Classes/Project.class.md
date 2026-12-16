@@ -93,10 +93,10 @@ What the type's Base and the lenses that list it compute. Each expression lives 
 | `effort_rank` | [[Meta/Bases/Project.base\|Project]] | An idea's `effort` as a number to sort by ([[Idea.class]]) |
 | `days_since_update` | [[Meta/Domains/Domain Lens.base\|Domain Lens]] | Days since the file last changed, in a domain hub's Projects view. Same name as the one above, different source |
 
-### Expressions, read from the Bases
-```dataviewjs
-await dv.view("Meta/Classes/scripts/formula-expressions")
-```
+> [!example]- Expressions, read from the Bases
+> ```dataviewjs
+> await dv.view("Meta/Classes/scripts/formula-expressions")
+> ```
 
 ## Every project
 ![[Project.base]]

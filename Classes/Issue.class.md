@@ -137,7 +137,7 @@ The `##` headings every note of this type has, in this order, and what each hold
 
 | Section | Holds |
 |---|---|
-| *(top)* | A `> [!summary]` callout: the issue in two or three sentences, why it matters and where it stands. Written when the issue is opened; Claude keeps it current whenever it updates the issue. Under it, **the report**: what's wrong or wanted, as first seen, like a GitHub issue's opening post; for a bug, what happened, what you expected and how to make it happen again. Corrected, not rewritten: what's learned since goes in the analysis |
+| *(top)* | A `> [!summary]` callout: the issue in two or three sentences, why it matters and where it stands. Written when the issue is opened; Claude keeps it current whenever it updates the issue. Under it, **the report**: what's wrong or wanted, as first seen, like a GitHub issue's opening post. Corrected, not rewritten: what's learned since goes in the analysis |
 | `## Analysis` | Claude's analysis, rewritten in place as it develops: candidate causes or designs, the evidence for and against each, what's ruled out, and what would settle it, citing the runs and notes it draws on. With several candidates, it leads with a table of them and their standing. Each revision gets a one-line comment in the thread, so the thread keeps its history |
 | `## Tasks` | The work, as a checklist |
 | `## Relationships` | [[Issue Relationships Lens.base]]: its sub-issues, the issues it blocks, and every note that links to it, such as a test run or a commit note |
@@ -157,10 +157,10 @@ What the type's Base and the lenses that list it compute. Each expression lives 
 | `recently_closed` | [[Meta/Bases/Issue.base\|Issue]] | Whether `closed` is within the last 14 days |
 | `relation` | [[Meta/Bases/Issue Relationships Lens.base\|Issue Relationships Lens]] | How a listed issue relates to the issue showing the lens: `Sub-issue` when its `parent` names it, `Blocking` when its `blocked_by` does, else `Mention` |
 
-### Expressions, read from the Bases
-```dataviewjs
-await dv.view("Meta/Classes/scripts/formula-expressions")
-```
+> [!example]- Expressions, read from the Bases
+> ```dataviewjs
+> await dv.view("Meta/Classes/scripts/formula-expressions")
+> ```
 
 ## Every issue
 ![[Issue.base]]

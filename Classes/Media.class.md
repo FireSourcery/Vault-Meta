@@ -151,10 +151,10 @@ The Bases of its kinds of media:
 
 [[Meta/Bases/Instagram Saves.base|Instagram Saves]] and [[Meta/Bases/X Bookmarks.base|X Bookmarks]] compute none.
 
-### Expressions, read from the Bases
-```dataviewjs
-await dv.view("Meta/Classes/scripts/formula-expressions")
-```
+> [!example]- Expressions, read from the Bases
+> ```dataviewjs
+> await dv.view("Meta/Classes/scripts/formula-expressions")
+> ```
 
 > [!question] Open
 > - Media local and ref, from [[Vault Media]]: whether a media object also records where its local copy lives (`V:\Media\…`), beside `source_url` and `thumbnail`.

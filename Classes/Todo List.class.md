@@ -42,10 +42,10 @@ What the type's Base and the lenses that list it compute. Each expression lives 
 |---|---|---|
 | `updated` | [[Meta/Bases/Kanban Boards.base\|Kanban Boards]] | When a board last changed, as relative time ("3 days ago"). That Base lists every Kanban board, a todo list or not |
 
-### Expressions, read from the Bases
-```dataviewjs
-await dv.view("Meta/Classes/scripts/formula-expressions")
-```
+> [!example]- Expressions, read from the Bases
+> ```dataviewjs
+> await dv.view("Meta/Classes/scripts/formula-expressions")
+> ```
 
 ## Every todo list
 ![[Todo List.base]]

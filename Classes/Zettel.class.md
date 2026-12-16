@@ -64,10 +64,10 @@ What the type's Base and the lenses that list it compute. Each expression lives 
 |---|---|---|
 | `linked_from` | [[Meta/Bases/Zettel.base\|Zettel]] | How many notes link to the zettel |
 
-### Expressions, read from the Bases
-```dataviewjs
-await dv.view("Meta/Classes/scripts/formula-expressions")
-```
+> [!example]- Expressions, read from the Bases
+> ```dataviewjs
+> await dv.view("Meta/Classes/scripts/formula-expressions")
+> ```
 
 ## Every zettel
 ![[Zettel.base]]
