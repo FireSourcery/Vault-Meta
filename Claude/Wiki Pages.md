@@ -25,16 +25,17 @@ Part of [[CLAUDE]]. Read it before writing or editing a wiki page (source summar
 | ---------------------------- | -------------------------------------------- | --------------------------------------------- |
 | Concept, synthesis, analysis | Two                                          | ✓                                             |
 | Entity                       | One: mostly short facts                      | ✓                                             |
-| Source                       | Whatever structure best captures that source | Its own citation style                        ||
+| Source                       | Whatever structure best captures that source | Its own citation style                        |
 
 Concept, synthesis and analysis pages have two layers, split by the page's only `---`.
 
-| Layer                       | Holds                                                                                                                                                                              |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Visual** (top)            | The one-sentence callout (an analysis: its Answer), then the page's content in whatever visual form fits it best: diagrams, drawings, tables, math, charts. Any form you can make. |
-| **Prose** (below the `---`) | The explanation in full sentences, with the depth a visual leaves out: the reasoning, the caveats, who argues what. `[!question]` callouts for disagreements go here.              |
+| Layer                       | Holds                                                                                                                                                                             |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Visual** (top)            | The one-sentence callout (an analysis: its Answer), then the page's content, each idea in the simplest form that holds its shape: a table, list, diagram, drawing, math or chart. |
+| **Prose** (below the `---`) | The explanation in full sentences, with the depth a visual leaves out: the reasoning, the caveats, who argues what. `[!question]` callouts for disagreements go here.             |
 
 - The visual layer is an addition, never a replacement: the prose stays complete on its own. The visual layer shows what the sources say. It may redraw or rearrange a cited result, but adds no claim of its own. In an analysis, it may show the analysis's own reasoning, marked as the prose marks it.
+- **A diagram earns its place only with structure a table can't hold:** branches, loops, cross-links, or layout in space. Content that runs in one line, such as a timeline, a sequence of steps or a list, is a table or a numbered list. A flowchart that runs in one straight line is worse than either: it spends space on boxes and arrows, and has no columns for what each step holds.
 - **A paragraph that explains opens with a sentence that reads alone as its summary.** That sentence is in bold or set as a heading, so a skimming reader catches it: "**FOC controls the torque part and the field part of the current separately.**", not "**Goal.**" The body continues from it without repeating it.
   - As a heading it is level 4 or lower (`####`), written in full with its period.
   - The sentence sums up what the paragraph cites, so the footnotes stay in the body.
@@ -49,7 +50,7 @@ Concept, synthesis and analysis pages have two layers, split by the page's only 
 - **Connections are properties**, not a section: `related` and `contrasts_with` list links, and textbook pages add `used_by` or `built_from` ([[Textbooks and Technical Sources]]). What you'd query is a property, and what you'd read is the body: when a connection carries a reason, the reason goes in the prose. A connection with no page is plain text in the list.
 - No `## Sources` section: the `sources` property and the footnotes cover it.
 - **A `cover` property** names the page's picture for Gallery cards. On a two-layer page it is the visual layer's key figure, an SVG in the wiki's `figures/` folder (`wiki/figures/`, `<Domain>/wiki/figures/`), named for what it shows and unique across the vault. It comes one of two ways, so there is always one copy:
-  - **Mermaid first.** A diagram Mermaid can draw (flows, loops, trees, graphs, state machines, timelines) stays Mermaid: its source is easier to edit. Draw an SVG only for what Mermaid draws badly: geometry, vectors, waveforms, plots, circuits, grids.
+  - **Mermaid first.** A diagram Mermaid can draw (branching flows, loops, trees, graphs, state machines) stays Mermaid: its source is easier to edit. Draw an SVG only for what Mermaid draws badly: geometry, vectors, waveforms, plots, circuits, grids.
   - **Drawn:** an SVG file with explicit colors, embedded in the visual layer (`![[Name.svg|420]]`). The file is the original. It is drawn on white, and `Meta/Claude/Wiki Layout/scripts/theme_figures.py` makes it transparent and adds the dark-mode rule.
   - **Mermaid:** the Mermaid block after a `%% cover %%` line, or else the first Mermaid block in the visual layer, is the original. `Meta/Claude/Wiki Layout/scripts/render_covers.js`, run through the Obsidian CLI, renders it to the SVG named in `cover`. Run it again after a diagram changes; it also reports Mermaid blocks that fail to render.
   - A figure file holds no theme colors. Its only dark-mode rule is generic: invert brightness and keep hues. It follows the system's light/dark setting, because an image can't see Obsidian's. The CSS snippet `Wiki Figures` flips figures once more when Obsidian's theme differs from the system's, so they follow Obsidian. Theme-matched colors, if wanted later, go in that snippet, not in the files.
@@ -60,6 +61,7 @@ Concept, synthesis and analysis pages have two layers, split by the page's only 
 ## Where source pages go
 - A source page sits in `wiki/sources/`, or a domain folder's `wiki/sources/`, at the same folder path as the `raw/` folder it was ingested from. `raw/Blogs/Example Blog/` gives `wiki/sources/Blogs/Example Blog/`. A file at the top of `raw/` gives a page at the top of `wiki/sources/`, and a single file ingested on its own goes in the mirror of its folder.
 - Mirroring stops at the ingested folder: inside it, pages are flat however deep the `raw/` folder goes.
+- **A raw file that compiles into several source pages gets a folder of its own,** such as a textbook with a page per chapter. The folder sits where the file's page would, and is named after the page for the whole source (a textbook's book page), which is its folder note. `raw/Textbooks/Example Book.pdf` gives `wiki/sources/Textbooks/Example Book/`, holding `Example Book.md` and the chapter pages. This holds inside an ingested folder too, where the other pages stay flat.
 - Each ingested folder gets one cover page, with `covers:` set to the folder's path relative to `raw/` (`covers: "Courses/Example Course"`). It sits in the folder's mirror with the other pages, and lists them.
   - Covers don't nest: ingesting a subfolder of a covered folder updates that folder's cover page.
   - When I ingest a folder as one source, its cover page is its only page.

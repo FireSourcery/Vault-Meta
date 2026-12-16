@@ -18,6 +18,7 @@ The format below is the reference for any textbook or long technical source (mat
 ## Pages
 - One book page named after the book (`type: source`, `kind: textbook`): a short summary and a list of its chapter pages.
 - One source page per chapter, `<Author> Ch <n> - <Chapter title>.md`, from `Meta/Templates/Textbook Chapter.template.md`.
+- The book page and its chapter pages share a folder of their own, named after the book, with the book page as its folder note ([[Wiki Pages#Where source pages go]]).
 - One concept page per idea a chapter defines or proves: a definition, theorem, construction or technique, usually 4–10 per chapter. Names are singular and in title case (`Finite Automaton`, not `Finite automata`). Abbreviations go in `aliases` (DFA). Never fold several concepts into one page through aliases.
 - An idea that comes back in later chapters keeps its one page, and later chapters extend it.
 
