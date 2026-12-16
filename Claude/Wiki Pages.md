@@ -29,12 +29,17 @@ Part of [[CLAUDE]]. Read it before writing or editing a wiki page (source summar
 
 Concept, synthesis and analysis pages have two layers, split by the page's only `---`.
 
-| Layer                       | Holds                                                                                                                                                                            |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Layer                       | Holds                                                                                                                                                                              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Visual** (top)            | The one-sentence callout (an analysis: its Answer), then the page's content in whatever visual form fits it best: diagrams, drawings, tables, math, charts. Any form you can make. |
-| **Prose** (below the `---`) | The explanation in full sentences, with the depth a visual leaves out: the reasoning, the caveats, who argues what. `[!question]` callouts for disagreements go here.             |
+| **Prose** (below the `---`) | The explanation in full sentences, with the depth a visual leaves out: the reasoning, the caveats, who argues what. `[!question]` callouts for disagreements go here.              |
 
 - The visual layer is an addition, never a replacement: the prose stays complete on its own. The visual layer shows what the sources say. It may redraw or rearrange a cited result, but adds no claim of its own. In an analysis, it may show the analysis's own reasoning, marked as the prose marks it.
+- **A paragraph that explains opens with a sentence that reads alone as its summary.** That sentence is in bold or set as a heading, so a skimming reader catches it: "**FOC controls the torque part and the field part of the current separately.**", not "**Goal.**" The body continues from it without repeating it.
+  - As a heading it is level 4 or lower (`####`), written in full with its period.
+  - The sentence sums up what the paragraph cites, so the footnotes stay in the body.
+  - It holds on every kind of wiki page. Lists, tables and short facts stay as they are.
+  - An existing page changes over the next time its prose is edited. Redrawing only its visual layer leaves the prose as it is ([[Visual Layers]]).
 - An analysis keeps its sections (Inputs, What the inputs say, What follows…) below the rule.
 - Use no other `---` in the body, so the Slides plugin shows the page as two pages.
 - A possible error noticed while editing a page (a slip, a sum that doesn't add up, a claim without a source) goes in a `> [!question] Claude's note: …` callout right after the block where it occurs. The text it questions stays as it is.
