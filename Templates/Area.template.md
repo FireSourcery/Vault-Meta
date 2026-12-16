@@ -2,10 +2,10 @@
 type: area
 fileClass: Area.class
 status: active
-tier: 1
 parent:
 description:
 cover:
+icon:
 domain: []
 tags:
   - area
@@ -14,7 +14,6 @@ created: "{{date:YYYY-MM-DD}}"
 ---
 
 ## Links
-%% Shortcuts to what you open most. A dashboard can show this section with ![[<Area>#Links]]. %%
 - 
 
 ## Sub-areas
@@ -29,4 +28,3 @@ created: "{{date:YYYY-MM-DD}}"
 ## Notes
 
 ## Log
-%% Claude may append dated entries here. It won't rewrite the sections above. %%

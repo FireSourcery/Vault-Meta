@@ -33,6 +33,31 @@ views:
       - status
       - reviewed
   - type: table
+    name: Issues
+    filters:
+      and:
+        - type == "issue"
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - description
+      - repo
+  - type: table
+    name: Projects
+    filters:
+      and:
+        - type == "project"
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - description
+      - repo
+      - due
+  - type: table
     name: Decisions
     filters:
       and:

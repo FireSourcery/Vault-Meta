@@ -1,9 +1,12 @@
 filters:
   and:
     - file.ext == "md"
-    - list(domain).contains(this)
     - not:
         - file.basename.endsWith(".template")
+    - or:
+        - list(domain).contains(this)
+        - not:
+            - list(this.domain_tags).filter(file.hasTag(value)).isEmpty()
 formulas:
   days_since_update: (now() - file.mtime).days
 properties:

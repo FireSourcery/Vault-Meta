@@ -10,6 +10,8 @@ created_by: claude
 
 A note names its domains in its `domain` property, as links to their hubs: `domain: ["[[Motor.domain]]", "[[Coding.domain]]"]`. Each hub, `<Domain>.domain.md`, lists the notes that name it through views of [[Domain Lens.base]].
 
+On trial, a hub can also hold a set of tags in `domain_tags`, such as `domain_tags: [motor-control]`: a note carrying any of them joins the domain without a link, and the hub's views list it too. The trial's rule is in Meta's `CLAUDE.md`, under Domains.
+
 | Compared with         | Shared                                                         | Different                                                                                                                                     |
 | --------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Categories**[^ango] | A note links its hub, and the hub lists the notes that link it | A category can stand for a type of thing (books, people). Here a type of object note is a class, in `Meta/Classes/`; a domain is only a topic |

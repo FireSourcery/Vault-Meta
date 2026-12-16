@@ -31,18 +31,20 @@ Object types now: Account, Agent Context, Area, Doc, Entity, Idea, Issue, Meetin
 - Frontmatter: first the vault's properties (`type: class`, `tags: [class]`, `created_by`), then the Fileclass keys:
   - `icon`: a Lucide icon name.
   - `version: "2.0"`
-  - `baseFile`: the type's Base, `Meta/Bases/<Name>.base`.
+  - `baseFile`: the type's Base as a plain path, `Meta/Bases/<Name>.base`. Fileclass reads it with `getFileByPath`, so a link here breaks its Base features.
+  - `base` and `template`: links to the type's Base and template, `"[[Meta/Bases/<Name>.base]]"` and `"[[Meta/Templates/<Name>.template.md]]"`, so the class's Properties panel opens them. Fileclass reads neither.
   - `extends` and `excludes`, for a class that inherits another's fields ([[Idea.class]] extends [[Project.class]]).
   - `newNotes`: the folder new notes go to, and their template.
   - `fieldsOrder`: the field names, in order.
   - `fields`: each field has a `name`, an `id` (6 letters or digits, unique within the class), a `type`, `options` and `path: ""`.
-- Body, as `Meta/Classes/Class.template.md` lays it out: a line or two for me, saying what the class covers and linking its template; `## Fields`, only for what a field holds when its name doesn't say, never its type or options; then the Base under `## Every <name>`, so the class note is also the type's index page. Fileclass ignores the body.
+- Body, as `Meta/Classes/Class.template.md` lays it out: a line or two for me, saying what the class covers and linking its template; `## Fields`, only for what a field holds when its name doesn't say, never its type or options; `## Sections`, the `##` headings its notes have and what each holds; `## Formulas`, what each formula gives in the type's Base and in the lenses and other Bases that list its notes, never the expression, which the Base holds; then the Base under `## Every <name>`, so the class note is also the type's index page. Fileclass ignores the body.
 - The frontmatter is the schema's only copy. Keep comments out of it: Fileclass rewrites it when a field is edited, and comments are lost. Why: [[Meta/Docs/Object Notes/Object Notes]].
 
 ## Bases
 - An object type's Base is `Meta/Bases/<Name>.base`, named like its class in the singular.
 - It finds the type's notes by `type` (or `fileClass`), and leaves templates out by name: `not: file.basename.endsWith(".template")`. Never by folder.
 - Its columns follow the class's `fieldsOrder`, and further views can group or filter by any field.
+- When a Base's formulas change, update the `## Formulas` section of every class whose notes it lists, in the same pass.
 
 ## Binding
 - A note binds to its class with `fileClass: <Name>.class`, as plain text. Fileclass doesn't read a link there, so `fileClass: "[[Person.class]]"` wouldn't bind. `type` still says what the note is, but it doesn't bind the note.
@@ -76,7 +78,18 @@ A template's level 1 heading decides whether its notes have one, and each templa
 | Carrying a `title` property | None. The property is the title. | |
 | Pieces in `Content/Publish/` | Kept, as the published piece has it | |
 
+## Sections
+> [!trial] Since 2026-12-15 #trial
+> - **Every note of an object type has the same `##` headings**: those its class's `## Sections` table lists, in that order, and no others. A section with nothing in it yet stays, empty. `###` and deeper headings are free.
+> - **The class's Sections table is the one place that specifies what each section holds.** The template carries the headings and what a note needs to work, such as an embed, an empty `- [ ]` or a callout, and no specification, so none is copied into every note.
+> - **Hints for the writer may stay in the template**, as a `%%` block comment, which can hold a list and shows only while editing. Obsidian indexes links inside comments, so a template's comment names notes without `[[ ]]`, or every new note would link to them.
+> - **A class that `extends` another has its parent's sections**, unless its own Sections table lists some; then its list replaces the parent's whole, as [[Idea.class]]'s replaces [[Project.class]]'s.
+> - **Outside the trial:** template files themselves (`*.template.md`, Templater wizards included); articles, whose template starts with `# {{title}}`, such as docs and agent context; and wiki pages, which [[Wiki Pages]] lays out.
+> - Notes written before the trial keep their headings until I ask to align them.
+
 > [!question] Open
 > - **One property for the type.** `type`, the template and `fileClass` all name a note's kind. Unify them into a single property once Fileclass can bind through it.
+> - **Subtypes for sections.** A kind of page that needs sections of its own, such as X bookmark source pages, could take a subtype, `type: source/x`, with a class of its own. Bases that filter `type == "source"` would then need `type.startsWith("source")`.
 > - Type suffixes on ordinary notes, such as `Jane Doe.person.md`. They would help keep file names unique.
-> - Fileclass's "classes folder" setting still names `Classes/`; it has to name `Meta/Classes/`. Check that it keeps the vault's properties in a class note, and give `domain` a source of links, such as a Base view of the domain hubs.
+> - `base` and `template` repeat `baseFile` and `newNotes`' `template` path as links, until Fileclass reads links there.
+> - Fileclass now reads `Meta/Classes/` and writes generated Bases to `Meta/Bases/`. Check that it keeps the vault's properties in a class note, and give `domain` a source of links, such as a Base view of the domain hubs.

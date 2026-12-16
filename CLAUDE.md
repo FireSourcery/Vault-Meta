@@ -47,6 +47,11 @@ The rules that every vault built on Meta shares. Each vault's own guide adds wha
 - A wiki page lives in the domain folder of its first domain, if that domain has one.  
 - Domain hubs are named `<Domain>.domain.md` and linked as `[[Motor.domain]]`. A domain folder keeps the plain name (`Motor/`).
 
+> [!trial] Since 2026-12-15 #trial
+> - A hub may hold a set of tags in `domain_tags`, written without `#`: `domain_tags: [motor-control]`. A note that carries any of them belongs to the domain as if it linked the hub, and the hub's views list it.
+> - Still give `domain` links to the notes you create: the first domain decides where a wiki page lives, and tags have no order.
+> - Propose a tag for a hub's set instead of adding it, since it pulls in every note that carries it.
+
 ## Paths
 - The vault's absolute path is written only in its `.claude/settings.json`, or in `.claude/settings.local.json` for a module vault and a vault started from MetaVault, whose `settings.json` is shared (`VAULT_ROOT_DIR`). Scripts take it from an argument, the vault the current folder is in, `$VAULT_ROOT_DIR`, or their own location. Notes link with wikilinks or note-relative links, never `file:///` paths.
 - A module never names its own folder, because a clone can sit at any path under any name (`Coding/` cloned as `Coding1/`). Its links are name links. Its Bases find notes by property (`type`, `domain`), or by a path relative to the note that shows them, `file.inFolder(this.file.folder)`, and are shown from a note in the folder they list. How to write filters and views: [[Base Filters and Views]].
@@ -74,10 +79,10 @@ A module's `Inbox/` holds informal quick captures, unsorted. What's left there c
 ## Read when the task comes up
 These files in `Meta/Claude/` are part of this guide. Before the task one covers, read it and follow it as you follow this file.
 
-| Task                                                                                  | Read                                                                              |
-| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Task                                                                                  | Read                                                                                   |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | Writing or editing a wiki page (source summary, entity, concept, synthesis, analysis) | [[Wiki Pages]] (`Meta/Claude/Wiki Pages.md`)                                           |
-| Drawing or redrawing a wiki page's visual layer or cover                              | [[Visual Layers]] (`Meta/Claude/Visual Layers.md`), after [[Wiki Pages]]              |
+| Drawing or redrawing a wiki page's visual layer or cover                              | [[Visual Layers]] (`Meta/Claude/Visual Layers.md`), after [[Wiki Pages]]               |
 | Filing into a domain folder, proposing a domain, or a new domain folder appears       | [[Domain Folders]] (`Meta/Claude/Domain Folders.md`)                                   |
 | Ingesting a textbook or long technical source (math, computer science, engineering)   | [[Textbooks and Technical Sources]] (`Meta/Claude/Textbooks and Technical Sources.md`) |
 | Writing a reusable script or downloading files for a vault task                       | [[Scripts and Downloads]] (`Meta/Claude/Scripts and Downloads.md`)                     |

@@ -2,17 +2,17 @@
 type: class
 tags:
   - class
-created_by: claude
 icon: layout-dashboard
 version: "2.0"
 baseFile: Meta/Bases/Area.base
+base: "[[Meta/Bases/Area.base]]"
+template: "[[Meta/Templates/Area.template.md]]"
 newNotes:
   - name: Area
     folder: Areas
     template: Meta/Templates/Area.template.md
 fieldsOrder:
   - status
-  - tier
   - parent
   - description
   - cover
@@ -27,13 +27,6 @@ fields:
         "1": active
         "2": dormant
         "3": archived
-    path: ""
-  - name: tier
-    id: a9t3r5
-    type: Number
-    options:
-      min: 1
-      step: 1
     path: ""
   - name: parent
     id: a4p7r2
@@ -63,21 +56,40 @@ fields:
 
 The fields of an area: the front page of a folder, for something ongoing that has no end. An area always has a folder, and its note is that folder's folder note, `<Folder>/<Folder>.md`, wherever the folder sits: `Module/Module.md`, or `Areas/House/House.md` for an area with no other home. A [[Project.class|project]] has an end and may have a folder; a project names its area in `area`. Its template is [[Area.template|Area]].
 
-Each area note shows, through [[Area Lens.base]]:
-- **Sub-areas**: the areas whose `parent` names it, wherever their folders sit. Each names only its parent, so the areas form a tree.
-- **Inside**: the area and dashboard notes anywhere below its folder, as cards grouped by the subfolder they're in, so one click reaches a front page however deep it is. A sub-area already shown above is left out.
-- **Projects**: the projects below its folder, and those elsewhere whose `area` names it.
-
 A folder shows on the cards only once it has a front page: an area note, a project coversheet or a module's Dashboard. Two folders with the same name can't both have an area note, because file names are unique.
 
 ## Fields
 | Field | Holds |
 |---|---|
 | `status` | `active`; `dormant` for an area I'm not tending now; `archived` hides it from the Cards view |
-| `tier` | How high the area sits: `1` for a top-level area, shown on [[Home]]; `2` for an area inside a tier-1 area's folder, and so on. [[Areas]] groups by it |
-| `parent` | The area this one sits under; empty for a top-level area. Its `tier` is one more than its parent's |
+| `parent` | The area this one sits under, wherever its folder is; empty for a top-level area |
 | `description` | One line, shown on the area's card |
 | `cover` | A picture for the area's card |
+
+## Sections
+The `##` headings every note of this type has, in this order, and what each holds. What they hold is specified here; the template carries the headings and, at most, hints in comments.
+
+| Section | Holds |
+|---|---|
+| `## Links` | Shortcuts to what I open most. A dashboard can show this section alone with `![[<Area>#Links]]` |
+| `## Sub-areas` | [[Area Lens.base]]'s Sub-areas view: the areas whose `parent` names this one, wherever their folders sit. Each names only its parent, so the areas form a tree |
+| `## Inside` | Its Inside view: the area and dashboard notes anywhere below the folder, as cards grouped by the subfolder they're in, so one click reaches a front page however deep it is. A sub-area already shown above is left out |
+| `## Projects` | Its Projects view: the projects below the folder, and those elsewhere whose `area` names this one |
+| `## Notes` | Anything else about the area |
+| `## Log` | Dated entries. Claude may append here, and never rewrites the sections above |
+
+## Formulas
+What the type's Base and the lenses that list it compute. Each expression lives in its Base; this says what it gives.
+
+| Formula | Base | Gives |
+|---|---|---|
+| `tier` | [[Meta/Bases/Area.base\|Area]] | How deep the area sits: one more than the number of area notes in the folders above it. `KellyControls/KellyControls.md` is tier 1, and an area note in `KellyControls/Dev Team/` would be tier 2; `Areas/` is a plain folder, so its areas are tier 1. Groups **Cards**, filters **Top** to tier 1 (shown on [[Home]]), sorts **Table** and **Tree**. It follows the folders only: `parent` doesn't change it |
+| `group` | [[Meta/Bases/Area Lens.base\|Area Lens]] | The first subfolder below the area note's folder, or `Here` for notes beside it. Groups **Inside** |
+
+### Expressions, read from the Bases
+```dataviewjs
+await dv.view("Meta/Classes/scripts/formula-expressions")
+```
 
 ## Every area
 ![[Area.base]]

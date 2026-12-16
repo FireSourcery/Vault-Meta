@@ -18,6 +18,24 @@ The Dev Team module: its meetings, decisions and wiki, listed from each page's `
 ## Recently added
 ![[Dev Team Wiki.base#Recently added]]
 
+## Issues
+Bugs being fixed, one page each in `wiki/issues/`, grouped by status. The board shows them by status too.
+![[Dev Team Wiki.base#Issues]]
+
+## Projects
+Projects and backlogs in `wiki/projects/`.
+![[Dev Team Wiki.base#Projects]]
+
+## Open actions
+> [!info] The work on each issue and project
+> Each action is a task under an Issue note's **Tasks** or a Project note's **Next actions**, with a link to where it came from. **Pick one up:** add your name to its line, and a comment in the issue's `## Thread`. **Done:** tick the task; what it settled is written into the wiki, citing where it came from.
+
+```tasks
+not done
+filter by function task.file.folder.includes(query.file.folder + 'wiki/')
+group by filename
+```
+
 ## Meetings
 ![[Dev Team Wiki.base#Meetings]]
 

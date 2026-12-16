@@ -13,12 +13,9 @@ created: "{{date:YYYY-MM-DD}}"
 ---
 
 ## Context
-How we know each other, and what we have in common.
 
 ## Contact
-%% Contact details stay in this note. They are never compiled into the wiki. %%
 
 ## Notes
 
 ## Log
-%% Claude may append dated entries here. It won't rewrite the sections above. %%

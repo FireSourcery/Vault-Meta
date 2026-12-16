@@ -136,6 +136,26 @@ The fields are the page schema that ASSMedia's Instagram and X pages already sha
 | `online` | `true` while the original is still up. |
 | `thumbnail` | The thumbnail's location, for Gallery cards. |
 
+## Sections
+Its notes are wiki source pages, outside the sections trial; [[Wiki Pages]] lays them out.
+
+## Formulas
+What the type's Base and the lenses that list it compute. Each expression lives in its Base; this says what it gives.
+
+The Bases of its kinds of media:
+
+| Formula | Base | Gives |
+|---|---|---|
+| `vid` | [[Meta/Bases/YouTube.base\|YouTube]] | The 11-character video id: `video_id`, else the id read out of `source` |
+| `thumbnail` | [[Meta/Bases/YouTube.base\|YouTube]] | `image_local`, else YouTube's own thumbnail for `vid` |
+
+[[Meta/Bases/Instagram Saves.base|Instagram Saves]] and [[Meta/Bases/X Bookmarks.base|X Bookmarks]] compute none.
+
+### Expressions, read from the Bases
+```dataviewjs
+await dv.view("Meta/Classes/scripts/formula-expressions")
+```
+
 > [!question] Open
 > - Media local and ref, from [[Vault Media]]: whether a media object also records where its local copy lives (`V:\Media\…`), beside `source_url` and `thumbnail`.
 > - YouTube clip pages use the Web Clipper's names (`title`, `source` as the URL, `author`), so a YouTube child class needs them mapped first.

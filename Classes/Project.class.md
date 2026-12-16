@@ -6,6 +6,8 @@ created_by: claude
 icon: folder-kanban
 version: "2.0"
 baseFile: Meta/Bases/Project.base
+base: "[[Meta/Bases/Project.base]]"
+template: "[[Meta/Templates/Project.template.md]]"
 newNotes:
   - name: Project
     folder: Projects
@@ -67,6 +69,34 @@ The fields of a project: an effort with a goal and an end. Its template is [[Pro
   - A project with a folder of its own: inside that folder, named after the project, such as `Acme/Acme Website/Acme Website.md`.
 - The Pipeline view of the Base below shows every coversheet by status, in any folder.
 - `area` links the [[Area.class|area]] the project belongs to, chosen from [[Area.base]]. The project then shows on that area's page even when it sits in another folder.
+
+## Sections
+The `##` headings every note of this type has, in this order, and what each holds. What they hold is specified here; the template carries the headings and, at most, hints in comments.
+
+| Section | Holds |
+|---|---|
+| `## Goal` | What "done" looks like |
+| `## Why it matters` | Why the project is worth its time |
+| `## Next actions` | The next steps, as a checklist. Open items show on [[Todo/Todo]] |
+| `## Notes` | Working notes |
+| `## Links` | The project's work: repositories, folders, notes |
+| `## Log` | Dated entries. Claude may append here, and never rewrites the sections above |
+
+## Formulas
+What the type's Base and the lenses that list it compute. Each expression lives in its Base; this says what it gives.
+
+| Formula | Base | Gives |
+|---|---|---|
+| `status_icon` | [[Meta/Bases/Project.base\|Project]] | An icon for `status`: 💡 idea, ⚪ planning, 🟢 active, ⏸️ on-hold, ✅ completed, ✖️ dropped, 📦 archived; also 🔴 blocked, 🟡 stalled, 💤 idle; ❔ anything else |
+| `days_since_update` | [[Meta/Bases/Project.base\|Project]] | Days since the `updated` date; empty without one |
+| `priority_rank` | [[Meta/Bases/Project.base\|Project]] | `priority` as a number to sort by: 1 high, 2 medium, 3 none, 4 low |
+| `effort_rank` | [[Meta/Bases/Project.base\|Project]] | An idea's `effort` as a number to sort by ([[Idea.class]]) |
+| `days_since_update` | [[Meta/Domains/Domain Lens.base\|Domain Lens]] | Days since the file last changed, in a domain hub's Projects view. Same name as the one above, different source |
+
+### Expressions, read from the Bases
+```dataviewjs
+await dv.view("Meta/Classes/scripts/formula-expressions")
+```
 
 ## Every project
 ![[Project.base]]

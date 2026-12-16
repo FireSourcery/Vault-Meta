@@ -6,6 +6,8 @@ created_by: claude
 icon: calendar-clock
 version: "2.0"
 baseFile: Meta/Bases/Meeting.base
+base: "[[Meta/Bases/Meeting.base]]"
+template: "[[Meta/Templates/Meeting.template.md]]"
 newNotes:
   - name: Meeting
     folder: Inbox
@@ -71,6 +73,25 @@ fields:
 # Meeting.class
 
 The fields of a meeting: when it is, who comes, which projects it serves, and whether its notes have been reviewed. The fields match TaskNotes' own, so TaskNotes can show meetings with tasks. Its template is [[Meeting.template|Meeting]]; [[Meeting Wizard.template|Meeting Wizard]] is the Templater version that names the note `YYYY-MM-DD Title`. New meetings start in `Inbox/`.
+
+## Fields
+| Field | Holds |
+|---|---|
+| `kind` | `One-on-One`, `Team Meeting`, `Client Meeting`, `Interview`, `Presentation`, `Workshop`, `Conference` or `Brainstorming` |
+| `reviewed` | Ticked once every follow-up is a task or a project |
+
+## Sections
+The `##` headings every note of this type has, in this order, and what each holds. What they hold is specified here; the template carries the headings and, at most, hints in comments.
+
+| Section | Holds |
+|---|---|
+| `## Notes` | What was said and decided |
+| `## Follow-ups` | A checklist, one item per follow-up, until each becomes a task or a project |
+
+## Formulas
+What the type's Base and the lenses that list it compute. Each expression lives in its Base; this says what it gives.
+
+No Base computes a formula for this type yet.
 
 ## Every meeting
 ![[Meeting.base]]

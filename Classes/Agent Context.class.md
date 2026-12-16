@@ -6,6 +6,8 @@ created_by: claude
 icon: bot
 version: "2.0"
 baseFile: Meta/Bases/Agent Context.base
+base: "[[Meta/Bases/Agent Context.base]]"
+template: "[[Meta/Templates/Agent Context.template.md]]"
 newNotes:
   - name: Agent Context
     folder: Meta/Claude
@@ -41,6 +43,14 @@ The fields of agent context: a file the agent loads and follows as part of `CLAU
 |---|---|
 | `description` | When to read it: the task in its row of `CLAUDE.md`'s table. |
 | `updated` | The date of the last revision. |
+
+## Sections
+An article, outside the sections trial: its headings follow its task.
+
+## Formulas
+What the type's Base and the lenses that list it compute. Each expression lives in its Base; this says what it gives.
+
+No Base computes a formula for this type yet.
 
 ## Every agent context
 ![[Agent Context.base]]

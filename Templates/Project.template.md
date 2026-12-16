@@ -13,7 +13,6 @@ fileClass: Project.class
 ---
 
 ## Goal
-What does "done" look like?
 
 ## Why it matters
 
@@ -24,4 +23,3 @@ What does "done" look like?
 
 ## Links
 ## Log
-%% Claude may append dated entries here. It won't rewrite the sections above. %%

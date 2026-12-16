@@ -6,6 +6,8 @@ created_by: claude
 icon: user
 version: "2.0"
 baseFile: Meta/Bases/Person.base
+base: "[[Meta/Bases/Person.base]]"
+template: "[[Meta/Templates/Person.template.md]]"
 newNotes:
   - name: Person
     folder: People
@@ -41,6 +43,28 @@ fields:
 # Person.class
 
 The fields of a person. Its template is [[Person.template|Person]].
+
+## Sections
+The `##` headings every note of this type has, in this order, and what each holds. What they hold is specified here; the template carries the headings and, at most, hints in comments.
+
+| Section | Holds |
+|---|---|
+| `## Context` | How we know each other, and what we have in common |
+| `## Contact` | Contact details. They stay in this note and are never compiled into the wiki |
+| `## Notes` | Anything else |
+| `## Log` | Dated entries. Claude may append here, and never rewrites the sections above |
+
+## Formulas
+What the type's Base and the lenses that list it compute. Each expression lives in its Base; this says what it gives.
+
+| Formula | Base | Gives |
+|---|---|---|
+| `days_since_update` | [[Meta/Bases/Person.base\|Person]] | Days since the `updated` date; empty without one |
+
+### Expressions, read from the Bases
+```dataviewjs
+await dv.view("Meta/Classes/scripts/formula-expressions")
+```
 
 ## Every person
 ![[Person.base]]

@@ -6,60 +6,53 @@ tags:
 created_by: claude
 ---
 
-> [!info] One card per piece of work
-> **Cards:** notes in this module with a `stage`, kept in `wiki/tasks/`, from `Meta/Templates/Task Card.template.md`, each with its `owner` and `from`, a link to where it came from. **Move:** drag a card to another column, which sets its `stage`.
+> [!info] Board: one card per issue or project
+> **Cards:** every issue and project under `wiki/`, in the column of its `status`. Its work is the tasks under an Issue note's **Tasks**, or a Project note's **Next actions**; the Dev Team Dashboard lists the open ones. **Move a card:** drag it to another column, which sets its `status`. An Issue note starts at `open` and closes as `completed`, `not-planned` or `duplicate`.
 
 ```base
 filters:
   and:
-    - file.inFolder(this.file.folder)
-    - file.path != this.file.path
+    - file.inFolder(this.file.folder + "/wiki")
     - file.ext == "md"
-    - file.hasProperty("stage")
+    - type == "project" || type == "issue"
     - not:
         - file.basename.endsWith(".template")
 properties:
-  note.stage:
-    displayName: Stage
-  note.owner:
-    displayName: Owner
-  note.from:
-    displayName: From
-  file.basename:
-    displayName: Card
+  note.status:
+    displayName: Status
+  note.description:
+    displayName: Description
+  note.repo:
+    displayName: Repo
 views:
   - type: kanban
-    name: Board
+    name: By status
     groupBy:
-      property: stage
+      property: status
       direction: ASC
     groupOrder:
-      - Backlog
-      - To Do
-      - In Progress
-      - Waiting
-      - Done
+      - open
+      - planning
+      - active
+      - on-hold
+      - completed
+      - not-planned
+      - duplicate
     order:
-      - file.basename
-      - owner
-      - from
-  - type: kanban
-    name: By owner
-    groupBy:
-      property: owner
-      direction: ASC
-    order:
-      - file.basename
-      - stage
+      - file.name
+      - type
+      - description
   - type: table
     name: Table
-    groupBy:
-      property: stage
-      direction: ASC
     order:
-      - file.basename
-      - stage
-      - owner
-      - from
+      - file.name
+      - type
+      - status
+      - description
+      - repo
+      - due
       - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
 ```

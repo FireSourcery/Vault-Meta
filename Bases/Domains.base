@@ -9,6 +9,8 @@ formulas:
 properties:
   note.aliases:
     displayName: Aliases
+  note.domain_tags:
+    displayName: Domain tags
   formula.linked_notes:
     displayName: Linked notes
   formula.days_since_update:
@@ -19,6 +21,7 @@ views:
     order:
       - file.name
       - aliases
+      - domain_tags
       - formula.linked_notes
       - formula.days_since_update
     sort:

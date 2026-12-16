@@ -3,6 +3,7 @@ type: domain
 aliases: []
 tags:
   - domain
+domain_tags: []
 created_by: claude
 ---
 

@@ -5,6 +5,8 @@ filters:
     - not:
         - file.basename.endsWith(".template")
         - file.inFolder(".trash")
+formulas:
+  tier: file.folder.split("/").slice(0, file.folder.split("/").length - 1).map(file(file.folder.split("/").slice(0, index + 1).join("/") + "/" + value + ".md")).filter(if(value, value.properties.type == "area", false)).length + 1
 properties:
   file.name:
     displayName: Area
@@ -12,7 +14,7 @@ properties:
     displayName: Folder
   note.status:
     displayName: Status
-  note.tier:
+  formula.tier:
     displayName: Tier
   note.parent:
     displayName: Parent
@@ -27,48 +29,47 @@ views:
       and:
         - status != "archived"
     groupBy:
-      property: tier
+      property: formula.tier
       direction: ASC
     order:
       - file.name
       - description
-      - status
-    image: note.cover
-    imageFit: cover
-    imageAspectRatio: 0.6
-    cardSize: 220
     sort:
       - property: file.folder
         direction: ASC
+    image: note.cover
+    imageFit: contain
+    imageAspectRatio: 0.6
+    cardSize: 220
   - type: cards
     name: Top
     filters:
       and:
         - status != "archived"
-        - tier == 1
+        - formula.tier == 1
     order:
       - file.name
       - description
       - status
+    sort:
+      - property: file.name
+        direction: ASC
     image: note.cover
     imageFit: cover
     imageAspectRatio: 0.6
     cardSize: 220
-    sort:
-      - property: file.name
-        direction: ASC
   - type: table
     name: Table
     order:
       - file.name
-      - tier
+      - formula.tier
       - parent
       - status
       - description
       - domain
       - file.folder
     sort:
-      - property: tier
+      - property: formula.tier
         direction: ASC
       - property: file.folder
         direction: ASC
@@ -82,12 +83,12 @@ views:
       direction: ASC
     order:
       - file.name
-      - tier
+      - formula.tier
       - status
       - description
       - file.folder
     sort:
-      - property: tier
+      - property: formula.tier
         direction: ASC
       - property: file.name
         direction: ASC

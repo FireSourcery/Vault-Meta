@@ -2,7 +2,7 @@
 type: agent-context
 fileClass: Agent Context.class
 created: 2026-11-21
-updated: 2026-12-09
+updated: 2026-12-15
 domain:
   - "[[AI.domain]]"
 description: "Filing into a domain folder, proposing a domain, or a new domain folder appears"
@@ -16,7 +16,7 @@ Part of [[CLAUDE]]. Read it before filing a source or wiki page whose domain has
 
 ## Domains and hubs
 - A domain is a broad subject or part of my life: Motor, Coding, Health. Domains are a property first, because many notes belong to more than one. A few large domains also get a module of their own.
-- Each domain has one hub note, named `<Domain>.domain.md` (`type: domain`, from `Meta/Templates/Domain.template.md`). A hub can sit in any folder, since notes reach it by link; the default hubs are in `Meta/Domains/`. It embeds views of `Meta/Domains/Domain Lens.base`, which list every note that names it. `Meta/Domains/Domains.md` lists every hub, wherever it is, through `Meta/Bases/Domains.base`.
+- Each domain has one hub note, named `<Domain>.domain.md` (`type: domain`, from `Meta/Templates/Domain.template.md`). A hub can sit in any folder, since notes reach it by link; the default hubs are in `Meta/Domains/`. It embeds views of `Meta/Domains/Domain Lens.base`, which list every note that names it, and, on trial, every note that carries one of its `domain_tags` (CLAUDE.md, Domains). `Meta/Domains/Domains.md` lists every hub, wherever it is, through `Meta/Bases/Domains.base`.
 
 ## A domain's module
 - A domain's folder is a **module**: a folder with a git repository of its own, which the vault's repository records as a submodule or ignores, so it can be cloned onto another machine, shared with a team, or mapped into a project, at any path ([[Modular Vault]]). A domain has a module when the vault's own guide lists one for it.

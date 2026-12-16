@@ -1,14 +1,16 @@
 .
+├── Inbox/
 ├── raw/
 │   ├── Transcripts/
 │   ├── Threads/
 │   ├── Tickets/
 │   └── Specs/
 └── wiki/
-    ├── tasks/
     ├── meetings/
-    ├── sources/
     ├── decisions/
+    ├── issues/
+    ├── projects/
+    ├── sources/
     ├── entities/
     ├── concepts/
     ├── synthesis/
