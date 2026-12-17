@@ -83,7 +83,7 @@ The `##` headings every note of this type has, in this order, and what each hold
 | `## Log` | Dated entries. Claude may append here, and never rewrites the sections above |
 
 ## Formulas
-What the type's Base and the lenses that list it compute. Each expression lives in its Base; this says what it gives.
+What the type's Base and the trackers and lenses that list it compute. Each expression lives in its Base; this says what it gives.
 
 | Formula | Base | Gives |
 |---|---|---|
@@ -91,7 +91,7 @@ What the type's Base and the lenses that list it compute. Each expression lives 
 | `days_since_update` | [[Meta/Bases/Project.base\|Project]] | Days since the `updated` date; empty without one |
 | `priority_rank` | [[Meta/Bases/Project.base\|Project]] | `priority` as a number to sort by: 1 high, 2 medium, 3 none, 4 low |
 | `effort_rank` | [[Meta/Bases/Project.base\|Project]] | An idea's `effort` as a number to sort by ([[Idea.class]]) |
-| `days_since_update` | [[Meta/Domains/Domain Lens.base\|Domain Lens]] | Days since the file last changed, in a domain hub's Projects view. Same name as the one above, different source |
+| `days_since_update` | [[Domain.tracker.base\|Domain.tracker]] | Days since the file last changed, in a domain hub's Projects view. Same name as the one above, different source |
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs

@@ -63,7 +63,7 @@ The `##` headings every note of this type has, in this order, and what each hold
 | `## Sources` | Where it is published: author, title, year, and a link where there is one |
 
 ## Formulas
-What the type's Base and the lenses that list it compute. Each expression lives in its Base; this says what it gives.
+What the type's Base and the trackers and lenses that list it compute. Each expression lives in its Base; this says what it gives.
 
 No Base computes a formula for this type yet.
 

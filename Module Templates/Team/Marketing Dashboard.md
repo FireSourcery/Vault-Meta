@@ -15,20 +15,5 @@ The Marketing module's wiki in its `wiki/` folder, listed from each page's `desc
 - Guide: this module's `CLAUDE.md`
 - Brand assets: the team's Branding module
 
-## Products
-![[Meta/Module Templates/Team/Marketing Wiki.base#Products]]
-
-## Customers, distributors and competitors
-![[Meta/Module Templates/Team/Marketing Wiki.base#Customers, distributors and competitors]]
-
-## Spreadsheets and documents
-![[Meta/Module Templates/Team/Marketing Wiki.base#Spreadsheets and documents]]
-
-## Positioning and messaging
-![[Meta/Module Templates/Team/Marketing Wiki.base#Positioning and messaging]]
-
-## Overviews and analyses
-![[Meta/Module Templates/Team/Marketing Wiki.base#Overviews and analyses]]
-
-## Recently added
-![[Meta/Module Templates/Team/Marketing Wiki.base#Recently added]]
+## Pages
+![[Meta/Module Templates/Team/Marketing Wiki.base]]

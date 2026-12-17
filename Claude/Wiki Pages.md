@@ -36,7 +36,7 @@ Each part is one feature's contribution to the page, as [[Documents#Content Firs
 | **Visual** (top)                     | The one-sentence callout (an analysis: its Answer), then the page's content, each idea in the simplest form that holds its shape: a table, list, diagram, drawing, math or chart. |
 | **Prose** (below the first `---`)    | The explanation in full sentences, with the depth a visual leaves out: the reasoning, the caveats, who argues what. `[!question]` callouts for disagreements go here.             |
 | **Trailer** (after the prose)        | The links that need a reason or a rule: `## Connections`, then `## Sources`.                                                                                                      |
-| **Links** (the last part)            | `## Links`, embedding `![[Backlinks Lens.base]]`: every note that links the page, sorted by type, so a relation such as authorship shows without being written down.              |
+| **Links** (the last part)            | `## Links`, embedding `![[Backlinks.tracker.base]]`: every note that links the page, sorted by type, so a relation such as authorship shows without being written down.              |
 
 - The visual layer is an addition, never a replacement: the prose stays complete on its own. The visual layer shows what the sources say. It may redraw or rearrange a cited result, but adds no claim of its own. In an analysis, it may show the analysis's own reasoning, marked as the prose marks it.
 - **Which form each idea takes, and the summary sentence that opens a paragraph that explains, follow [[Documents#Formatting Carries Meaning]].** On a wiki page, the summary sentence:

@@ -39,5 +39,5 @@ created: "{{date:YYYY-MM-DD}}"
 
 ## Links
 %% Every note that links here, sorted by type, so a relation such as authorship shows. A link that needs a reason goes under Connections instead. %%
-![[Backlinks Lens.base]]
+![[Backlinks.tracker.base]]
 

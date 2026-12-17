@@ -24,7 +24,7 @@ views:
       - tags
     sort:
       - property: type
-        direction: ASC
+        direction: DESC
     columnSize:
       note.description: 457
   - type: cards

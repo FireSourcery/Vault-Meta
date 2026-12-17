@@ -15,24 +15,8 @@ This module's wiki, listed by [[Subject Wiki.base]] from each page's `descriptio
 - Guide: `CLAUDE.md`, in the module's folder
 - Overview: none yet
 
-## Recently added
-![[Subject Wiki.base#Recently added]]
+## Pages
+- **Practice:** The owner's own sessions, builds and assignments, newest first.
+- **Overview and analyses:** Analyses are Claude's derived work (comparisons, study sheets, what to practise next): useful context, but never cited as evidence by concept pages.
 
-## Practice
-*The owner's own sessions, builds and assignments, newest first.*
-
-![[Subject Wiki.base#Practice]]
-
-## Lessons and readings
-![[Subject Wiki.base#Lessons and readings]]
-
-## Techniques and skills
-![[Subject Wiki.base#Techniques and skills]]
-
-## Teachers, gear and materials
-![[Subject Wiki.base#Teachers, gear and materials]]
-
-## Overview and analyses
-*Analyses are Claude's derived work (comparisons, study sheets, what to practise next): useful context, but never cited as evidence by concept pages.*
-
-![[Subject Wiki.base#Overview and analyses]]
+![[Subject Wiki.base]]

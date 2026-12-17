@@ -11,23 +11,5 @@ created_by: claude
 > [!abstract] Scope
 > Starting and running a business.
 
-## Projects
-![[Domain Lens.base#Projects]]
-
-## Entities
-![[Domain Lens.base#Entities]]
-
-## Concepts
-![[Domain Lens.base#Concepts]]
-
-## Synthesis and analyses
-![[Domain Lens.base#Synthesis and analyses]]
-
-## Sources
-![[Domain Lens.base#Sources]]
-
-## Clippings
-![[Domain Lens.base#Clippings]]
-
-## Resources
-![[Domain Lens.base#Resources]]
+## Notes
+![[Domain.tracker.base]]

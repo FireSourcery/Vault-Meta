@@ -15,16 +15,11 @@ The Dev Team module: its meetings, decisions and wiki, listed from each page's `
 - Guide: this module's `CLAUDE.md`
 - Board: [[Dev Team Board]]
 
-## Recently added
-![[Dev Team Wiki.base#Recently added]]
+## Pages
+- **Issues:** Bugs being fixed, one page each in `wiki/issues/`, grouped by status. The board shows them by status too.
+- **Projects:** Projects and backlogs in `wiki/projects/`.
 
-## Issues
-Bugs being fixed, one page each in `wiki/issues/`, grouped by status. The board shows them by status too.
-![[Dev Team Wiki.base#Issues]]
-
-## Projects
-Projects and backlogs in `wiki/projects/`.
-![[Dev Team Wiki.base#Projects]]
+![[Dev Team Wiki.base]]
 
 ## Open actions
 > [!info] The work on each issue and project
@@ -35,21 +30,3 @@ not done
 filter by function task.file.folder.includes(query.file.folder + 'wiki/')
 group by filename
 ```
-
-## Meetings
-![[Dev Team Wiki.base#Meetings]]
-
-## Decisions
-![[Dev Team Wiki.base#Decisions]]
-
-## Sources
-![[Dev Team Wiki.base#Sources]]
-
-## People, parts and vendors
-![[Dev Team Wiki.base#People, parts and vendors]]
-
-## Processes and runbooks
-![[Dev Team Wiki.base#Processes and runbooks]]
-
-## Status and analyses
-![[Dev Team Wiki.base#Status and analyses]]

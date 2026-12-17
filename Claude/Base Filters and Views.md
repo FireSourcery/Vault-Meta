@@ -27,6 +27,18 @@ Part of [[CLAUDE]]. Read it before writing or editing a Base, a `.base` file or 
 - **Prefer a `.base` file to a `base` code block in a note.** The note embeds it, `![[Wiki Concepts.base#Gallery]]`, and `this` still means the note, so its filters work unchanged. A Base shown on many pages is then one file to fix, not a copy in each.
 - **Why:** a file with one job is easy to find and to change, the [[Single Responsibility Principle]] applied to Bases.
 
+## One Embed per Base
+**A page embeds each Base once, in one section, and the reader switches views from the Base's view menu.** The menu is built for that: every view is one click away, and none spreads down the page.
+
+| The page wants | Write |
+| --- | --- |
+| A Base's views | One section holding one embed: `![[Domain.tracker.base]]`, which opens on the Base's first view |
+| To open on another view | The view as the anchor, `![[Wiki Lens.base#Concepts]]`, or that view moved first in the Base |
+| A note about one view | A bullet above the embed, opening with the view's name in bold: "**Synthesis and analyses:** …" |
+| A second section | Only for what the menu can't reach: another Base, or something that isn't a Base, such as a Tasks query |
+
+- **A section per view repeats the menu.** Each heading copies a view's name, the page grows by a section per view, and a view added to the Base reaches only the pages someone edits. With one embed, a new view reaches every page at once.
+
 ## Filters
 | To list | Filter |
 | --- | --- |
@@ -37,7 +49,7 @@ Part of [[CLAUDE]]. Read it before writing or editing a Base, a `.base` file or 
 | A folder the vault's guide fixes | `file.inFolder("Clippings")` (subfolders included) |
 | The folder of the note that shows the Base | `file.inFolder(this.file.folder)` |
 | A subfolder of it | `file.inFolder(this.file.folder + "/sources")` |
-| Notes that name this note in a list property (a lens) | `list(domain).contains(this)` |
+| Notes that name this note in a list property (a tracker) | `list(domain).contains(this)` |
 | Notes that link to this note anywhere | `file.hasLink(this.file)` |
 | A tag | `file.hasTag("book")` |
 | A property left empty | `description.isEmpty()` |
@@ -48,7 +60,8 @@ Part of [[CLAUDE]]. Read it before writing or editing a Base, a `.base` file or 
 | An object type's, in `Meta/Bases/` | `type`, the same value as the type's `fileClass`; templates left out by name |
 | A wiki-wide one in `Meta/Bases/` (`Wiki …`) | A property (`type`), or the `wiki/` directory where a type is shared with other notes |
 | A module's | A property, or `this.file.folder`, never the module's own folder name |
-| A lens, embedded in many notes | `this`: the note it is embedded in |
+| A tracker, embedded in many notes | `this`: the notes that link the note it is embedded in |
+| A lens, embedded in many notes | `this.file.folder`: the folder of the note it is embedded in |
 
 ## A whole Base
 ```yaml
@@ -146,15 +159,25 @@ Each goes under `views:`.
       - file.name
 ```
 
-## A lens: one Base, many pages
+## Trackers and Lenses: One Base, Many Pages
+Both filter on `this`, the note that embeds them, so one file serves every page that embeds it.
+
+| Kind | Named | Lists, on the page that embeds it | Filter | Examples |
+| --- | --- | --- | --- | --- |
+| **Tracker** | `<Name>.tracker.base` | The notes that link the page, in the body or a list property | `file.hasLink(this.file)`, `list(domain).contains(this)` | [[Backlinks.tracker.base]], [[Domain.tracker.base]], [[Saves.tracker.base]], [[Issue Relationships.tracker.base]] |
+| **Lens** | `<Name> Lens.base` | The notes in or below the page's folder | `file.inFolder(this.file.folder)` | [[Wiki Lens.base]], [[Area Lens.base]] |
+
 ```yaml
-# Meta/Domains/Domain Lens.base, embedded in every domain hub
+# Meta/Domains/Domain.tracker.base, embedded in every domain hub
 filters:
   and:
     - file.ext == "md"
     - list(domain).contains(this)
 ```
-A page embeds it with `![[Domain Lens.base#Concepts]]` and sees only the notes that name that page.
+A hub embeds it with `![[Domain.tracker.base]]` and sees only the notes that name that hub.
+
+- **A page with a tracker tracks the notes that link it, and each of them is tracked by that page.** A note joins a tracker by linking its page: `domain: ["[[Motor.domain]]"]` puts it in Motor's.
+- **The `this` filter goes at the top level,** once, so a view can't lose it. Opened on its own, a tracker or lens shows nothing, since `this` is then the Base file, which makes deleting the filter look like a fix.
 
 ---
 

@@ -68,7 +68,7 @@ The fields of a doc: a note that explains how part of the vault works and why, r
 An article, outside the sections trial: it opens with a one-line summary and a quick reference, what a reader looks up most, then one section per topic, each opening with its densest form. It states the design as it stands; dated facts go in the project that produced them.
 
 ## Formulas
-What the type's Base and the lenses that list it compute. Each expression lives in its Base; this says what it gives.
+What the type's Base and the trackers and lenses that list it compute. Each expression lives in its Base; this says what it gives.
 
 No Base computes a formula for this type yet.
 

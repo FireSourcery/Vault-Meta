@@ -140,7 +140,7 @@ The fields are the page schema that ASSMedia's Instagram and X pages already sha
 Its notes are wiki source pages, outside the sections trial; [[Wiki Pages]] lays them out.
 
 ## Formulas
-What the type's Base and the lenses that list it compute. Each expression lives in its Base; this says what it gives.
+What the type's Base and the trackers and lenses that list it compute. Each expression lives in its Base; this says what it gives.
 
 The Bases of its kinds of media:
 

@@ -18,19 +18,7 @@ This module's wiki, listed by [[Wiki Lens.base]] from each page's `description`.
 - Guide: `CLAUDE.md`, in the module's folder
 - Overview: none yet
 
-## Recently added
-![[Wiki Lens.base#Recently added]]
+## Pages
+- **Synthesis and analyses:** Analyses are Claude's derived work (comparisons, answers, hypotheses): useful context, but never cited as evidence by concept pages.
 
-## Sources
-![[Wiki Lens.base#Sources]]
-
-## Entities
-![[Wiki Lens.base#Entities]]
-
-## Concepts
-![[Wiki Lens.base#Concepts]]
-
-## Synthesis and analyses
-*Analyses are Claude's derived work (comparisons, answers, hypotheses): useful context, but never cited as evidence by concept pages.*
-
-![[Wiki Lens.base#Synthesis and analyses]]
+![[Wiki Lens.base]]

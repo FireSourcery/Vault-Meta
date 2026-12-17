@@ -31,7 +31,7 @@ created: "{{date:YYYY-MM-DD}}"
 - [ ] 
 
 ## Relationships
-![[Issue Relationships Lens.base]]
+![[Issue Relationships.tracker.base]]
 
 ## Thread
 
