@@ -25,11 +25,21 @@ created_by: claude
 ---
 
 ## Connections
+%% One heading per kind of link. Delete a heading whose list stays empty. %%
 
 ### Related
 - 
 
 ### Contrasts With
+- 
+
+### Built From
+- 
+
+### Used By
+- 
+
+### People
 - 
 
 ## Sources

@@ -13,7 +13,7 @@ max_kb = 40                                     # larger indexes split into part
 names = {}                                      # wiki folder -> index name, e.g. { "Team/Marketing/wiki" = "Marketing" }; else the wiki's parent folder
 collections = []                                # source folders counted, not listed, e.g. ["sources/YouTube"]
 sections = [                                    # in this order; pages of any other type go under Other
-  { title = "Overviews", types = ["synthesis"] },
+  { title = "Syntheses", types = ["synthesis"] },
   { title = "Concepts", types = ["concept"] },
   { title = "Analyses", types = ["analysis"] },
   { title = "Decisions", types = ["decision"] },

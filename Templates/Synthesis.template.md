@@ -12,18 +12,18 @@ created_by: claude
 
 # {{title}}
 
-%% Name it "`<Domain>` overview". Put it in `<Domain>`/wiki/ if the domain has a domain folder, otherwise in wiki/synthesis/. Link it from the domain's hub. %%
-%% A synthesis arranges what the sources say and adds nothing of its own. Every claim cites a source, concept or entity page, as a footnote: `claim[^label]`, defined at the end of the page. It reads only pages compiled from raw/: never Thinking/, Daily/, projects or analyses, and it never mentions my own work. One claim of your own makes it an analysis: move that claim into an analysis and list it under "Related analyses". Update this page and `updated` at each ingest that touches the domain. %%
+%% Name it after the picture it draws, in plain words, and put it in the synthesis/ folder of its domain's wiki, or of the Knowledge module's wiki when it spans domains or modules. A domain's overview is named "`<Domain>` overview", sits in `<Domain>`/wiki/ (or in wiki/synthesis/ for a domain without a folder) and is linked from the domain's hub. %%
+%% A synthesis combines separate pieces or sources into a new, bigger picture, within one domain or across several. Each piece cites its source, concept or entity page as a footnote: `claim[^label]`, defined at the end of the page. The claims that join the pieces are your own: mark them inferred, or speculation. It reads only pages compiled from raw/ and other syntheses: never Thinking/, Daily/, projects or analyses, and it never mentions my own work. A part that breaks one thing down to see how it works is an analysis: move it into one and list it under "Related analyses". Update this page and `updated` at each ingest that touches a piece it combines. %%
 
-> [!abstract] The domain in one paragraph
+> [!abstract] The picture in one paragraph
 > 
 
-%% Visual layer: a map of the domain, such as its main ideas and how they connect, in whatever visual form fits. Save the key figure as an SVG in this wiki's figures/ folder, embed it here and name it in `cover` ([[Wiki Pages#Page layout]]). %%
+%% Visual layer: a map of the picture, such as its pieces and how they join, in whatever visual form fits. Save the key figure as an SVG in this wiki's figures/ folder, embed it here and name it in `cover` ([[Wiki Pages#Page layout]]). %%
 
 ---
 
 ## Overview
-%% The domain's main ideas and how they fit together, with a footnote citation after every claim. %%
+%% The pieces and how they fit together: a footnote citation after every claim from a source, and the joining claims marked inferred or speculation. %%
 
 ## Key concepts
 - 
@@ -41,15 +41,15 @@ created_by: claude
 > 
 
 ## Gaps
-%% Questions the domain raises that no source answers, and dated claims that may no longer hold. %%
+%% Questions the picture raises that no source answers, and dated claims that may no longer hold. %%
 - 
 
 ## Related analyses
-%% Analyses that build on this overview. Context only, never evidence. %%
+%% Analyses that build on this synthesis or break one of its pieces down. Context only, never evidence. %%
 - 
 
 ---
 
 ## Sources
-%% Each source, concept or entity page the overview draws on, with what it gives the overview. %%
+%% Each source, concept or entity page the synthesis draws on, with what it gives the picture. %%
 - 

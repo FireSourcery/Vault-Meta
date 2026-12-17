@@ -28,7 +28,7 @@ The same folders as a tree, for tools that build them: `tree.txt`. Git keeps no 
 - Every wiki page has a one-line `description` property, and `domain: ["[[Subject.domain]]"]` naming its hub.
 - Links are Obsidian wikilinks by file name: `[[Page name]]` points to `Page name.md`. File names are unique across the vault, so a link resolves wherever the module sits; a link to a page outside the module resolves only in a vault that holds it.
 - Citations are footnotes to source pages: `claim[^author-page]`, defined at the end of the page.
-- Concept, synthesis and analysis pages have two layers: a visual layer, one `---`, then the prose. Entity and source pages have one.
+- Pages are laid out in parts split by `---`: a visual layer, the prose, a trailer of connections and sources, and a part that lists every page linking here. Which kinds of page have which parts is [[Wiki Pages#Page layout]]'s call.
 - A concept's `prerequisites` lists the concepts to learn before it. The overview's map follows these links.
 - A concept page keeps teaching and practice apart: what the sources teach, then its practice log, a table with the newest row first: date, what was tried, how it went, and a footnote to the practice record's source page.
 - Nothing in the module names its own path from the vault root.

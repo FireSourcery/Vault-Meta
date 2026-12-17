@@ -23,6 +23,7 @@ created: "{{date:YYYY-MM-DD}}"
 ---
 
 ## Connections
+%% One heading per kind of link. Delete a heading whose list stays empty. %%
 
 ### Concepts
 - 

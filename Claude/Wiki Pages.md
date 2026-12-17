@@ -17,8 +17,8 @@ Part of [[CLAUDE]]. Read it before writing or editing a wiki page (source summar
 - Entities (`wiki/entities/`, or a domain folder's `wiki/entities/`): one page per specific named thing from the sources, from `Meta/Templates/Entity.template.md`. `type` says which kind: `person`, `organization`, `tool` (software, languages, libraries), `product` (hardware and other products) or `channel` (YouTube channel, blog, podcast, newsletter).
 - Create an entity page only when the entity is central to a source or appears in two or more. Otherwise mention it in plain text.
 - Concepts (`wiki/concepts/`, or a domain folder's `wiki/concepts/`): ideas, methods and topics. Concept pages link to the entities they involve.
-- Synthesis: one overview per domain, `<Domain> overview.md` from `Meta/Templates/Synthesis.template.md`. It goes in the domain folder's `wiki/`, or in `wiki/synthesis/` for a domain without a folder.
-- Analyses (`wiki/analyses/`, or a domain folder's `wiki/analyses/`): your derived work, `type: analysis`, from `Meta/Templates/Analysis.template.md`.
+- Syntheses (`wiki/synthesis/`, or a domain folder's `wiki/synthesis/`): pages that combine separate pieces or sources into a new, bigger picture, within one domain or module or across several, `type: synthesis`, from `Meta/Templates/Synthesis.template.md`. One within a domain goes in that domain's wiki; one that spans domains or modules goes in the general-knowledge module's `wiki/synthesis/` (`Knowledge/wiki/synthesis/`). A domain's overview, `<Domain> overview.md`, is one; it sits in the domain folder's `wiki/`, or in `wiki/synthesis/` for a domain without a folder.
+- Analyses (`wiki/analyses/`, or a domain folder's `wiki/analyses/`): pages that break one thing down into its parts to see how it works, `type: analysis`, from `Meta/Templates/Analysis.template.md`.
 
 ## Page layout
 | Kind of page | Parts, split by `---`                                                        | Citations              |
@@ -51,7 +51,8 @@ Each part is one feature's contribution to the page, as [[Documents#Content Firs
 - **Citations are footnotes** on concept, entity, synthesis and analysis pages, in every layer: `[^smith-13]` after the claim, and `[^smith-13]: [[<source page>#<section>|Smith pp. 13–16]]` at the end of the page. Name a footnote after its source and page, and reuse it for the same citation. A footnote's text names its source as well as the page ("Smith p. 185", not "p. 185"); a PDF cited directly takes the name set for it under `pdf_authors` in `Meta/Claude/Wiki Layout/wiki-layout.toml`.
 - **Generic links need no rule: `## Links` shows them.** A link is kept separately only for a special reason: by hand when it needs a reason (Connections) or names a source (Sources), or as a property when it is a kind a view queries (below). Everything else is a link in the text, and the lens lists it.
 - **The trailer holds the page's connections and sources, in the body, not in properties.** A link there can say what it gives the page, which a property can't.
-  - **`## Connections`** lists the pages this one connects to, under a `###` heading per kind: `### Related` and `### Contrasts With` on a concept, `### Concepts` and `### Related Entities` on an entity, and `### Built From`, with an optional `### Used By`, on a textbook concept ([[Textbooks and Technical Sources]]). A link gets its reason where the reason isn't obvious (`- [[Field Weakening]]: pushes current past the q-axis`). A connection with no page of its own is plain text.
+  - **`## Connections`** lists the pages this one connects to, under a `###` heading per kind: `### Related` and `### Contrasts With` on a concept, `### Concepts` and `### Related Entities` on an entity, and `### Built From`, with an optional `### Used By`, on a textbook concept ([[Textbooks and Technical Sources]]). A link gets its reason where the reason isn't obvious (`- [[Field Weakening]]: pushes current past the q-axis`). A connection with no page of its own is plain text. A `###` heading whose list is empty may be removed.
+  - **A relation derived by reasoning isn't a connection,** such as a symmetry between two fields. It goes in a synthesis that links both pages, and their links parts show it.
   - **`## Sources`** lists the source pages the page draws on, each with what it gives the page: the sections and pages cited, or for a save, the line it quotes (`- [[Save]]: "quote"`).
   - **No `sources`, `related` or `contrasts_with` property** on these pages. This isn't the `source` property of a source page, which links the raw file the page summarizes and stays.
   - **A few link properties are kept, each specific to one kind of link:** `textbook` on a concept that comes from a textbook ([[Textbooks and Technical Sources#Concept page]]), and a module's own, such as a Subject module's `prerequisites`. A new one is added only when its kind of link needs a view of its own.
@@ -81,23 +82,23 @@ Each part is one feature's contribution to the page, as [[Documents#Content Firs
 - When I reorganize `raw/`, `/tidy` reports the pages to move and any `covers` to update. Move them through Obsidian so links follow.
 
 ## Synthesis or analysis
-Decide by what backs each claim, not by how many sources a page combines.
+**Decide by what the page does: an analysis breaks one thing down into its parts to see how it works, and a synthesis combines separate pieces or sources into a new, bigger picture.** How many sources it draws on doesn't decide it.
 
-|                       | Synthesis                                                         | Analysis                                                                           |
-| --------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| What backs each claim | A citation to a source, concept or entity page                    | Your reasoning, with sources as inputs                                             |
-| What it may read      | Source, concept and entity pages only, all compiled from `raw/`   | Anything: sources, my `Thinking/` and `Daily/`, projects, code, other analyses     |
-| Scope                 | A whole domain: `<Domain> overview`. One topic is a concept page. | One question, comparison or decision                                               |
-| Disagreements         | Shown in `[!question]` callouts, never settled                    | Weighed and settled, with reasons                                                  |
-| Lifespan              | Kept current: update it at each ingest that touches the domain    | A dated snapshot of its inputs. A newer analysis replaces it instead of a rewrite. |
-| As evidence           | Never. Concept pages may link it, but cite the source pages.      | Never                                                                              |
-| My own work           | Only as source pages of notes I name for ingest                   | Allowed: anything measured against my work is analysis                             |
+|                       | Synthesis                                                                                                 | Analysis                                                                           |
+| --------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| What it does          | Combines separate pieces or sources into a new, bigger picture                                            | Breaks one thing down into its parts to see how it works                           |
+| Scope                 | Any set of pieces, within one domain or module or across several. A domain's overview is one             | One thing: a question, a comparison, a decision, a system                          |
+| What backs each claim | Each piece cites its source, concept or entity page; the claims that join the pieces are marked inferred  | Your reasoning, with sources as inputs                                             |
+| What it may read      | Pages compiled from `raw/` (source, concept and entity pages) and other syntheses                         | Anything: sources, my `Thinking/` and `Daily/`, projects, code, other analyses     |
+| Disagreements         | Shown in `[!question]` callouts, never settled                                                            | Weighed and settled, with reasons                                                  |
+| Lifespan              | Kept current: update it at each ingest that touches a piece it combines                                   | A dated snapshot of its inputs. A newer analysis replaces it instead of a rewrite. |
+| As evidence           | Never. Concept pages may link it, but cite the source pages.                                              | Never                                                                              |
+| My own work           | Only as source pages of notes I name for ingest                                                           | Allowed: anything measured against my work is analysis                             |
 
-- One claim of your own makes a page an analysis. If a page mixes both, split it: the sourced parts go into concept pages or the overview, and the analysis links back to them.
-- Your own analysis goes in an analyses folder with `type: analysis` and links to its inputs. Concept pages never cite analyses as evidence.
-- Nothing you generate counts as an independent source, whatever its `type`.
-- An analysis records the question it answers in `question` and what it read in `inputs`, and marks each claim as stated (with its source), inferred, or speculation.
-- Promote an analysis to a concept page or the overview only when its claims are sourced or I sign off.
+- A page that does both is split: the breakdown becomes an analysis, the picture a synthesis, and each links the other.
+- Concept pages never cite a synthesis or an analysis as evidence. Nothing you generate counts as an independent source, whatever its `type`.
+- **Claims of your own are marked in both.** An analysis marks each claim as stated (with its source), inferred, or speculation, and records the question it answers in `question` and what it read in `inputs`. A synthesis marks the claims that join its pieces as inferred, or speculation.
+- Promote a claim from an analysis or a synthesis to a concept page only when it is sourced or I sign off.
 
 ## Descriptions and indexes
 - Every wiki page gets a `description` property: one line, under about 25 words, saying what the page is. The index and the Dashboard show it, and Claude reads it first, so write it when you create the page and update it when the page changes. No contact details.

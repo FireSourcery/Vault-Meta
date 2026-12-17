@@ -2,7 +2,7 @@
 type: agent-context
 fileClass: Agent Context.class
 created: 2026-12-09
-updated: 2026-12-16
+updated: 2026-12-17
 domain:
   - "[[AI.domain]]"
 description: "Writing or editing a Base: a .base file or a base code block"
@@ -15,45 +15,17 @@ created_by: claude
 Part of [[CLAUDE]]. Read it before writing or editing a Base, a `.base` file or a `base` code block, and follow it as you follow CLAUDE.md. Find notes by property first; use a folder only when the note that shows the Base can name it.
 
 ## One Base per Set of Notes
+**A Base works best along one axis: one set of notes shown in different views, or one look over different portions of a set.** This is a guideline, not a requirement. A small extra view, such as a "No description" check, can sit beside the rest, and an existing Base changes only when there's another reason to edit it.
 
-**Every Base is a `.base` file that works along one axis:** one filter shown in different views, or roughly one view over different filters. A different set of notes gets a file of its own.
+| Axis | Holds fixed | Its views differ in | Example |
+| --- | --- | --- | --- |
+| **Presentation** | The set: one filter for every view | How the notes are shown: view type, columns, sort, grouping, a cap | [[Wiki Concepts.base]] and [[Wiki Sources.base]]: Gallery, Table and Recently added over one type of page |
+| **Partition**, for a large set | The look: every view the same type, so a table stays a table | Which portion each view shows, one filter per view | [[Wikis.base]]: one table per page type, beside Recently added |
 
-| Kind of Base                   | Holds fixed                                                                                            | Its views differ in                                                                       | Example                                                                             |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| **Presentation**, the default  | The filter: every view shows the same notes, and no view has `filters:`                                | How the notes are shown: view type, columns, sort, grouping, a cap                        | Gallery, Table and Recently added over every concept                                |
-| **Partition**, for a large set | The view: every view has the same type, so a table stays a table. Columns and sort may differ a little | Which portion each view shows: one `filters:` per view. It may keep a Recently added view | A wiki dashboard with one table per page type; one view per missing property, below |
-|                                |                                                                                                        |                                                                                           |                                                                                     |
-
-- **Never mix the two.** A view that filters doesn't sit among views that only re-present the same notes. A "No description" view beside Gallery and Table goes to a partition Base of its own.
-- **A specialized view built for one dashboard may be an exception,** such as a launcher of cards made for a home page.
-- **No `base` code blocks in notes.** A note shows a Base by embedding its file: `![[Wiki Concepts.base#Gallery]]`. A code block met in a note you're editing moves to a file. `this` still means the embedding note, so its filters work unchanged.
-- **Why:** one job per file, the [[Single Responsibility Principle]] applied to Bases. With it, the list of Bases is the list of embeds a note can choose from, and a Base shown on many pages is one file instead of a copy in each.
-
-```yaml
-# A partition Base: wiki pages, one view per missing property
-filters:
-  and:
-    - file.path.contains("wiki/")
-    - file.ext == "md"
-views:
-  - type: table
-    name: No description
-    filters:
-      and:
-        - description.isEmpty()
-    order:
-      - file.name
-      - file.folder
-
-  - type: table
-    name: No domain
-    filters:
-      and:
-        - domain.isEmpty()
-    order:
-      - file.name
-      - file.folder
-```
+- **A new set of notes usually gets a Base of its own,** rather than a view in a Base about something else.
+- **A specialized view built for one dashboard may break the pattern,** such as a launcher of cards made for a home page.
+- **Prefer a `.base` file to a `base` code block in a note.** The note embeds it, `![[Wiki Concepts.base#Gallery]]`, and `this` still means the note, so its filters work unchanged. A Base shown on many pages is then one file to fix, not a copy in each.
+- **Why:** a file with one job is easy to find and to change, the [[Single Responsibility Principle]] applied to Bases.
 
 ## Filters
 | To list | Filter |
@@ -106,6 +78,7 @@ Each goes under `views:`.
 | Gallery | Cards with a picture: a wiki category, accounts |
 | Table | Every note, sorted |
 | Recently added | The newest first, capped |
+| Missing a property | Notes to fix, such as pages without a `description` |
 | Kanban | Cards in columns by `status`; dragging a card sets it |
 | Grouped | One section per value, such as per folder or per module |
 
@@ -142,6 +115,15 @@ Each goes under `views:`.
       - property: created
         direction: DESC
     limit: 60
+
+  - type: table
+    name: No description
+    filters:
+      and:
+        - description.isEmpty()
+    order:
+      - file.name
+      - file.folder
 
   - type: kanban
     name: Pipeline

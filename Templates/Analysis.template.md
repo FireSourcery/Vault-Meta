@@ -14,7 +14,7 @@ created: "{{date:YYYY-MM-DD}}"
 # {{title}}
 
 %% Name it after the question or comparison, in plain words. Put it in wiki/analyses/, or in <Domain>/wiki/analyses/ for a domain with a folder, and give it a one-line `description`. %%
-%% An analysis is your reasoning on top of its inputs: inference, verdicts, comparisons, recommendations, or sources applied to my work. It may read anything, my Thinking/ and Daily/ included. Concept pages never cite it as evidence. %%
+%% An analysis breaks one thing down into its parts to see how it works: a question, a comparison, a decision, or sources applied to my work, with your reasoning on top of its inputs. It may read anything, my Thinking/ and Daily/ included. Concept pages never cite it as evidence. %%
 %% It is a dated snapshot. When a newer analysis replaces it, leave this text as it is and add this callout under the title: `> [!warning] Replaced by [[Newer analysis]] on YYYY-MM-DD` %%
 
 > [!abstract] Answer

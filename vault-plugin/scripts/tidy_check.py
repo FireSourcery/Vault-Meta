@@ -47,14 +47,18 @@ a folder note, aren't hubs.
 only when its settings are given:
   pages / mention_*    a page's name or alias written out in another of these
                        pages that doesn't link it ("unlinked mentions")
-  mirror_*             a property on one page (e.g. sources:) and a list section
+  mirror_*             the links on one page (mirror_key) and a list section
                        on the page it names (e.g. "## Concepts touched") that
                        should agree but don't
   own_notes            the user's own notes that no concept page (as [evidence]
                        defines one) links, with same-name concept pages
-  cocite_*             unlinked pages whose cocite_key properties share specific
+  cocite_*             unlinked pages whose cocite_key links share specific
                        targets; a target named by more than cocite_max_cited
                        pages is too broad to count
+
+mirror_key and cocite_key each name where a page lists its links: a property
+("textbook"), a section written with its hashes ("## Sources"), or a list of
+both (["## Sources", "textbook"]).
 """
 
 from __future__ import annotations
@@ -339,6 +343,12 @@ def section_targets(lines: list[str], heading: str) -> list[str] | None:
         if level is not None:
             found += [clean_wikilink(m.group(2)) for m in WIKILINK_RE.finditer(line)]
     return found
+
+
+def spec_text(spec) -> str:
+    """Where a [suggest] key looks, for the report: `sources:`, `## Sources`, or both."""
+    parts = [spec] if isinstance(spec, str) else list(spec or [])
+    return " or ".join(f"`{s}`" if s.startswith("#") else f"`{s}:`" for s in parts)
 
 
 def name_key(s: str) -> str:
@@ -824,6 +834,25 @@ def run(vault: str, cfg: dict, stale_days: int | None) -> dict:
                         found[rel].add(hits[0])
         return found
 
+    def link_targets(spec) -> dict[str, set]:
+        """page -> the pages it links in `spec`: a property, a "## Section" of a page in
+        [suggest] pages, or a list of both."""
+        found: dict[str, set] = defaultdict(set)
+        for one in ([spec] if isinstance(spec, str) else list(spec or [])):
+            if not one.startswith("#"):
+                for rel, ts in property_targets(one).items():
+                    found[rel] |= ts
+                continue
+            heading = one.lstrip("#").strip()
+            for rel in notes:
+                if not_a_note(rel) or collection(rel) or not (sug["pages"] and matches(rel, sug["pages"])):
+                    continue
+                for x in section_targets(lines_of(rel), heading) or []:
+                    hits = R.resolve(x, rel, "wiki")
+                    if hits and hits[0] != rel:
+                        found[rel].add(hits[0])
+        return found
+
     min_chars = sug["mention_min_chars"]
 
     def searchable(name: str) -> bool:  # long enough, and enough words, not to match ordinary prose
@@ -869,7 +898,7 @@ def run(vault: str, cfg: dict, stale_days: int | None) -> dict:
     mirror = []
     if sug["mirror_key"] and sug["mirror_section"]:
         cited_by: dict[str, set] = defaultdict(set)
-        for rel, targets in property_targets(sug["mirror_key"]).items():
+        for rel, targets in link_targets(sug["mirror_key"]).items():
             for t in targets:
                 cited_by[t].add(rel)
         for t in sorted(set(cited_by) | set(scope)):
@@ -911,7 +940,7 @@ def run(vault: str, cfg: dict, stale_days: int | None) -> dict:
     # Pages that share specific sources but don't link each other
     pairs, broad = [], 0
     if sug["cocite_key"]:
-        srcs = property_targets(sug["cocite_key"])
+        srcs = link_targets(sug["cocite_key"])
         naming = Counter(s for ss in srcs.values() for s in ss)
         broad = sum(1 for n in naming.values() if n > sug["cocite_max_cited"])
         by_source: dict[str, list] = defaultdict(list)
@@ -1168,7 +1197,7 @@ def render(r: dict, limit: int, config_note: str, wanted_min: int) -> str:
         if "two-sided lists" not in nc:
             tl = sl["two_sided_lists"]
             L += [f"**Lists that disagree ({len(tl)} pages)**", "",
-                  f"Pages name this page in `{st['mirror_key']}:`, and its \"{st['mirror_section']}\" section should "
+                  f"Pages name this page in {spec_text(st['mirror_key'])}, and its \"{st['mirror_section']}\" section should "
                   "list them back. If the two lists mean different things, rename one instead of forcing them to match.", ""]
             for m in cap(tl):
                 bits = []
@@ -1209,7 +1238,7 @@ def render(r: dict, limit: int, config_note: str, wanted_min: int) -> str:
         if "shared sources" not in nc:
             ss = sl["shared_sources"]
             L += [f"**Pages that share sources but don't link each other ({len(ss['pairs'])} pairs)**", "",
-                  f"They name {st['cocite_min_shared']}+ of the same pages in `{st['cocite_key']}:`. "
+                  f"They name {st['cocite_min_shared']}+ of the same pages in {spec_text(st['cocite_key'])}. "
                   f"{ss['too_broad_to_count']} sources named by more than {st['cocite_max_cited']} pages are too broad "
                   "to count.", ""]
             L += [f"- `{stem(p['a'])}` ↔ `{stem(p['b'])}`: {p['shared']} shared" for p in cap(ss["pairs"])]
