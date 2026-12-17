@@ -1,0 +1,94 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.path != this.file.path
+    - or:
+        - source == "Instagram"
+        - source == "X"
+        - not:
+            - video_id.isEmpty()
+        - source.toString().contains("youtube.com/")
+        - source.toString().contains("youtu.be/")
+    - or:
+        - list(subjects).contains(this)
+        - list(themes).contains(this)
+        - list(people).contains(this)
+        - file.hasLink(this.file)
+formulas:
+  platform: if(source == "Instagram" || source == "X", source, "YouTube")
+  by: if(source_author, source_author, author)
+  vid: if(video_id, video_id, source.replace(/^.*(?:[?&]v=|youtu\.be\/|shorts\/)([\w-]{11}).*$/, "$1"))
+  picture: if(thumbnail, thumbnail, if(image_local, image_local, if(formula.platform == "YouTube", "https://i.ytimg.com/vi/" + formula.vid + "/mqdefault.jpg", "")))
+properties:
+  file.name:
+    displayName: Save
+  formula.by:
+    displayName: By
+  formula.platform:
+    displayName: Platform
+  note.description:
+    displayName: Description
+  note.published:
+    displayName: Posted
+views:
+  - type: cards
+    name: Saves
+    order:
+      - file.name
+      - formula.by
+      - description
+    sort:
+      - property: published
+        direction: DESC
+    image: formula.picture
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+  - type: cards
+    name: Instagram
+    filters:
+      and:
+        - source == "Instagram"
+    order:
+      - file.name
+      - formula.by
+      - description
+    sort:
+      - property: published
+        direction: DESC
+    image: formula.picture
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+  - type: cards
+    name: X
+    filters:
+      and:
+        - source == "X"
+    order:
+      - file.name
+      - formula.by
+      - description
+    sort:
+      - property: published
+        direction: DESC
+    image: formula.picture
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+  - type: cards
+    name: YouTube
+    filters:
+      and:
+        - formula.platform == "YouTube"
+    order:
+      - file.name
+      - formula.by
+      - description
+    sort:
+      - property: published
+        direction: DESC
+    image: formula.picture
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220

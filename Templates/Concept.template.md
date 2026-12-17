@@ -3,9 +3,6 @@ type: concept
 created: "{{date:YYYY-MM-DD}}"
 aliases: []
 domain: []
-sources: []
-related: []
-contrasts_with: []
 cover:
 tags:
   - concept
@@ -23,4 +20,24 @@ created_by: claude
 ---
 
 ## Explanation
-%% The full explanation, complete on its own. Cite every claim with a footnote, `claim[^author-page]`, defined at the end of the page. Links to other pages go in `related` and `contrasts_with`; the reason for one goes here. %%
+%% The full explanation, complete on its own. Cite every claim with a footnote, `claim[^author-page]`, defined at the very end of the page, after the trailer. %%
+
+---
+
+## Connections
+
+### Related
+- 
+
+### Contrasts With
+- 
+
+## Sources
+%% Each source page this page draws on, with what it gives the page: the sections and pages cited, or for a save, the line it quotes. %%
+- 
+
+---
+
+## Links
+%% Every note that links here, sorted by type, so a relation such as authorship shows. A link that needs a reason goes under Connections instead. %%
+![[Backlinks Lens.base]]

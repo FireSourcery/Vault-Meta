@@ -1,12 +1,12 @@
 ---
 type: agent-context
 fileClass: Agent Context.class
-created: 2026-11-12
 domain:
   - "[[AI.domain]]"
-description: "Ingesting a textbook or long technical source (math, computer science, engineering)"
+description: Ingesting a textbook or long technical source (math, computer science, engineering)
 tags: []
 created_by: claude
+created: 2026-11-12
 ---
 
 # Textbooks and Technical Sources
@@ -37,7 +37,8 @@ From `Meta/Templates/Concept.template.md`, in the two layers of [[Wiki Pages#Pag
 - Use tables for catalogues (closure properties, example languages, results), numbered lists for procedures and proof recipes, and `tip`, `warning` or `info` callouts for pitfalls and naming notes. Add a short worked example.
 - Cite after every claim with a footnote: `[^<author>-<n>]` in the text, and `[^<author>-<n>]: [[<chapter page>#<section heading>|<Author> p. <n>]]` at the end of the page.
 - Anything not from the source, such as a link to my work or a standard name the author doesn't use, goes in a callout titled `Claude's note: …`.
-- Connections are properties: `related`, `contrasts_with`, and `used_by` or `built_from`. Link only to pages that exist or are part of the same ingest.
+- **`textbook`** names the textbook the concept comes from, as a list: its book page, its chapter pages, or both, such as `textbook: ["[[Understanding Philosophy of Science]]"]`. The singular name marks a strong publication, apart from the other sources in `## Sources`.
+- Connections go in the page's trailer, as [[Wiki Pages#Page layout]] says, under `## Connections`: `### Related`, `### Contrasts With`, `### Built From` for the concepts this one is made of, and, optionally and kept by hand, `### Used By` for the concepts made of this one. Link only to pages that exist or are part of the same ingest.
 
 ## Writing and checking
 - Read the whole chapter, exercises and problems included, from extracted text with page markers. Figures don't survive extraction: look at the PDF page itself, or draw a diagram only from what the text says.

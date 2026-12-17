@@ -15,8 +15,6 @@ newNotes:
 fieldsOrder:
   - domain
   - url
-  - sources
-  - related
   - cover
   - description
 fields:
@@ -28,16 +26,6 @@ fields:
   - name: url
     id: y5kfse
     type: Input
-    options: {}
-    path: ""
-  - name: sources
-    id: ec8q42
-    type: MultiFile
-    options: {}
-    path: ""
-  - name: related
-    id: rq8tto
-    type: MultiFile
     options: {}
     path: ""
   - name: cover

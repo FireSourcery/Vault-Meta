@@ -54,7 +54,7 @@ views:
     order:
       - file.name
       - description
-      - built_from
+      - prerequisites
   - type: table
     name: Teachers, gear and materials
     filters:

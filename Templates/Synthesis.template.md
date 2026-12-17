@@ -3,7 +3,6 @@ type: synthesis
 created: "{{date:YYYY-MM-DD}}"
 updated: "{{date:YYYY-MM-DD}}"
 domain: []
-sources: []
 cover:
 tags:
   - synthesis
@@ -47,4 +46,10 @@ created_by: claude
 
 ## Related analyses
 %% Analyses that build on this overview. Context only, never evidence. %%
+- 
+
+---
+
+## Sources
+%% Each source, concept or entity page the overview draws on, with what it gives the overview. %%
 - 

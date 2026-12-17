@@ -119,7 +119,7 @@ The wiki follows Andrej Karpathy's LLM Wiki pattern[^karpathy]. You collect sour
 
 - Every page has a one-line `description`, and a script writes a plain-text index from them that Claude reads first.
 - Claims cite their sources in footnotes.
-- Concept, synthesis and analysis pages put a visual layer (diagrams, tables, formulas) above the prose, split by the page's only `---`, so the Slides plugin shows them as two pages.
+- Concept, synthesis and analysis pages put a visual layer (diagrams, tables, formulas) above the prose, and concept, synthesis and entity pages end with a trailer of connections and sources. A `---` separates each part, so the Slides plugin shows one page per part.
 - A page is either sourced synthesis or Claude's own analysis, never a mix.
 
 *LLM Wikis by Purpose* shows how the same pattern serves a personal wiki of records, a knowledge wiki and a team wiki, and what changes between them: what counts as a source, who reviews, and who may see it.

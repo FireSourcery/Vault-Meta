@@ -15,13 +15,13 @@ Part of [[CLAUDE]]. Read it before drawing or redrawing a wiki page's visual lay
 
 ## Before you draw
 - Read [[Wiki Pages#Page layout]].
-- Match the exemplar, [[Example - Where a New Note Goes]] in `Meta/Claude/Wiki Layout/` (an analysis). Its style: a few `###` sections, each a visual with at most a line or two of text.
+- Match the exemplars in `Meta/Claude/Wiki Layout/`: [[Example - Where a New Note Goes]] (an analysis) and [[Example - LLM Wiki]] (a concept page). Its style: a few `###` sections, each a visual with at most a line or two of text.
 
 ## What to draw
 - **2–5 visuals per page.** It's an at-a-glance layer, not a copy of the prose. On an analysis or overview, lead with the answer or the map of the domain.
 - **Forms:** the simplest that holds each idea's shape, as [[Wiki Pages#Page layout]] says: tables, nested bullets, LaTeX, callouts, Mermaid (prefer `flowchart`) or a drawn SVG. Never redraw an existing Mermaid diagram as an SVG.
 - **Content:** redraw or rearrange what the page says (a table of cases, a comparison, a timeline or a sequence of steps as a table, a map of how ideas relate, a process that branches or loops, a key formula). Since the layer adds no claim of its own, it cites only footnotes the page already defines: use their labels (`[^label]`) in headings, captions, bullets or table cells, never inside a Mermaid block.
-- **On an existing page, change only the visual layer and `cover`.** The prose below the `---`, footnote definitions, `## Connections`, `## Sources`, embedded save lists (`## Instagram saves` and the like) and every other property stay as they are. The opening callout stays first, unchanged.
+- **On an existing page, change only the visual layer and `cover`.** The prose and the trailer below the first `---`, footnote definitions, `## Connections`, `## Sources`, embedded save lists (`## Instagram saves` and the like) and every other property stay as they are. The opening callout stays first, unchanged.
 - **Move, never copy.** If the prose already holds the page's best diagram or table, move it up into the visual layer, and fix the prose words that point at it by position ("In the diagram" → "In the diagram above"). A diagram appears once on a page.
 - **No opening callout or no `---`:** put the visual layer right after the H1 (after an intro paragraph that acts as the answer), add a single `---` before the first `##` section, and mention it when you report.
 

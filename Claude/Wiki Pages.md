@@ -21,34 +21,42 @@ Part of [[CLAUDE]]. Read it before writing or editing a wiki page (source summar
 - Analyses (`wiki/analyses/`, or a domain folder's `wiki/analyses/`): your derived work, `type: analysis`, from `Meta/Templates/Analysis.template.md`.
 
 ## Page layout
-| Kind of page                 | Layers                                       | Footnote citations, connections as properties |
-| ---------------------------- | -------------------------------------------- | --------------------------------------------- |
-| Concept, synthesis, analysis | Two                                          | ✓                                             |
-| Entity                       | One: mostly short facts                      | ✓                                             |
-| Source                       | Whatever structure best captures that source | Its own citation style                        |
+| Kind of page | Parts, split by `---`                                                        | Citations              |
+| ------------ | ---------------------------------------------------------------------------- | ---------------------- |
+| Concept      | Four: visual layer, prose, trailer (`## Connections`, `## Sources`), links    | Footnotes              |
+| Synthesis    | Three: visual layer, prose, trailer (`## Sources`)                            | Footnotes              |
+| Analysis     | Two: visual layer, prose. Its `## Inputs` section lists what it read          | Footnotes              |
+| Entity       | Three: the facts, the trailer (`## Connections`, `## Sources`), links         | Footnotes              |
+| Source       | Whatever structure best captures that source                                 | Its own citation style |
 
-Concept, synthesis and analysis pages have two layers, split by the page's only `---`.
+Each part is one feature's contribution to the page, as [[Documents#Content First, One Section per Topic]] says for `---` rules.
 
-| Layer                       | Holds                                                                                                                                                                             |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Visual** (top)            | The one-sentence callout (an analysis: its Answer), then the page's content, each idea in the simplest form that holds its shape: a table, list, diagram, drawing, math or chart. |
-| **Prose** (below the `---`) | The explanation in full sentences, with the depth a visual leaves out: the reasoning, the caveats, who argues what. `[!question]` callouts for disagreements go here.             |
+| Part                                 | Holds                                                                                                                                                                             |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Visual** (top)                     | The one-sentence callout (an analysis: its Answer), then the page's content, each idea in the simplest form that holds its shape: a table, list, diagram, drawing, math or chart. |
+| **Prose** (below the first `---`)    | The explanation in full sentences, with the depth a visual leaves out: the reasoning, the caveats, who argues what. `[!question]` callouts for disagreements go here.             |
+| **Trailer** (after the prose)        | The links that need a reason or a rule: `## Connections`, then `## Sources`.                                                                                                      |
+| **Links** (the last part)            | `## Links`, embedding `![[Backlinks Lens.base]]`: every note that links the page, sorted by type, so a relation such as authorship shows without being written down.              |
 
 - The visual layer is an addition, never a replacement: the prose stays complete on its own. The visual layer shows what the sources say. It may redraw or rearrange a cited result, but adds no claim of its own. In an analysis, it may show the analysis's own reasoning, marked as the prose marks it.
-- **A diagram earns its place only with structure a table can't hold:** branches, loops, cross-links, or layout in space. Content that runs in one line, such as a timeline, a sequence of steps or a list, is a table or a numbered list. A flowchart that runs in one straight line is worse than either: it spends space on boxes and arrows, and has no columns for what each step holds.
-- **A paragraph that explains opens with a sentence that reads alone as its summary.** That sentence is in bold or set as a heading, so a skimming reader catches it: "**FOC controls the torque part and the field part of the current separately.**", not "**Goal.**" The body continues from it without repeating it.
-  - As a heading it is level 4 or lower (`####`), written in full with its period.
-  - The sentence sums up what the paragraph cites, so the footnotes stay in the body.
-  - It holds on every kind of wiki page. Lists, tables and short facts stay as they are.
-  - An existing page changes over the next time its prose is edited. Redrawing only its visual layer leaves the prose as it is ([[Visual Layers]]).
-- An analysis keeps its sections (Inputs, What the inputs say, What follows…) below the rule.
-- Use no other `---` in the body, so the Slides plugin shows the page as two pages.
+- **Which form each idea takes, and the summary sentence that opens a paragraph that explains, follow [[Documents#Formatting Carries Meaning]].** On a wiki page, the summary sentence:
+  - Sums up what the paragraph cites, so the footnotes stay in the body.
+  - Holds on every kind of wiki page. Lists, tables and short facts stay as they are.
+  - Comes to an existing page the next time its prose is edited. Redrawing only its visual layer leaves the prose as it is ([[Visual Layers]]).
+- An analysis keeps its sections (Inputs, What the inputs say, What follows…) in its prose part.
+- Use no other `---` in the body, so the Slides plugin shows one page per part.
 - A possible error noticed while editing a page (a slip, a sum that doesn't add up, a claim without a source) goes in a `> [!question] Claude's note: …` callout right after the block where it occurs. The text it questions stays as it is.
-- A concept page with too little prose to picture, such as a topic hub that lists saves, keeps only its callout above the rule. Its card shows a save's thumbnail.
-- Entity pages stay one layer. A kind of entity that would gain from a visual, such as a timeline, is decided when it comes up.
+- A concept page with too little prose to picture, such as a topic hub that lists saves, keeps only its callout above the first rule. Its card shows a save's thumbnail.
+- Entity pages have no visual layer. A kind of entity that would gain from a visual, such as a timeline, is decided when it comes up.
 - **Citations are footnotes** on concept, entity, synthesis and analysis pages, in every layer: `[^smith-13]` after the claim, and `[^smith-13]: [[<source page>#<section>|Smith pp. 13–16]]` at the end of the page. Name a footnote after its source and page, and reuse it for the same citation. A footnote's text names its source as well as the page ("Smith p. 185", not "p. 185"); a PDF cited directly takes the name set for it under `pdf_authors` in `Meta/Claude/Wiki Layout/wiki-layout.toml`.
-- **Connections are properties**, not a section: `related` and `contrasts_with` list links, and textbook pages add `used_by` or `built_from` ([[Textbooks and Technical Sources]]). What you'd query is a property, and what you'd read is the body: when a connection carries a reason, the reason goes in the prose. A connection with no page is plain text in the list.
-- No `## Sources` section: the `sources` property and the footnotes cover it.
+- **Generic links need no rule: `## Links` shows them.** A link is kept separately only for a special reason: by hand when it needs a reason (Connections) or names a source (Sources), or as a property when it is a kind a view queries (below). Everything else is a link in the text, and the lens lists it.
+- **The trailer holds the page's connections and sources, in the body, not in properties.** A link there can say what it gives the page, which a property can't.
+  - **`## Connections`** lists the pages this one connects to, under a `###` heading per kind: `### Related` and `### Contrasts With` on a concept, `### Concepts` and `### Related Entities` on an entity, and `### Built From`, with an optional `### Used By`, on a textbook concept ([[Textbooks and Technical Sources]]). A link gets its reason where the reason isn't obvious (`- [[Field Weakening]]: pushes current past the q-axis`). A connection with no page of its own is plain text.
+  - **`## Sources`** lists the source pages the page draws on, each with what it gives the page: the sections and pages cited, or for a save, the line it quotes (`- [[Save]]: "quote"`).
+  - **No `sources`, `related` or `contrasts_with` property** on these pages. This isn't the `source` property of a source page, which links the raw file the page summarizes and stays.
+  - **A few link properties are kept, each specific to one kind of link:** `textbook` on a concept that comes from a textbook ([[Textbooks and Technical Sources#Concept page]]), and a module's own, such as a Subject module's `prerequisites`. A new one is added only when its kind of link needs a view of its own.
+  - Footnote definitions stay at the very end of the page, after the links part.
+  - An existing page moves to this layout the next time its Connections or Sources are edited: the sections go below a `---`, their labels (`- Related:`) become `###` headings, and anything only its `sources` property lists joins `## Sources` before the property goes.
 - **A `cover` property** names the page's picture for Gallery cards. On a two-layer page it is the visual layer's key figure, an SVG in the wiki's `figures/` folder (`wiki/figures/`, `<Domain>/wiki/figures/`), named for what it shows and unique across the vault. It comes one of two ways, so there is always one copy:
   - **Mermaid first.** A diagram Mermaid can draw (branching flows, loops, trees, graphs, state machines) stays Mermaid: its source is easier to edit. Draw an SVG only for what Mermaid draws badly: geometry, vectors, waveforms, plots, circuits, grids.
   - **Drawn:** an SVG file with explicit colors, embedded in the visual layer (`![[Name.svg|420]]`). The file is the original. It is drawn on white, and `Meta/Claude/Wiki Layout/scripts/theme_figures.py` makes it transparent and adds the dark-mode rule.
@@ -57,6 +65,7 @@ Concept, synthesis and analysis pages have two layers, split by the page's only 
 - On entity pages `cover` stays empty until a picture is chosen for that kind of entity.
 - Source pages take whatever structure best captures their source, and keep their own way of citing it, such as a textbook chapter's links to PDF pages ([[Textbooks and Technical Sources]]).
 - How to draw a visual layer and its cover, and check them: [[Visual Layers]].
+- Examples in `Meta/Claude/Wiki Layout/`: [[Example - LLM Wiki]], a concept page with all three parts, and [[Example - Where a New Note Goes]], an analysis.
 
 ## Where source pages go
 - A source page sits in `wiki/sources/`, or a domain folder's `wiki/sources/`, at the same folder path as the `raw/` folder it was ingested from. `raw/Blogs/Example Blog/` gives `wiki/sources/Blogs/Example Blog/`. A file at the top of `raw/` gives a page at the top of `wiki/sources/`, and a single file ingested on its own goes in the mirror of its folder.

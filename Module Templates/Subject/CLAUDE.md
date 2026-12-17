@@ -19,7 +19,7 @@ Paths in this file and in `SCHEMA.md` are relative to this module's folder, wher
 ## Ingesting a lesson or reading
 1. Its source page, from `Meta/Templates/Source Summary.template.md`, sits in the mirror of its `raw/` folder: what it teaches, step by step, citing the source's own places (timestamps, pages).
 2. A course folder in `raw/Lessons/` has one cover page, which is the syllabus: its lessons in order, each linking its source page once ingested, and what the course expects by the end.
-3. Each technique, skill or idea it teaches gets its concept page, created or updated, with `built_from` naming what to learn first.
+3. Each technique, skill or idea it teaches gets its concept page, created or updated, with `prerequisites` naming what to learn first.
 4. Teachers, channels, gear and materials get entity pages as the vault's rules for entities say.
 5. `wiki/Subject overview.md` is updated: where the new concepts sit on the map.
 6. Where two sources disagree, such as a teacher and a manual, a `> [!question]` callout goes on both pages.
@@ -35,7 +35,7 @@ Paths in this file and in `SCHEMA.md` are relative to this module's folder, wher
 They go in `wiki/analyses/`, as the vault's rules for analyses say. Kinds this module expects:
 - Comparisons and buying decisions: gear, materials, courses.
 - Study sheets and practice questions for a course, built from its concept pages.
-- What to practise next: steps on the map whose `built_from` are already practised, and techniques whose practice keeps failing.
+- What to practise next: steps on the map whose `prerequisites` are already practised, and techniques whose practice keeps failing.
 
 ## Rules
 - Lessons and readings say how it's done; practice records say how it went. A claim about the owner's results cites a practice record, never a lesson.

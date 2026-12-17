@@ -1,0 +1,41 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.path != this.file.path
+    - file.hasLink(this.file)
+    - not:
+        - file.basename.endsWith(".template")
+formulas:
+  picture: if(cover, cover, thumbnail)
+properties:
+  file.name:
+    displayName: Note
+  note.type:
+    displayName: Type
+  note.description:
+    displayName: Description
+views:
+  - type: table
+    name: Table
+    order:
+      - file.name
+      - type
+      - description
+      - tags
+    sort:
+      - property: type
+        direction: ASC
+    columnSize:
+      note.description: 457
+  - type: cards
+    name: Cards
+    order:
+      - file.name
+      - description
+    sort:
+      - property: file.name
+        direction: ASC
+    image: formula.picture
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220

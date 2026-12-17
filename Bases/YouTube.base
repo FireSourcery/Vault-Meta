@@ -40,8 +40,12 @@ views:
       - domain
       - source
     sort:
+      - property: file.name
+        direction: ASC
       - property: created
         direction: DESC
+    columnSize:
+      file.name: 363
   - type: table
     name: By channel
     groupBy:

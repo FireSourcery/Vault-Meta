@@ -21,7 +21,7 @@ The rules that every vault built on Meta shares. Each vault's own guide adds wha
 - Every new note starts with properties:
   ```yaml
   ---
-  type: note        # note | project | area | issue | source | concept | analysis | synthesis | domain | person | organization | tool | product | channel | devlog | snippet | index | review | todo | prompt | dashboard | thinking | zettel | suggestion | account | decision | class | doc | agent-context
+  type: note        # note | project | area | issue | source | concept | analysis | synthesis | domain | person | organization | tool | product | channel | devlog | snippet | index | review | todo | prompt | dashboard | thinking | zettel | suggestion | account | decision | class | doc | agent-context | principle
   created: YYYY-MM-DD
   tags: []
   created_by: claude
@@ -42,7 +42,7 @@ The rules that every vault built on Meta shares. Each vault's own guide adds wha
 - When sources disagree or you're unsure, say so in a `> [!question]` callout instead of silently picking a side.
 
 ## Domains
-- Notes name their domains as a list of links: `domain: ["[[Motor.domain]]", "[[Coding.domain]]"]`. Give `domain` to every new project, area, issue, entity, concept, source summary, synthesis, analysis, clipping, resource, snippet and dev log. Don't add it to notes in any `raw/` or `Thinking/` folder, or in `Daily/`.
+- Notes name their domains as a list of links: `domain: ["[[Motor.domain]]", "[[Coding.domain]]"]`. Give `domain` to every new project, area, issue, entity, concept, source summary, synthesis, analysis, clipping, resource, snippet, dev log and principle. Don't add it to notes in any `raw/` or `Thinking/` folder, or in `Daily/`.
 - Pick from the existing hubs, the `type: domain` notes listed by `Meta/Domains/Domains.md`. A hub can sit in any folder; Meta's default hubs are in `Meta/Domains/`. Propose a new domain instead of creating one.
 - A wiki page lives in the domain folder of its first domain, if that domain has one.  
 - Domain hubs are named `<Domain>.domain.md` and linked as `[[Motor.domain]]`. A domain folder keeps the plain name (`Motor/`).
@@ -81,7 +81,8 @@ These files in `Meta/Claude/` are part of this guide. Before the task one covers
 
 | Task                                                                                  | Read                                                                                   |
 | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Writing or editing a wiki page (source summary, entity, concept, synthesis, analysis) | [[Wiki Pages]] (`Meta/Claude/Wiki Pages.md`)                                           |
+| Writing or restructuring a note read as a piece of writing: design note, rule file, guide, reference note, wiki page | [[Documents]] (`Meta/Claude/Documents.md`)                   |
+| Writing or editing a wiki page (source summary, entity, concept, synthesis, analysis) | [[Wiki Pages]] (`Meta/Claude/Wiki Pages.md`), after [[Documents]]                      |
 | Drawing or redrawing a wiki page's visual layer or cover                              | [[Visual Layers]] (`Meta/Claude/Visual Layers.md`), after [[Wiki Pages]]               |
 | Filing into a domain folder, proposing a domain, or a new domain folder appears       | [[Domain Folders]] (`Meta/Claude/Domain Folders.md`)                                   |
 | Ingesting a textbook or long technical source (math, computer science, engineering)   | [[Textbooks and Technical Sources]] (`Meta/Claude/Textbooks and Technical Sources.md`) |

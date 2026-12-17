@@ -89,7 +89,9 @@ views:
       - property: status
         direction: ASC
     columnSize:
-      formula.status_icon: 40
+      formula.status_icon: 57
+      file.name: 183
+      file.folder: 176
   - type: kanban
     name: By folder
     filters:

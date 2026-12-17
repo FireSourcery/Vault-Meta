@@ -1,0 +1,40 @@
+filters:
+  and:
+    - file.ext == "md"
+    - type == "principle"
+    - not:
+        - file.basename.endsWith(".template")
+        - file.inFolder(".trash")
+properties:
+  file.name:
+    displayName: Principle
+  note.description:
+    displayName: Statement
+  note.author:
+    displayName: Author
+  note.year:
+    displayName: Year
+  note.domain:
+    displayName: Domain
+views:
+  - type: table
+    name: All principles
+    order:
+      - file.name
+      - description
+      - author
+      - year
+      - domain
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: By year
+    order:
+      - year
+      - file.name
+      - author
+      - description
+    sort:
+      - property: year
+        direction: ASC

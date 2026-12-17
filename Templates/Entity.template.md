@@ -1,17 +1,15 @@
 ---
 type: tool
 fileClass: Entity.class
-created: "{{date:YYYY-MM-DD}}"
 aliases: []
 domain: []
 url:
-sources: []
-related: []
 cover:
 tags:
   - entity
 description:
 created_by: claude
+created: "{{date:YYYY-MM-DD}}"
 ---
 
 %% Set `type` to person, organization, tool, product or channel. Create the page only if the entity is central to a source or appears in two or more. %%
@@ -20,8 +18,25 @@ created_by: claude
 > Who or what this is.
 
 ## Overview
-%% Sourced facts only, in one layer: cite each claim with a footnote, `claim[^author-page]`, defined at the end of the page. Never cite wiki/analyses/. Concepts and entities it connects to go in `related`. Leave `cover` empty until a picture is chosen for this kind of entity. %%
+%% Sourced facts only, with no visual layer: cite each claim with a footnote, `claim[^author-page]`, defined at the very end of the page, after the trailer. Never cite wiki/analyses/. Concepts and entities it connects to go under Connections. Leave `cover` empty until a picture is chosen for this kind of entity. %%
+ 
+---
 
-## Clippings
-%% Clippings whose author is this page. Delete this section for entities that don't author anything. %%
-![[Meta/Bases/Clippings.base#By this author]] 
+## Connections
+
+### Concepts
+- 
+
+### Related Entities
+- 
+
+## Sources
+%% Each source page this page draws on, with what it gives the page: the sections and pages cited, or for a save, the line it quotes. %%
+- 
+
+---
+
+## Links
+%% Every note that links here, sorted by type, so a relation such as authorship shows. A link that needs a reason goes under Connections instead. %%
+![[Backlinks Lens.base]]
+
