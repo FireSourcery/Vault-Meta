@@ -164,7 +164,7 @@ Both filter on `this`, the note that embeds them, so one file serves every page 
 
 | Kind | Named | Lists, on the page that embeds it | Filter | Examples |
 | --- | --- | --- | --- | --- |
-| **Tracker** | `<Name>.tracker.base` | The notes that link the page, in the body or a list property | `file.hasLink(this.file)`, `list(domain).contains(this)` | [[Backlinks.tracker.base]], [[Domain.tracker.base]], [[Saves.tracker.base]], [[Issue Relationships.tracker.base]] |
+| **Tracker** | `<Name>.tracker.base` | The notes that link the page, in the body or a list property | `file.hasLink(this.file)`, `list(domain).contains(this)` | [[Backlinks.tracker.base]], [[Domain.tracker.base]], [[Save.tracker.base]], [[Issue Relationships.tracker.base]] |
 | **Lens** | `<Name> Lens.base` | The notes in or below the page's folder | `file.inFolder(this.file.folder)` | [[Wiki Lens.base]], [[Area Lens.base]] |
 
 ```yaml

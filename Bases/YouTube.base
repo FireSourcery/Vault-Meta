@@ -37,15 +37,17 @@ views:
       - published
       - created
       - people
-      - domain
       - source
+      - domain
+      - file.folder
     sort:
       - property: file.name
         direction: ASC
       - property: created
         direction: DESC
     columnSize:
-      file.name: 363
+      file.name: 407
+      note.author: 125
   - type: table
     name: By channel
     groupBy:

@@ -419,10 +419,11 @@ def mtime(vault: str, rel: str) -> float:
         return 0.0
 
 
-MIRROR_EMPTY = ("misplaced", "stale_covers", "nested_covers", "reserved", "unresolved", "waiting")
+MIRROR_EMPTY = ("misplaced", "stale_covers", "nested_covers", "reserved", "unresolved", "waiting", "no_book_page")
 MIRROR_LABELS = {"stale_covers": "stale covers", "waiting": "pages waiting on a cover page",
                  "nested_covers": "nested covers", "reserved": "reserved raw folder names",
-                 "unresolved": "sources that can't be placed"}
+                 "unresolved": "sources that can't be placed",
+                 "no_book_page": "raw files with several pages and no book page"}
 
 
 def mirror_summary(m: dict) -> str:
@@ -441,7 +442,12 @@ def mirror_check(files: list[str], notes: dict, R: Resolver, cfg: dict, domain_f
     mirror, and pages from anywhere inside the folder sit there too, flat. Any other page sits at the
     mirror of its raw file's folder, found through the first entry of `source_key`. Folders named in
     `collections` hold pages with nothing behind them in raw: they're skipped, and a raw folder with one
-    of those names is reported, since its pages would vanish into the collection."""
+    of those names is reported, since its pages would vanish into the collection.
+
+    A raw file with several pages, such as a textbook with a page per chapter, gets a folder of its own
+    inside that mirror, named after its book page: the page named like its own folder there, or else
+    the one page that links all the others. With neither, the file is reported under `no_book_page`
+    and its pages aren't placed."""
     out: dict[str, list] = {k: [] for k in MIRROR_EMPTY}
     pairs: list[tuple[str, str]] = []
     for raw_root, src_root in cfg["pairs"]:
@@ -526,13 +532,29 @@ def mirror_check(files: list[str], notes: dict, R: Resolver, cfg: dict, domain_f
     def raw_pair(rel: str) -> tuple[str, str] | None:
         return next(((r, s) for r, s in pairs if inside(rel, r) is not None), None)
 
+    def book_page(group: list[str], base: str) -> str | None:
+        """The name of the page for the whole source among `group`, the pages of one raw file."""
+        for p in group:  # already the folder note of a folder directly in `base`
+            d = posixpath.dirname(p)
+            if norm(posixpath.dirname(d)) == norm(base) and norm(basename(d)) == norm(stem(p)):
+                return stem(p)
+        linking = []
+        for p in group:  # else the one page that links every other page of the file
+            targets = {hits[0] for L in notes[p].links if (hits := R.resolve(L.target, p, L.kind))}
+            if all(q in targets for q in group if q != p):
+                linking.append(p)
+        return stem(linking[0]) if len(linking) == 1 else None
+
+    placed: list[tuple[str, str]] = []  # (page, the folder it belongs in)
+    by_file: dict[str, list[str]] = defaultdict(list)  # raw file -> the pages compiled from it
+    base_of: dict[str, str] = {}  # raw file -> the mirror of its folder
     for rel, raw_root, src_root in pages:
         if rel in cover_of:
             r, s, folder = cover_of[rel]
             outer, outer_page = unit(r, folder)
             if outer_page and outer_page != rel:
                 out["nested_covers"].append({"page": rel, "inside": outer_page})
-            expected = mirror_of(s, outer)
+            placed.append((rel, mirror_of(s, outer)))
         else:
             if first_value(rel, ckey):
                 continue  # a cover whose folder couldn't be found: reported under stale_covers
@@ -558,7 +580,22 @@ def mirror_check(files: list[str], notes: dict, R: Resolver, cfg: dict, domain_f
             if pair is None:
                 continue  # a source outside raw/, such as a Thinking note
             r, s = pair
-            expected = mirror_of(s, unit(r, posixpath.dirname(inside(hits[0], r)))[0])
+            by_file[hits[0]].append(rel)
+            base_of[hits[0]] = mirror_of(s, unit(r, posixpath.dirname(inside(hits[0], r)))[0])
+
+    # A raw file with several pages: they share a folder of their own, named after the book page
+    for raw_file, group in sorted(by_file.items()):
+        base = base_of[raw_file]
+        if len(group) == 1:
+            placed.append((group[0], base))
+            continue
+        name = book_page(group, base)
+        if name is None:
+            out["no_book_page"].append({"source": raw_file, "expected": base, "pages": sorted(group)})
+            continue
+        placed += [(p, f"{base}/{name}") for p in group]
+
+    for rel, expected in sorted(placed):
         now = posixpath.dirname(rel)
         if norm(now) != norm(expected):
             out["misplaced"].append({"page": rel, "now": now, "expected": expected})
@@ -1118,6 +1155,14 @@ def render(r: dict, limit: int, config_note: str, wanted_min: int) -> str:
                   "Not placed until their cover page's `covers` points at a folder again. Fix that first, then re-run.", ""]
             L += [f"- `{x['page']}` waits on `{x['cover']}`" for x in cap(mi["waiting"])]
             more(mi["waiting"])
+            L.append("")
+        if mi["no_book_page"]:
+            L += [f"**Raw files with several pages and no book page ({len(mi['no_book_page'])})**", "",
+                  "Their pages share a folder of their own, named after a page for the whole source, such as a "
+                  "textbook's book page, which none of them is yet. Write it, then re-run.", ""]
+            L += [f"- `{x['source']}`: {len(x['pages'])} pages, to share a folder in `{x['expected']}/`"
+                  for x in cap(mi["no_book_page"])]
+            more(mi["no_book_page"])
             L.append("")
         if mi["nested_covers"]:
             L += [f"**Cover pages inside another cover's folder ({len(mi['nested_covers'])})**", ""]

@@ -18,7 +18,7 @@ What each check looks for:
 - **Missing properties**: notes without `type`, `created` or `tags`
 - **Stale projects**: `status: active` but untouched for 30+ days
 - **Missing descriptions** (vaults whose `CLAUDE.md` gives wiki pages a `description`): pages without the one-line `description` their index Bases show
-- **Misplaced sources** (vaults whose source pages mirror `raw/`): source pages that aren't at the mirror of their raw folder, cover pages whose folder moved, and sources that can't be placed. The fix is a move through Obsidian, so links follow, or a corrected `covers` or `source`; ask before moving more than 10.
+- **Misplaced sources** (vaults whose source pages mirror `raw/`): source pages that aren't at the mirror of their raw folder (or in the book folder inside it, for a raw file with several pages), cover pages whose folder moved, sources that can't be placed, and raw files with several pages but no book page to name their folder. The fix is a move through Obsidian, so links follow, or a corrected `covers` or `source`; ask before moving more than 10.
 - **Index drift** (vaults with a hand-written index): wiki pages missing from `wiki/index.md`, or index entries that point nowhere
 - **Evidence leaks**: concept pages that cite `wiki/analyses/` as a source
 - **Done reminders**: checked items in `Todo/`, only while this vault's `CLAUDE.md` says checked items get deleted (the fix is deleting them, never archiving)

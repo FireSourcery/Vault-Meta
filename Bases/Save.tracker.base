@@ -33,6 +33,9 @@ properties:
 views:
   - type: cards
     name: Saves
+    groupBy:
+      property: formula.platform
+      direction: ASC
     order:
       - file.name
       - formula.by

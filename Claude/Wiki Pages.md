@@ -46,6 +46,7 @@ Each part is one feature's contribution to the page, as [[Documents#Content Firs
 - An analysis keeps its sections (Inputs, What the inputs say, What follows…) in its prose part.
 - Use no other `---` in the body, so the Slides plugin shows one page per part.
 - A possible error noticed while editing a page (a slip, a sum that doesn't add up, a claim without a source) goes in a `> [!question] Claude's note: …` callout right after the block where it occurs. The text it questions stays as it is.
+- **A page that saves name lists them in `## Saves`,** which embeds `![[Save.tracker.base]]`, at the end of its prose part. One embed per page, so a change to how saves are found or shown goes in that one file.
 - A concept page with too little prose to picture, such as a topic hub that lists saves, keeps only its callout above the first rule. Its card shows a save's thumbnail.
 - Entity pages have no visual layer. A kind of entity that would gain from a visual, such as a timeline, is decided when it comes up.
 - **Citations are footnotes** on concept, entity, synthesis and analysis pages, in every layer: `[^smith-13]` after the claim, and `[^smith-13]: [[<source page>#<section>|Smith pp. 13–16]]` at the end of the page. Name a footnote after its source and page, and reuse it for the same citation. A footnote's text names its source as well as the page ("Smith p. 185", not "p. 185"); a PDF cited directly takes the name set for it under `pdf_authors` in `Meta/Claude/Wiki Layout/wiki-layout.toml`.
