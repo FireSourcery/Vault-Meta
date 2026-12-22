@@ -20,6 +20,8 @@ Sources on one domain, and a wiki compiled from them. It is one module of an Obs
 | `wiki/Generic index.md`    | For Claude: every wiki page with its one-line description, as plain text, generated from the pages and split into parts when large |
 | `Generic Dashboard.md`     | For the owner: Obsidian database views of the same pages, from Meta's `Wiki Lens.base` or a Base of the module's own beside it     |
 
+**More folders can be added under `wiki/`** beside these when it makes sense, such as for a kind of page that none of them holds. Ask the user for permission first. Once added, a folder gets its row in this table and its line in `tree.txt`.
+
 The same folders as a tree, for tools that build them: `tree.txt`. Git keeps no empty folders, so the template ships none.
 
 ## Pages

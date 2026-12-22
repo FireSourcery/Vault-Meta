@@ -1,0 +1,76 @@
+filters:
+  and:
+    - file.ext == "md"
+    - or:
+        - file.hasTag("clip-blocked")
+        - file.hasTag("clip-error")
+        - file.hasTag("dead-link")
+formulas:
+  link: if(url, url, source)
+properties:
+  formula.link:
+    displayName: Link
+  file.folder:
+    displayName: Collection
+views:
+  - type: table
+    name: Blocked
+    filters:
+      and:
+        - file.hasTag("clip-blocked")
+        - not:
+            - if(url, url.contains("reddit.com"), false)
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - formula.link
+      - created
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 319
+  - type: table
+    name: Reddit
+    filters:
+      and:
+        - file.hasTag("clip-blocked")
+        - if(url, url.contains("reddit.com"), false)
+    order:
+      - file.name
+      - formula.link
+      - file.folder
+      - created
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Errors
+    filters:
+      and:
+        - file.hasTag("clip-error")
+    order:
+      - file.name
+      - formula.link
+      - file.folder
+      - created
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Dead links
+    filters:
+      and:
+        - file.hasTag("dead-link")
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - formula.link
+      - created
+    sort:
+      - property: file.name
+        direction: ASC

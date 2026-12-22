@@ -1,0 +1,80 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.hasTag("bookmark")
+properties:
+  file.folder:
+    displayName: Collection
+  note.url:
+    displayName: Link
+  note.created:
+    displayName: Saved
+views:
+  - type: cards
+    name: Gallery
+    order:
+      - file.name
+      - description
+    sort:
+      - property: file.folder
+        direction: ASC
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+  - type: dynamic-views-masonry
+    name: Image wall
+    filters:
+      not:
+        - cover.isEmpty()
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+    sort:
+      - property: created
+        direction: DESC
+    imageProperty: note.cover
+    showFileImages: never
+    imageFormat: poster
+    imageFit: contain
+    imageRatio: 2.5
+    cardSize: 240
+    id: 8xgtio-Image wall
+  - type: table
+    name: By collection
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - url
+      - description
+      - created
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Table
+    order:
+      - file.name
+      - url
+      - file.folder
+      - created
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: cards
+    name: Recently saved
+    order:
+      - file.name
+      - description
+    sort:
+      - property: created
+        direction: DESC
+    limit: 60
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220

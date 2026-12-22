@@ -8,7 +8,7 @@ created_by: claude
 
 # Marketing Dashboard
 
-For Claude, the same pages as plain text: [[Meta/Module Templates/Team/wiki/Marketing index]].
+For Claude, the same pages as plain text: [[Marketing index]].
 
 The Marketing module's wiki in its `wiki/` folder, listed from each page's `description`. The lists below update themselves.
 
@@ -16,4 +16,4 @@ The Marketing module's wiki in its `wiki/` folder, listed from each page's `desc
 - Brand assets: the team's Branding module
 
 ## Pages
-![[Meta/Module Templates/Team/Marketing Wiki.base]]
+![[Marketing Wiki.base]]

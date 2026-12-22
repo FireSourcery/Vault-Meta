@@ -2,7 +2,7 @@
 type: doc
 fileClass: Doc.class
 created: 2026-12-03
-updated: 2026-12-11
+updated: 2026-12-22
 domain:
   - "[[AI.domain]]"
   - "[[Coding.domain]]"
@@ -148,7 +148,7 @@ A module with a wiki, such as `Coding/`, cloned on its own and opened as a vault
 | Costs | Run `mount` again after Meta moves | One more clone to pull |
 
 ### Both ways mark the folder as its own vault root.
-`mount` takes a target that holds a `CLAUDE.md` and a `wiki/` folder as a module vault. When Meta is among the modules it maps there, it writes `VAULT_ROOT_DIR` (the module vault) and `VAULT_META_DIR` (Meta's folder) into the `env` block of the module vault's `.claude/settings.local.json`: the **module vault marker**. The vault scripts read it, or find the cloned `Meta/CLAUDE.md`, and treat the module vault as the vault root, so they never reach a Root Vault that `VAULT_ROOT_DIR` in the user settings may name. `CLAUDE.local.md` gains a line saying that a path starting `Meta/` means the mapped folder, so Meta's rules read the same in either way.
+`mount` takes a target that holds a `CLAUDE.md` and a `wiki/` folder as a module vault. When Meta is among the modules it maps there, it writes `VAULT_ROOT_DIR` (the module vault) and `VAULT_META_DIR` (Meta's folder) into the `env` block of the module vault's `.claude/settings.local.json`: the **module vault marker**. The vault scripts read it, or find the cloned `Meta/CLAUDE.md`, and treat the module vault as the vault root, so they never reach a Root Vault that `VAULT_ROOT_DIR` in the user settings may name. The table of local paths in `CLAUDE.local.md` says that a path starting `Meta/` means the mapped folder, so Meta's rules read the same in either way.
 
 ### Mapped, module vaults can share one Meta; cloned gives Obsidian the rest.
 Mapped, the module vaults on a machine can all read the same Meta, so one pull updates them all, though each `mount` can name a different one. But Obsidian's vault ends at the module vault's folder, so a Meta mapped from elsewhere is outside it: the templates, the Fileclass classes and the Bases are missing, and wiki covers can't be rendered there. A clone puts them back, at the price of one more repository to pull. A junction to a shared Meta would give Obsidian the same files without a clone, but Claude follows a junction to the real folder and loads the guides above it ([[Modular Vault Constraints]]), so a junction into a Root Vault would bring the Root Vault's guide too.

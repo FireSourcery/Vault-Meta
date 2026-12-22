@@ -1,14 +1,14 @@
 ---
 type: principle
 fileClass: Principle.class
-created: "{{date:YYYY-MM-DD}}"
 aliases: []
 tags: []
-created_by: me
 description:
 author: []
 year:
 domain: []
+created: "{{date:YYYY-MM-DD}}"
+created_by: me
 ---
 
 ## Statement

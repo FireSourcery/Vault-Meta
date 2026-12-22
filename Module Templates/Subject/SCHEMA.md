@@ -22,6 +22,8 @@ A hobby or a course, learned over time: the lessons and readings it is learned f
 | `wiki/Subject index.md` | For Claude: every wiki page with its one-line description, as plain text, generated from the pages and split into parts when large | A script |
 | `wiki/Subject Wiki.base`, `wiki/Subject Dashboard.md` | For the owner: Obsidian database views of the same pages | Claude |
 
+**More folders can be added under `wiki/`** beside these when it makes sense, such as for a kind of page that none of them holds. Ask the user for permission first. Once added, a folder gets its row in this table and its line in `tree.txt`.
+
 The same folders as a tree, for tools that build them: `tree.txt`. Git keeps no empty folders, so the template ships none.
 
 ## Pages

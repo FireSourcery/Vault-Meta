@@ -63,7 +63,7 @@ Only names other than `Meta` need a Root Vault, so a module vault that maps only
 ### What it writes
 | Where | What |
 |---|---|
-| `CLAUDE.local.md` | One block of its own, replaced on each run; text outside it is kept. It holds a line naming the Root Vault, when one is used (below); a line saying that a path starting `Meta/` means the Meta folder found, when Meta is mapped; a line saying TARGET is its own vault root, when it is a module vault that maps Meta; and an `@` import of each module's guide |
+| `CLAUDE.local.md` | One block of its own, replaced on each run; text outside it is kept. It holds a table of local paths, then an `@` import of each module's guide. The table's rows: TARGET as its own vault root, when it is a module vault that maps Meta; the Root Vault, when one is used (below); the folder that a path starting `Meta/` means, when Meta is mapped; and each other module |
 | `additionalDirectories` | Each module folder outside TARGET. The folders an earlier run imported, and any folder inside the Root Vault, are replaced; others are kept |
 | `deny` | `Edit` on Meta's folder, so Meta is read only here, a clone inside TARGET included; and, when a Root Vault is used, its project-relative `Read` and `Edit` denies, such as `Read(/Private/)`, rewritten as absolute rules. Rules its settings already write with an absolute path (`//…`) aren't carried: add the ones TARGET needs by hand. An earlier run's Meta deny is replaced; a deny added by hand is kept |
 | `env`, in a module vault that maps Meta | The **module vault marker**: `VAULT_ROOT_DIR` is TARGET and `VAULT_META_DIR` is Meta's folder. The vault scripts read it and treat TARGET as the vault root, never the Root Vault in the user settings. A later run that doesn't map Meta removes it, unless `VAULT_ROOT_DIR` names another folder |
@@ -71,7 +71,7 @@ Only names other than `Meta` need a Root Vault, so a module vault that maps only
 
 The last four rows are in `.claude/settings.local.json`. Both files, as written for a project workspace, an agent workspace and a module vault with Meta mapped or cloned: `examples/mount/`.
 
-**A Root Vault is used** when `--vault` names it, a name resolves under it, or a mapped folder, Meta among them, sits inside it. One that is only found, such as an unrelated `$VAULT_ROOT_DIR` while a module vault maps its own clone of Meta, is neither named in the block nor fenced.
+**A Root Vault is used** when `--vault` names it, a name resolves under it, or a mapped folder, Meta among them, sits inside it. One that is only found, such as an unrelated `$VAULT_ROOT_DIR` while a module vault maps its own clone of Meta, is neither named in the block nor fenced. A module vault that takes only Meta from a Root Vault is fenced, but its block doesn't name the Root Vault.
 
 ### When it stops
 `mount` writes nothing, and says why, when:

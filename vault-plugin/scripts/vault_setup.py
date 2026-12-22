@@ -34,17 +34,18 @@ mount   A project, agent or module vault outside the Root Vault, that reads some
                                   down, skipping dot-folders
         Writes:
           CLAUDE.local.md         one block of its own, text outside it kept:
-                                  a line naming the Root Vault (when one is
-                                  used: --vault names it, a name resolves
-                                  under it, or a mapped folder, Meta among
-                                  them, is inside it; one merely found isn't
-                                  used); a line saying that a path starting
-                                  Meta/ means the Meta folder found (when Meta
-                                  is among the modules); a line saying that
-                                  TARGET is a module vault, its own vault root
+                                  a table of local paths, then an @ import of
+                                  each module's CLAUDE.md. The table's rows:
+                                  TARGET, as a module vault, its own vault root
                                   (when it is one and Meta is among the
-                                  modules); and an @ import of each module's
-                                  CLAUDE.md
+                                  modules); the Root Vault (when one is used:
+                                  --vault names it, a name resolves under it,
+                                  or a mapped folder, Meta among them, is
+                                  inside it; one merely found isn't used, and a
+                                  module vault that takes only Meta from one
+                                  doesn't name it); the folder that a path
+                                  starting Meta/ means (when Meta is among the
+                                  modules); and each other module
           .claude/settings.local.json
                                   permissions.additionalDirectories: each module
                                   folder not inside TARGET, replacing the
@@ -106,8 +107,10 @@ GUIDE_HEADING = "# Vault guide for Claude"
 ROOT_IMPORT = "@Meta/CLAUDE.md"
 # One import line of mount's block: its label, then the folder's guide.
 IMPORT_LINE = re.compile(r"^- [^:]+: @(.+)/CLAUDE\.md$")
-# The line of mount's block that says where Meta is mapped from.
-META_LINE = re.compile(r"^Meta is mapped from `([^`]+)`:")
+# What the row of mount's block that says where Meta is mapped from is named.
+META_ROW = "A path starting `Meta/`, in any guide or command"
+# That row, or the line that said it in blocks from before the table.
+META_LINE = re.compile(r"^(?:\| " + re.escape(META_ROW) + r" \| |Meta is mapped from )`([^`]+)`")
 LOCAL_GUIDE_NAME = "CLAUDE.local.md"
 LOCAL_SETTINGS_NAME = ".claude/settings.local.json"
 
@@ -347,18 +350,19 @@ def safe_norm(path: str) -> str | None:
 
 
 def local_guide(old: str, found: list[tuple[str, Path]], root_vault: Path | None, meta: Path | None,
-                module_vault: bool) -> str:
-    """CLAUDE.local.md with mount's block written or replaced: each line only when it applies."""
+                module_vault: Path | None) -> str:
+    """CLAUDE.local.md with mount's block written or replaced: a table of local paths, each row only
+    when it applies, then the imports, which stay outside the table so that Claude Code reads them."""
+    rows = [("This folder, a module vault: it is its own vault root", module_vault),
+            ("The Root Vault", root_vault), (META_ROW, meta)]
+    rows += [(name, folder) for name, folder in found if meta is None or norm(folder) != norm(meta)]
+    rows = [f"| {name} | `{folder.as_posix()}` |" for name, folder in rows if folder]
     lines = [BLOCK_START]
-    if root_vault:
-        lines.append(f"The Root Vault at `{root_vault.as_posix()}` is mapped here.")
-    if meta:
-        lines.append(f"Meta is mapped from `{meta.as_posix()}`: a path starting `Meta/` in any guide or "
-                     "command means that folder.")
-    if module_vault:
-        lines.append("This folder is a module vault: it is its own vault root.")
-    # A colon in a label would end it early in previous_mounts' parse.
-    lines += [f"- {name.replace(':', '_')}: @{(folder / 'CLAUDE.md').as_posix()}" for name, folder in found]
+    if rows:
+        lines += ["| Where | Local path |", "| --- | --- |", *rows]
+    if found:
+        # A colon in a label would end it early in previous_mounts' parse.
+        lines += ["", *(f"- {name.replace(':', '_')}: @{(folder / 'CLAUDE.md').as_posix()}" for name, folder in found)]
     block = "\n".join([*lines, BLOCK_END])
     if BLOCK.search(old):
         return BLOCK.sub(lambda _: block, old, count=1)
@@ -375,7 +379,7 @@ def previous_mounts(old: str) -> list[Path]:
 
 
 def previous_meta(old: str) -> Path | None:
-    """The Meta an earlier block said it mapped. That line is written exactly when the Meta deny is,
+    """The Meta an earlier block said it mapped. That row is written exactly when the Meta deny is,
     so it names the one deny mount wrote; an entry added by hand is never named by it."""
     block = BLOCK.search(old)
     hits = (META_LINE.match(line.strip()) for line in block.group(0).splitlines()) if block else ()
@@ -456,7 +460,12 @@ def mount(target: Path, modules: list[str], vault_arg: str | None, meta_arg: str
     old = guide_file.read_text(encoding="utf-8") if guide_file.is_file() else ""
     mounted = previous_mounts(old)
     marker = meta_found and is_module_vault(target)
-    guide = local_guide(old, found, vault, meta if meta_found else None, marker)
+    # A module vault that takes nothing but Meta from a Root Vault is set up without one: it gets the
+    # fence, since Meta's folder leads there, but its guide doesn't name it.
+    from_vault = vault and (vault_arg or named or any(
+        inside(str(f), vault) for f in folders if not (marker and norm(f) == norm(meta))))
+    guide = local_guide(old, found, vault if from_vault else None, meta if meta_found else None,
+                        target if marker else None)
 
     settings_file = target / LOCAL_SETTINGS_NAME
     settings = read_json(settings_file)

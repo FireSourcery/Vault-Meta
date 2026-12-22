@@ -6,8 +6,8 @@ What `vault_setup.py mount` writes for each kind of target, written by the scrip
 |---|---|---|---|
 | Project workspace | `project-workspace/` | `mount D:/Code/firmware Coding Motor` | Module guides only: no Meta, so no Meta deny and no marker. The Root Vault's denies, since its modules are used |
 | Agent workspace | `agent-workspace/` | `mount D:/Agents/researcher Meta Personal --plugin` | Meta's rules loaded and Meta read only; the vault plugin declared and turned on |
-| Module vault, Meta mapped | `module-vault-mapped/` | `mount D:/Repos/Coding Meta` | The module vault marker in `env`; Meta added and read only; the Root Vault named, since Meta sits in it |
-| Module vault, Meta cloned | `module-vault-cloned/` | `mount D:/Repos/Motor Meta --meta D:/Repos/Motor/Meta` | No added folder, since Meta is inside the target; no Root Vault used, so neither its line nor its denies |
+| Module vault, Meta mapped | `module-vault-mapped/` | `mount D:/Repos/Coding Meta` | The module vault marker in `env`; Meta added and read only; the Root Vault's denies, since Meta sits in it, but no row naming it, since only Meta comes from it |
+| Module vault, Meta cloned | `module-vault-cloned/` | `mount D:/Repos/Motor Meta --meta D:/Repos/Motor/Meta` | No added folder, since Meta is inside the target; no Root Vault used, so neither its row nor its denies |
 
 Each folder holds the two files `mount` writes into the target:
 
