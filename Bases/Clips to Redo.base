@@ -6,7 +6,7 @@ filters:
         - file.hasTag("clip-error")
         - file.hasTag("dead-link")
 formulas:
-  link: if(url, url, source)
+  link: if(url, url, if(source_url, source_url, source))
 properties:
   formula.link:
     displayName: Link

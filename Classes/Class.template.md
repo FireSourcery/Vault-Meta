@@ -44,8 +44,8 @@ The `##` headings every note of this type has, in this order, and what each hold
 |  |  |
 
 ## Formulas
-What the type's Base and the trackers and lenses that list it compute. Each expression lives in its Base; this says what it gives.
-%% One row per formula in the type's Base, and in any tracker, lens or other Base that lists notes of this type. Say what the formula gives and which views use it; never copy the expression, which the Base holds. A formula with the same name in two Bases but a different expression gets a row for each. With none, write "No Base computes a formula for this type yet." %%
+What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.
+%% One row per formula in the type's Base, and in any tracker, explorer or other Base that lists notes of this type. Say what the formula gives and which views use it; never copy the expression, which the Base holds. A formula with the same name in two Bases but a different expression gets a row for each. With none, write "No Base computes a formula for this type yet." %%
 
 | Formula | Base | Gives |
 |---|---|---|

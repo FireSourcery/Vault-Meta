@@ -1,0 +1,39 @@
+filters:
+  and:
+    - file.inFolder(this.file.folder)
+    - '["py", "ps1", "psm1", "cmd", "bat", "sh", "js", "mjs", "cjs", "ts"].contains(file.ext)'
+    - not:
+        - file.folder.startsWith(".")
+        - file.folder.contains("/.")
+properties:
+  file.name:
+    displayName: Script
+  file.folder:
+    displayName: Folder
+views:
+  - type: table
+    name: All
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - file.folder
+    sort:
+      - property: file.folder
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Launchers
+    filters:
+      and:
+        - '["cmd", "bat", "ps1"].contains(file.ext)'
+    order:
+      - file.name
+      - file.folder
+    sort:
+      - property: file.folder
+        direction: ASC
+      - property: file.name
+        direction: ASC

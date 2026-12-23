@@ -1,0 +1,57 @@
+filters:
+  and:
+    - file.inFolder(this.file.folder)
+    - file.ext == "md"
+    - type == "project" || type == "idea"
+    - file.path != this.file.path
+    - not:
+        - file.basename.endsWith(".template")
+        - file.inFolder(".trash")
+properties:
+  file.name:
+    displayName: Name
+  file.folder:
+    displayName: Folder
+  note.status:
+    displayName: Status
+  note.priority:
+    displayName: Priority
+  note.effort:
+    displayName: Effort
+  note.domain:
+    displayName: Domain
+  note.due:
+    displayName: Due
+views:
+  - type: kanban
+    name: Pipeline
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - idea
+      - planning
+      - active
+      - on-hold
+      - completed
+      - dropped
+      - archived
+    order:
+      - file.name
+      - effort
+      - domain
+    columnWidth: 220
+  - type: table
+    name: Table
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - priority
+      - effort
+      - due
+      - file.folder
+    sort:
+      - property: file.name
+        direction: ASC

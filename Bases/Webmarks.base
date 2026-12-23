@@ -41,7 +41,9 @@ views:
     imageFit: contain
     imageRatio: 2.5
     cardSize: 240
+    embeddedHeight: "1000"
     id: 8xgtio-Image wall
+    newView: false
   - type: table
     name: By collection
     groupBy:

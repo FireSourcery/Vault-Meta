@@ -58,7 +58,7 @@ Claude may append a dated `> [!claude] Clarified` callout to a zettel: a sharper
 No `##` headings: the body is the idea, in prose.
 
 ## Formulas
-What the type's Base and the trackers and lenses that list it compute. Each expression lives in its Base; this says what it gives.
+What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.
 
 | Formula | Base | Gives |
 |---|---|---|

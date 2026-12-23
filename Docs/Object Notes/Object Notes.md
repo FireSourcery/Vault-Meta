@@ -2,7 +2,7 @@
 type: doc
 fileClass: Doc.class
 created: 2026-12-05
-updated: 2026-12-14
+updated: 2026-12-23
 status: draft
 domain:
   - "[[AI.domain]]"
@@ -58,7 +58,7 @@ The three are named alike, so any one leads to the other two wherever Meta sits.
 | Meeting | `Meeting` template, class and Base | — | A meeting, in `wiki/meetings/` | A meeting: attendees, notes and follow-ups, in `wiki/meetings/` |
 | Decision | `type: decision`; no template yet | — | A decision or a conflict record | A decision: what, why, who, when, and what it `replaces` |
 
-Wiki pages use the same three files as every other object: a template makes the page, a Base lists it, and a class holds its fields where they matter. They differ only in how they arrive, compiled from `raw/` by ingest instead of made by hand, and in where their Bases look: the wiki-wide `Wiki <Category>` Bases find a type inside any `wiki/` folder, and each module's Dashboard embeds a lens of them ([[Base Filters and Views]]).
+Wiki pages use the same three files as every other object: a template makes the page, a Base lists it, and a class holds its fields where they matter. They differ only in how they arrive, compiled from `raw/` by ingest instead of made by hand, and in where their Bases look: the wiki-wide `Wiki <Category>` Bases find a type inside any `wiki/` folder, and each module's Dashboard embeds an explorer of them ([[Base Filters and Views]]).
 
 - **Five types are shared.** Every purpose in [[LLM Wikis by Purpose]] compiles its sources into concepts, entities, an overview and analyses, so one set of templates and the rules in [[Wiki Pages]] serve them all. What changes from one purpose to the next is what a page is about, as the columns show, not its type.
 - **A purpose adds a type when its pages are records.** A meeting's value is its date, attendees and follow-ups; a decision's is when it was made and what it replaces. Those are the fields that get sorted, filtered and checked, so personal and team wikis give meetings and decisions types of their own. A knowledge wiki's pages are mostly prose, so it leans on templates and rules, and adds types only for kinds of source: textbook chapters and saved media.

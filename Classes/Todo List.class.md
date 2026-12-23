@@ -36,7 +36,7 @@ The fields of a to-do list in `Todo/`: one line per item. `focused` puts a list'
 No `##` headings: the body is the list itself, one line per item.
 
 ## Formulas
-What the type's Base and the trackers and lenses that list it compute. Each expression lives in its Base; this says what it gives.
+What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.
 
 | Formula | Base | Gives |
 |---|---|---|

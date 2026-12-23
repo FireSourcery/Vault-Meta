@@ -37,7 +37,7 @@ The rules that every vault built on Meta shares. Each vault's own guide adds wha
 - File names are plain titles (`Spaced Repetition.md`), unique across the vault. Daily notes and reviews use dates.
 - A folder note, the page that opens when its folder is clicked, is named like its folder (`Projects/Projects.md`).  
 - A note's level 1 heading follows its template: a note gets one only if its template has one. A note made without a template takes the same test the templates do ([[Classes and Templates#Title headings]]).
-- Before creating a note, search for an existing one (including `aliases`) and update it instead of duplicating.
+- Before creating a note, search for an existing one (including `aliases`) and update it instead of duplicating. On trial, a concept's focused page in another domain isn't a duplicate ([[Wiki Pages#Kinds of page]]).
 - A list of separate entries (decisions, accounts, projects) is one note per entry, indexed by a Base, never by a table or table of contents kept by hand. Two lists stay hand-kept: the "Read when the task comes up" table below, which is a rule, and a page's table of its own sections.
 - When sources disagree or you're unsure, say so in a `> [!question]` callout instead of silently picking a side.
 

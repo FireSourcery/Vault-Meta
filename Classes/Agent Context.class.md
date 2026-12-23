@@ -48,7 +48,7 @@ The fields of agent context: a file the agent loads and follows as part of `CLAU
 An article, outside the sections trial: its headings follow its task.
 
 ## Formulas
-What the type's Base and the trackers and lenses that list it compute. Each expression lives in its Base; this says what it gives.
+What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.
 
 No Base computes a formula for this type yet.
 

@@ -3,7 +3,7 @@ filters:
     - file.inFolder("Clippings")
     - file.ext == "md"
 formulas:
-  is_video: if(source, source.toString().contains("youtube.com") || source.toString().contains("youtu.be"), false)
+  is_video: if(source_url, source_url.toString().contains("youtube.com") || source_url.toString().contains("youtu.be"), if(source, source.toString().contains("youtube.com") || source.toString().contains("youtu.be"), false))
   age_days: (now() - file.ctime).days
 properties:
   formula.is_video:
@@ -39,7 +39,7 @@ views:
     name: Videos
     filters:
       or:
-        - if(source, source.toString().contains("youtube.com") || source.toString().contains("youtu.be"), false)
+        - if(source_url, source_url.toString().contains("youtube.com") || source_url.toString().contains("youtu.be"), if(source, source.toString().contains("youtube.com") || source.toString().contains("youtu.be"), false))
         - kind == "video"
         - kind == "music"
     order:
@@ -53,7 +53,7 @@ views:
     filters:
       and:
         - not:
-            - if(source, source.toString().contains("youtube.com") || source.toString().contains("youtu.be"), false)
+            - if(source_url, source_url.toString().contains("youtube.com") || source_url.toString().contains("youtu.be"), if(source, source.toString().contains("youtube.com") || source.toString().contains("youtu.be"), false))
         - kind != "video"
         - kind != "music"
     order:

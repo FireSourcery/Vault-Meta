@@ -3,6 +3,8 @@ filters:
     - file.ext == "md"
     - file.path != this.file.path
     - or:
+        - source_platform == "Pinterest"
+        - source_platform == "YouTube"
         - source == "Instagram"
         - source == "X"
         - not:
@@ -15,10 +17,10 @@ filters:
         - list(people).contains(this)
         - file.hasLink(this.file)
 formulas:
-  platform: if(source == "Instagram" || source == "X", source, "YouTube")
-  by: if(source_author, source_author, author)
-  vid: if(video_id, video_id, source.replace(/^.*(?:[?&]v=|youtu\.be\/|shorts\/)([\w-]{11}).*$/, "$1"))
-  picture: if(thumbnail, thumbnail, if(image_local, image_local, if(formula.platform == "YouTube", "https://i.ytimg.com/vi/" + formula.vid + "/mqdefault.jpg", "")))
+  platform: if(source_platform, source_platform, if(source == "Instagram" || source == "X", source, "YouTube"))
+  by: if(source_author, source_author, if(source_author_name, source_author_name, author))
+  vid: if(source_id, source_id, if(video_id, video_id, source.replace(/^.*(?:[?&]v=|youtu\.be\/|shorts\/)([\w-]{11}).*$/, "$1")))
+  picture: if(cover, cover, if(thumbnail, thumbnail, if(image_local, image_local, if(formula.platform == "YouTube", "https://i.ytimg.com/vi/" + formula.vid + "/mqdefault.jpg", ""))))
 properties:
   file.name:
     displayName: Save
@@ -90,6 +92,22 @@ views:
       - description
     sort:
       - property: published
+        direction: DESC
+    image: formula.picture
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+  - type: cards
+    name: Pinterest
+    filters:
+      and:
+        - source_platform == "Pinterest"
+    order:
+      - file.name
+      - formula.by
+      - description
+    sort:
+      - property: saved
         direction: DESC
     image: formula.picture
     imageFit: cover

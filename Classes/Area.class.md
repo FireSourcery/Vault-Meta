@@ -72,19 +72,19 @@ The `##` headings every note of this type has, in this order, and what each hold
 | Section | Holds |
 |---|---|
 | `## Links` | Shortcuts to what I open most. A dashboard can show this section alone with `![[<Area>#Links]]` |
-| `## Sub-areas` | [[Area Lens.base]]'s Sub-areas view: the areas whose `parent` names this one, wherever their folders sit. Each names only its parent, so the areas form a tree |
+| `## Sub-areas` | [[Area.explorer.base]]'s Sub-areas view: the areas whose `parent` names this one, wherever their folders sit. Each names only its parent, so the areas form a tree |
 | `## Inside` | Its Inside view: the area and dashboard notes anywhere below the folder, as cards grouped by the subfolder they're in, so one click reaches a front page however deep it is. A sub-area already shown above is left out |
 | `## Projects` | Its Projects view: the projects below the folder, and those elsewhere whose `area` names this one |
 | `## Notes` | Anything else about the area |
 | `## Log` | Dated entries. Claude may append here, and never rewrites the sections above |
 
 ## Formulas
-What the type's Base and the trackers and lenses that list it compute. Each expression lives in its Base; this says what it gives.
+What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.
 
 | Formula | Base                                     | Gives                                                                                                                                                                                                                                                                                                                                                                                                          |
 | ------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `tier`  | [[Meta/Bases/Area.base\|Area]]           | How deep the area sits: one more than the number of area notes in the folders above it. `Acme/Acme.md` is tier 1, and an area note in `Acme/Website/` would be tier 2; `Areas/` is a plain folder, so its areas are tier 1. Groups **Cards**, filters **Top** to tier 1 (shown on [[Home]]), sorts **Table** and **Tree**. It follows the folders only: `parent` doesn't change it |
-| `group` | [[Meta/Bases/Area Lens.base\|Area Lens]] | The first subfolder below the area note's folder, or `Here` for notes beside it. Groups **Inside**                                                                                                                                                                                                                                                                                                             |
+| `group` | [[Area.explorer.base\|Area.explorer]] | The first subfolder below the area note's folder, or `Here` for notes beside it. Groups **Inside**                                                                                                                                                                                                                                                                                                             |
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs

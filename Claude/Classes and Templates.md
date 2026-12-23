@@ -22,7 +22,7 @@ An **object type** is one kind of note made of properties: a person, a project, 
 Object types now: Account, Agent Context, Area, Doc, Entity, Idea, Issue, Meeting, Person, Principle, Project, Todo List, Zettel. [[Media.class]] is a parent class with no notes of its own; each kind of media gets a child class with its own template and Base.
 
 ## Templates
-- Every template is named `<Name>.template.md`, object type or not (`Daily Note.template.md`, `Weekly Review.template.md`). The suffix marks a template wherever it sits, so a Base or `/tidy` can leave templates out by name rather than by folder.
+- Every template is named `<Name>.template.md`, object type or not (`Daily Note.template.md`, `Weekly Review.template.md`). The suffix marks a template wherever it sits, so a Base or `/tidy` can leave templates out by name rather than by folder. The one exception is an explorer's page, `Meta/Explorers/<Name>.explorer.md`, which sits beside its Base ([[Base Filters and Views]]).
 - Templater templates take a name that says what they do (`Meeting Wizard.template.md`), so they don't share a name with the plain template.
 - Rename a template through Obsidian, so links and Notebook Navigator's folder templates follow. Text paths, and the core Daily notes setting, don't follow.
 
@@ -37,7 +37,7 @@ Object types now: Account, Agent Context, Area, Doc, Entity, Idea, Issue, Meetin
   - `newNotes`: the folder new notes go to, and their template.
   - `fieldsOrder`: the field names, in order.
   - `fields`: each field has a `name`, an `id` (6 letters or digits, unique within the class), a `type`, `options` and `path: ""`.
-- Body, as `Meta/Classes/Class.template.md` lays it out: a line or two for me, saying what the class covers and linking its template; `## Fields`, only for what a field holds when its name doesn't say, never its type or options; `## Sections`, the `##` headings its notes have and what each holds; `## Formulas`, what each formula gives in the type's Base and in the lenses and other Bases that list its notes, never the expression, which the Base holds; then the Base under `## Every <name>`, so the class note is also the type's index page. Fileclass ignores the body.
+- Body, as `Meta/Classes/Class.template.md` lays it out: a line or two for me, saying what the class covers and linking its template; `## Fields`, only for what a field holds when its name doesn't say, never its type or options; `## Sections`, the `##` headings its notes have and what each holds; `## Formulas`, what each formula gives in the type's Base and in the trackers, explorers and other Bases that list its notes, never the expression, which the Base holds; then the Base under `## Every <name>`, so the class note is also the type's index page. Fileclass ignores the body.
 - The frontmatter is the schema's only copy. Keep comments out of it: Fileclass rewrites it when a field is edited, and comments are lost. Why: [[Meta/Docs/Object Notes/Object Notes]].
 
 ## Bases

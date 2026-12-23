@@ -48,13 +48,13 @@ The fields of a wiki entity page: one named thing in the sources, such as a pers
 Wiki pages are outside the sections trial; [[Wiki Pages]] lays them out.
 
 ## Formulas
-What the type's Base and the trackers and lenses that list it compute. Each expression lives in its Base; this says what it gives.
+What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.
 
 | Formula             | Base                                                                                                         | Gives                                                                                   |
 | ------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
 | `days_since_update` | [[Meta/Bases/Entity.base\|Entity]], [[Domain.tracker.base\|Domain.tracker]]                           | Days since the file last changed                                                        |
 | `wiki`              | [[Meta/Bases/Wiki Entities.base\|Wiki Entities]], [[Meta/Bases/Wikis.base\|Wikis]]                           | The module the page belongs to: its path before `/wiki`                                 |
-| `picture`           | [[Meta/Bases/Wiki Entities.base\|Wiki Entities]], [[Meta/Bases/Wiki Entities Lens.base\|Wiki Entities Lens]] | The card's picture: `cover`, else the first `thumbnail` among the notes that link to it |
+| `picture`           | [[Meta/Bases/Wiki Entities.base\|Wiki Entities]], [[Wiki Entities.explorer.base\|Wiki Entities.explorer]] | The card's picture: `cover`, else the first `thumbnail` among the notes that link to it |
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs

@@ -2,7 +2,7 @@
 type: agent-context
 fileClass: Agent Context.class
 created: 2026-12-09
-updated: 2026-12-17
+updated: 2026-12-23
 domain:
   - "[[AI.domain]]"
 description: "Writing or editing a Base: a .base file or a base code block"
@@ -33,7 +33,7 @@ Part of [[CLAUDE]]. Read it before writing or editing a Base, a `.base` file or 
 | The page wants | Write |
 | --- | --- |
 | A Base's views | One section holding one embed: `![[Domain.tracker.base]]`, which opens on the Base's first view |
-| To open on another view | The view as the anchor, `![[Wiki Lens.base#Concepts]]`, or that view moved first in the Base |
+| To open on another view | The view as the anchor, `![[Wiki.explorer.base#Concepts]]`, or that view moved first in the Base |
 | A note about one view | A bullet above the embed, opening with the view's name in bold: "**Synthesis and analyses:** …" |
 | A second section | Only for what the menu can't reach: another Base, or something that isn't a Base, such as a Tasks query |
 
@@ -47,7 +47,7 @@ Part of [[CLAUDE]]. Read it before writing or editing a Base, a `.base` file or 
 | Notes only, no canvases or PDFs | `file.ext == "md"` |
 | Templates left out | `not:` then `- file.basename.endsWith(".template")` |
 | A folder the vault's guide fixes | `file.inFolder("Clippings")` (subfolders included) |
-| The folder of the note that shows the Base | `file.inFolder(this.file.folder)` |
+| The folder of the note that shows the Base (an explorer) | `file.inFolder(this.file.folder)` (subfolders included) |
 | A subfolder of it | `file.inFolder(this.file.folder + "/sources")` |
 | Notes that name this note in a list property (a tracker) | `list(domain).contains(this)` |
 | Notes that link to this note anywhere | `file.hasLink(this.file)` |
@@ -61,7 +61,7 @@ Part of [[CLAUDE]]. Read it before writing or editing a Base, a `.base` file or 
 | A wiki-wide one in `Meta/Bases/` (`Wiki …`) | A property (`type`), or the `wiki/` directory where a type is shared with other notes |
 | A module's | A property, or `this.file.folder`, never the module's own folder name |
 | A tracker, embedded in many notes | `this`: the notes that link the note it is embedded in |
-| A lens, embedded in many notes | `this.file.folder`: the folder of the note it is embedded in |
+| An explorer, in `Meta/Explorers/`, embedded in many notes | `this.file.folder`: the folder of the note it is embedded in |
 
 ## A whole Base
 ```yaml
@@ -159,13 +159,13 @@ Each goes under `views:`.
       - file.name
 ```
 
-## Trackers and Lenses: One Base, Many Pages
+## Trackers and Explorers: One Base, Many Pages
 Both filter on `this`, the note that embeds them, so one file serves every page that embeds it.
 
 | Kind | Named | Lists, on the page that embeds it | Filter | Examples |
 | --- | --- | --- | --- | --- |
 | **Tracker** | `<Name>.tracker.base` | The notes that link the page, in the body or a list property | `file.hasLink(this.file)`, `list(domain).contains(this)` | [[Backlinks.tracker.base]], [[Domain.tracker.base]], [[Save.tracker.base]], [[Issue Relationships.tracker.base]] |
-| **Lens** | `<Name> Lens.base` | The notes in or below the page's folder | `file.inFolder(this.file.folder)` | [[Wiki Lens.base]], [[Area Lens.base]] |
+| **Explorer** | `<Name>.explorer.base` | The files in or below the page's folder | `file.inFolder(this.file.folder)` | [[Wiki.explorer.base]], [[Area.explorer.base]] |
 
 ```yaml
 # Meta/Domains/Domain.tracker.base, embedded in every domain hub
@@ -177,7 +177,9 @@ filters:
 A hub embeds it with `![[Domain.tracker.base]]` and sees only the notes that name that hub.
 
 - **A page with a tracker tracks the notes that link it, and each of them is tracked by that page.** A note joins a tracker by linking its page: `domain: ["[[Motor.domain]]"]` puts it in Motor's.
-- **The `this` filter goes at the top level,** once, so a view can't lose it. Opened on its own, a tracker or lens shows nothing, since `this` is then the Base file, which makes deleting the filter look like a fix.
+- **The `this` filter goes at the top level,** once, so a view can't lose it. Opened on its own, a tracker or explorer shows nothing, since `this` is then the Base file, which makes deleting the filter look like a fix.
+- **An explorer may have a twin that covers the whole vault,** under the plain name: [[Image.base]] beside [[Image.explorer.base]]. Bases can't share views, so a change to one goes in the other too.
+- **Explorers live in `Meta/Explorers/`, each beside its page:** [[Image.explorer.base]] and [[Image.explorer|Image.explorer.md]], the page to copy into a folder to show it. [[Area.explorer.base]] has none: every area note embeds it, from [[Area.template]].
 
 ---
 

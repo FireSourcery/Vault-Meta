@@ -6,24 +6,78 @@ created_by: claude
 icon: clapperboard
 version: "2.0"
 fieldsOrder:
-  - source
+  - source_platform
+  - source_id
   - source_url
+  - title
   - source_author
   - source_author_name
   - published
   - saved
   - media
+  - duration
   - files
+  - lists
+  - link
+  - pinned
+  - cover
+  - banner
   - people
   - subjects
   - themes
   - hashtags
   - domain
   - description
+  - tagged
   - online
   - thumbnail
 fields:
-  - name: source
+  - name: source_id
+    id: m1i5id
+    type: Input
+    options: {}
+    path: ""
+  - name: title
+    id: m2t4tl
+    type: Input
+    options: {}
+    path: ""
+  - name: duration
+    id: m7d6dr
+    type: Input
+    options: {}
+    path: ""
+  - name: lists
+    id: m8l3ls
+    type: Multi
+    options: {}
+    path: ""
+  - name: link
+    id: m8k7lk
+    type: Input
+    options: {}
+    path: ""
+  - name: pinned
+    id: m8p2pn
+    type: Boolean
+    options: {}
+    path: ""
+  - name: cover
+    id: m8c9cv
+    type: Input
+    options: {}
+    path: ""
+  - name: banner
+    id: m8b5bn
+    type: Input
+    options: {}
+    path: ""
+  - name: tagged
+    id: n5g8tg
+    type: Date
+    options: {}
+    path: ""
+  - name: source_platform
     id: m1s0rc
     type: Input
     options: {}
@@ -114,42 +168,58 @@ fields:
 
 The parent class of every media object: a post, video or image saved from somewhere, such as an Instagram save, an X bookmark or a YouTube clip. It has no notes or template of its own. Each kind of media gets a child class that inherits these fields with `extends: Media.class`, adds its own id (`shortcode`, `tweet_id`, `video_id`…) and drops what it lacks with `excludes`, the way [[Idea.class]] extends [[Project.class]].
 
-The fields are the page schema that ASSMedia's Instagram and X pages already share, in the same order.
+The fields are the page schema ASSMedia writes, in the same order. Its Pinterest and YouTube pages have all of it. Its Instagram and X pages are older: they have `source` for the platform and `thumbnail` for the cover, and none of `source_id`, `title`, `lists`, `pinned`, `banner` and `tagged`.
+
+ASSMedia's page templates (`page.template.json` in each platform's folder) hold the same list of properties. The tool can't read a class and still run in another vault, so a field changed in one is changed in the other by hand.
 
 ## Fields
 | Field | Holds |
 |---|---|
-| `source` | The platform: `Instagram`, `X`, `YouTube`… |
+| `source_platform` | The platform: `Pinterest`, `YouTube`… `source` stays free for the file or page a note is made from. |
+| `source_id` | The post's id on its platform. |
 | `source_url` | The original's link. |
+| `title` | The original's full title. The file name is a cut and cleaned copy. |
 | `source_author` | The account that posted it, plain text. |
 | `source_author_name` | That account's display name. |
 | `published` | The day it was posted. |
 | `saved` | The day I saved it. |
 | `media` | `photo` (one image), `video` (one video) or `carousel` (2+ files). |
-| `files` | How many media files it has. |
+| `duration` | A video's length, such as `10:28`. |
+| `files` | How many media files it has. Instagram and X only. |
+| `lists` | The board or playlists it's saved in. |
+| `link` | The web page a pin points to. |
+| `pinned` | `true` shows it first in its Bases. |
+| `cover` | The card's picture, which Pretty Properties also draws in the note. |
+| `banner` | The picture Pretty Properties draws across the top. |
 | `people` | Links to the people, characters or groups in it. |
 | `subjects` | Links to concrete topics, things, works, products, places. |
 | `themes` | Links to broader ideas or genres. |
 | `hashtags` | Its hashtags, without `#`. |
 | `domain` | Links to domain hubs, or empty. |
-| `description` | One plain sentence on what it is. |
+| `description` | One plain sentence on what it is: the platform's own words, or Claude's where those say nothing. |
+| `tagged` | The day it was tagged; empty while it waits. |
 | `online` | `true` while the original is still up. |
-| `thumbnail` | The thumbnail's location, for Gallery cards. |
+| `thumbnail` | The thumbnail's location, for Gallery cards. Instagram and X only; `cover` elsewhere. |
 
 ## Sections
 Its notes are wiki source pages, outside the sections trial; [[Wiki Pages]] lays them out.
 
 ## Formulas
-What the type's Base and the trackers and lenses that list it compute. Each expression lives in its Base; this says what it gives.
+What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.
 
 The Bases of its kinds of media:
 
 | Formula | Base | Gives |
 |---|---|---|
-| `vid` | [[Meta/Bases/YouTube.base\|YouTube]] | The 11-character video id: `video_id`, else the id read out of `source` |
-| `thumbnail` | [[Meta/Bases/YouTube.base\|YouTube]] | `image_local`, else YouTube's own thumbnail for `vid` |
+| `vid` | [[Meta/Bases/YouTube.base\|YouTube]] | The 11-character video id: `source_id`, else `video_id`, else the id read out of `source` |
+| `thumbnail` | [[Meta/Bases/YouTube.base\|YouTube]] | `cover`, else `image_local`, else YouTube's own thumbnail for `vid` |
+| `channel` | [[Meta/Bases/YouTube.base\|YouTube]] | `source_author_name`, else a clipped note's `author` |
+| `address` | [[Meta/Bases/YouTube.base\|YouTube]] | `source_url`, else a clipped note's `source` |
+| `platform` | [[Media.explorer.base\|Media.explorer]] | `source_platform`, else `source` on X and Instagram pages |
+| `by` | [[Media.explorer.base\|Media.explorer]] | `source_author_name`, else `source_author` |
+| `picture` | [[Media.explorer.base\|Media.explorer]] | `cover`, else `thumbnail`, else YouTube's own thumbnail |
 
-[[Meta/Bases/Instagram Saves.base|Instagram Saves]] and [[Meta/Bases/X Bookmarks.base|X Bookmarks]] compute none.
+[[Meta/Bases/Instagram Saves.base|Instagram Saves]], [[Meta/Bases/X Bookmarks.base|X Bookmarks]] and [[Meta/Bases/Pinterest Saves.base|Pinterest Saves]] compute none.
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs

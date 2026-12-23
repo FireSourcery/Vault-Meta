@@ -17,13 +17,13 @@ created: "{{date:YYYY-MM-DD}}"
 - 
 
 ## Sub-areas
-![[Area Lens.base#Sub-areas]]
+![[Area.explorer.base#Sub-areas]]
 
 ## Inside
-![[Area Lens.base#Inside]]
+![[Area.explorer.base#Inside]]
 
 ## Projects
-![[Area Lens.base#Projects]]
+![[Area.explorer.base#Projects]]
 
 ## Notes
 

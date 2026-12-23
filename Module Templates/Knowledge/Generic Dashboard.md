@@ -12,7 +12,7 @@ created_by: claude
 
 For Claude, the same pages as plain text: [[Generic index]].
 
-This module's wiki, listed by [[Wiki Lens.base]] from each page's `description`. The lists below update themselves.
+This module's wiki, listed by [[Wiki.explorer.base]] from each page's `description`. The lists below update themselves.
 
 - Hub: [[Generic.domain]]
 - Guide: `CLAUDE.md`, in the module's folder
@@ -21,4 +21,4 @@ This module's wiki, listed by [[Wiki Lens.base]] from each page's `description`.
 ## Pages
 - **Synthesis and analyses:** Analyses are Claude's derived work (comparisons, answers, hypotheses): useful context, but never cited as evidence by concept pages.
 
-![[Wiki Lens.base]]
+![[Wiki.explorer.base]]

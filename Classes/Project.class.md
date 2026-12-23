@@ -83,7 +83,7 @@ The `##` headings every note of this type has, in this order, and what each hold
 | `## Log` | Dated entries. Claude may append here, and never rewrites the sections above |
 
 ## Formulas
-What the type's Base and the trackers and lenses that list it compute. Each expression lives in its Base; this says what it gives.
+What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.
 
 | Formula | Base | Gives |
 |---|---|---|

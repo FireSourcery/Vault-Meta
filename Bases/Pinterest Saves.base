@@ -1,0 +1,139 @@
+filters:
+  and:
+    - source_platform == "Pinterest"
+    - file.ext == "md"
+properties:
+  file.name:
+    displayName: Save
+  note.source_author:
+    displayName: Creator
+  note.lists:
+    displayName: Board
+  note.link:
+    displayName: Links to
+  note.saved:
+    displayName: Saved
+views:
+  - type: cards
+    name: Gallery
+    order:
+      - file.name
+      - lists
+      - description
+    sort:
+      - property: pinned
+        direction: DESC
+      - property: saved
+        direction: DESC
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+  - type: cards
+    name: Image wall
+    groupBy:
+      property: lists
+      direction: ASC
+    order:
+      - file.name
+    sort:
+      - property: pinned
+        direction: DESC
+      - property: saved
+        direction: DESC
+    image: note.cover
+    imageFit: contain
+    imageAspectRatio: 1.35
+    cardSize: 240
+  - type: table
+    name: By board
+    groupBy:
+      property: lists
+      direction: ASC
+    order:
+      - file.name
+      - link
+      - source_author
+      - description
+      - saved
+    sort:
+      - property: pinned
+        direction: DESC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Table
+    order:
+      - file.name
+      - pinned
+      - lists
+      - source_author
+      - link
+      - media
+      - people
+      - subjects
+      - themes
+      - online
+      - saved
+    sort:
+      - property: pinned
+        direction: DESC
+      - property: file.name
+        direction: ASC
+  - type: cards
+    name: Recently saved
+    order:
+      - file.name
+      - lists
+      - description
+    sort:
+      - property: saved
+        direction: DESC
+    limit: 60
+    image: note.cover
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+  - type: table
+    name: By creator
+    groupBy:
+      property: source_author
+      direction: ASC
+    order:
+      - file.name
+      - lists
+      - saved
+      - description
+    sort:
+      - property: pinned
+        direction: DESC
+      - property: saved
+        direction: DESC
+  - type: table
+    name: Needs tags
+    filters:
+      and:
+        - tagged.isEmpty()
+    order:
+      - file.name
+      - lists
+      - source_author
+      - saved
+      - description
+    sort:
+      - property: pinned
+        direction: DESC
+      - property: saved
+        direction: DESC
+  - type: table
+    name: Offline
+    filters:
+      and:
+        - online == false
+    order:
+      - file.name
+      - source_author
+      - source_url
+    sort:
+      - property: pinned
+        direction: DESC

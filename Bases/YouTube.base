@@ -2,18 +2,23 @@ filters:
   and:
     - file.ext == "md"
     - or:
+        - source_platform == "YouTube"
         - not:
             - video_id.isEmpty()
         - source.toString().contains("youtube.com/")
         - source.toString().contains("youtu.be/")
 formulas:
-  vid: if(video_id, video_id, source.replace(/^.*(?:[?&]v=|youtu\.be\/|shorts\/)([\w-]{11}).*$/, "$1"))
-  thumbnail: if(image_local, image_local, "https://i.ytimg.com/vi/" + formula.vid + "/mqdefault.jpg")
+  vid: if(source_id, source_id, if(video_id, video_id, source.replace(/^.*(?:[?&]v=|youtu\.be\/|shorts\/)([\w-]{11}).*$/, "$1")))
+  thumbnail: if(cover, cover, if(image_local, image_local, "https://i.ytimg.com/vi/" + formula.vid + "/mqdefault.jpg"))
+  channel: if(source_author_name, source_author_name, author)
+  address: if(source_url, source_url, source)
 properties:
   file.name:
     displayName: Video
-  author:
+  formula.channel:
     displayName: Channel
+  formula.address:
+    displayName: Link
   published:
     displayName: Uploaded
   created:
@@ -26,9 +31,11 @@ views:
       direction: ASC
     order:
       - file.name
-      - author
+      - formula.channel
       - description
     sort:
+      - property: pinned
+        direction: DESC
       - property: created
         direction: DESC
     image: formula.thumbnail
@@ -36,14 +43,16 @@ views:
     name: All
     order:
       - file.name
-      - author
+      - formula.channel
       - published
       - created
       - people
-      - source
+      - formula.address
       - domain
       - file.folder
     sort:
+      - property: pinned
+        direction: DESC
       - property: file.folder
         direction: ASC
       - property: file.name
@@ -52,16 +61,19 @@ views:
         direction: DESC
     columnSize:
       file.name: 407
-      note.author: 125
+      formula.channel: 125
   - type: table
     name: By channel
     groupBy:
-      property: author
+      property: formula.channel
       direction: ASC
     order:
       - file.name
       - published
       - description
+    sort:
+      - property: pinned
+        direction: DESC
   - type: table
     name: By folder
     groupBy:
@@ -69,11 +81,13 @@ views:
       direction: ASC
     order:
       - file.name
-      - author
+      - formula.channel
       - published
       - created
-      - source
+      - formula.address
     sort:
+      - property: pinned
+        direction: DESC
       - property: file.name
         direction: ASC
   - type: table
@@ -83,5 +97,25 @@ views:
         - domain.isEmpty()
     order:
       - file.name
-      - author
+      - formula.channel
       - published
+    sort:
+      - property: pinned
+        direction: DESC
+  - type: table
+    name: Needs tags
+    filters:
+      and:
+        - source_platform == "YouTube"
+        - tagged.isEmpty()
+    order:
+      - file.name
+      - formula.channel
+      - lists
+      - saved
+      - description
+    sort:
+      - property: pinned
+        direction: DESC
+      - property: saved
+        direction: DESC
