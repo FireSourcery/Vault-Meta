@@ -88,7 +88,7 @@ Each part is one feature's contribution to the page, as [[Documents#Content Firs
   - Before giving each file its own page in a folder of more than about 20 files that no cover page covers, ask me.
 - Page names stay titles, unique across the vault. They never copy the raw file's name.
 - The raw file decides the place. A source's first domain decides where it's filed in `raw/`. If I re-file it later, its page follows, even into another wiki.
-- `wiki/sources/Instagram/`, `X/` and `YouTube/` are collections, with nothing behind them in `raw/`. No `raw/` folder uses those names.
+- **Saves are source pages kept outside the wiki,** in `Media/X/`, `Media/Instagram/`, `Media/Pinterest/` and `Media/YouTube/`, with nothing behind them in `raw/`. An entity or concept page links and cites them like any source page, and a name that 2 or more of them link can get a page of its own.
 - When I reorganize `raw/`, `/tidy` reports the pages to move and any `covers` to update. Move them through Obsidian so links follow.
 
 ## Synthesis or analysis

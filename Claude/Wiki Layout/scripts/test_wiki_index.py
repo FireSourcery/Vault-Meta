@@ -168,6 +168,20 @@ class TestIndex(unittest.TestCase):
         self.assertIn("`sources/X/`: 2 pages", text)
         self.assertIn("- [[Idea]]: an idea", text)
 
+    def test_collections_outside_the_wiki(self):
+        self.v.add("Media/X/Post one.md", page("source", "a saved post"))
+        self.v.add("Media/X/List/Post two.md", page("source", "another"))
+        self.v.add("Media/X/X.explorer.md", page("dashboard"))
+        self.v.add("wiki/concepts/Idea.md", page("concept", "an idea"))
+        cfg = {**CFG, "index": {**CFG["index"], "outside": {"wiki": ["Media/X", "Media/Gone"]}}}
+        report = wi.run(self.v.root, cfg, apply=True, today="2026-12-05")
+        text = self.v.read("wiki/Wiki index.md")
+        self.assertIn("`Media/X/`, outside this wiki: 2 pages", text)
+        self.assertNotIn("Media/Gone", text)
+        self.assertNotIn("Post one", text)
+        self.assertNotIn("Media/X", self.index())  # another wiki's index doesn't name it
+        self.assertEqual(report["wikis"][0]["pages"], 1)
+
     def test_dry_run_writes_nothing(self):
         report = wi.run(self.v.root, CFG, apply=False, today="2026-12-05")
         self.assertFalse(self.v.exists("Motor/wiki/Motor index.md"))

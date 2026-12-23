@@ -32,7 +32,7 @@ Part of [[CLAUDE]]. Read it before filing a source or wiki page whose domain has
 
 ## Where notes go
 - A wiki page lives in the module of its first domain, if that domain has one. Otherwise it goes where the vault's guide says, and if nothing says, it waits in the Inbox for me to decide (CLAUDE.md, its opening bullets). A source is filed the same way, in that module's `raw/`. Its source page then follows the raw file, as [[Wiki Pages]] says, even if the file is re-filed later. Its other domains go in the `domain` property only. Never copy a note into two folders.
-- Collections with a folder of their own (`wiki/sources/Instagram/`, `X/` and `YouTube/`) stay there whatever their domain. They're the only `sources/` folders with nothing behind them in `raw/`, and no `raw/` folder uses their names.
+- Saves stay in their platform's folder (`Media/X/`, `Media/Instagram/`, `Media/Pinterest/`, `Media/YouTube/`) whatever their domain, with nothing behind them in `raw/`.
 - Wherever CLAUDE.md, a file in `Meta/Claude/` or a command names a shared folder (`raw/`, `wiki/sources/`, `wiki/concepts/`…), use the module's matching folder for a note that belongs to that domain.
 - A module doesn't take its domain's hub: the hub stays where it is, and dev logs stay in `Projects/`.
 - When a new module appears, propose moving that domain's existing notes into it. Moves of more than 10 files wait for my OK.

@@ -2,7 +2,8 @@
 
 A wiki's Dashboard shows its pages as Bases, which only Obsidian can display. A session that reads
 files needs text, so this writes `<wiki>/<Name> index.md` for each wiki named in the settings file:
-every page with its one-line description, grouped by kind, and the collection folders by count only.
+every page with its one-line description, grouped by kind, and the collection folders by count only,
+whether they're in the wiki (`collections`) or elsewhere in the vault (`outside`).
 
 An index larger than `max_kb` is split. `<Name> index.md` then lists its parts, and each kind gets
 `<Name> index - <Kind>.md`, cut further by first letter (`<Name> index - Entities (A–L).md`) when one
@@ -106,6 +107,12 @@ def _collect(vault: Path, wiki: str, collections: list[str]):
     return pages, counts
 
 
+def _outside(vault: Path, folders: list[str]) -> dict:
+    """Folders of saves elsewhere in the vault whose pages link a wiki's pages: label -> how many pages each holds."""
+    return {f"`{f}/`, outside this wiki": sum(1 for p in (vault / f).rglob("*.md") if not p.name.endswith(".explorer.md"))
+            for f in (f.replace("\\", "/").strip("/") for f in folders)}
+
+
 def _groups(pages: list, sections: list) -> list:
     groups, used = [], set()
     for s in sections:
@@ -133,7 +140,7 @@ def _collections(counts: dict) -> list:
     if not listed:
         return []
     return ["", "## Collections"] + [
-        f"- `{c}/`: {n} pages. Search their descriptions only when a question is about them." for c, n in listed.items()]
+        f"- {c if c.startswith('`') else f'`{c}/`'}: {n} pages. Search their descriptions only when a question is about them." for c, n in listed.items()]
 
 
 def _letter(name: str) -> str:
@@ -210,6 +217,7 @@ def run(vault, cfg: dict, apply: bool = False, prune: bool = False, today: str |
     ix = cfg.get("index", {})
     sections, collections = ix.get("sections", []), ix.get("collections", [])
     names = {k.replace("\\", "/").strip("/"): v for k, v in ix.get("names", {}).items()}
+    outside = {k.replace("\\", "/").strip("/"): v for k, v in ix.get("outside", {}).items()}
     max_bytes = int(ix.get("max_kb", DEFAULT_MAX_KB) * 1024)
     report = {"wikis": []}
     for wiki in cfg.get("wikis", []):
@@ -218,6 +226,7 @@ def run(vault, cfg: dict, apply: bool = False, prune: bool = False, today: str |
             report["wikis"].append({"wiki": wiki, "status": "missing"})
             continue
         pages, counts = _collect(vault, wiki, collections)
+        counts |= _outside(vault, outside.get(wiki.replace("\\", "/").strip("/"), []))
         name = index_name(wiki, names)
 
         def created_of(fname, root=root):

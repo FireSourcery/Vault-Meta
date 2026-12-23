@@ -12,6 +12,7 @@ report = ".claude/reports/render-covers.json"   # render_covers.js run report: r
 max_kb = 40                                     # larger indexes split into parts by kind, then by first letter
 names = {}                                      # wiki folder -> index name, e.g. { "Team/Marketing/wiki" = "Marketing" }; else the wiki's parent folder
 collections = []                                # source folders counted, not listed, e.g. ["sources/YouTube"]
+outside = {}                                    # wiki folder -> folders elsewhere in the vault, counted the same way, e.g. { "Knowledge/wiki" = ["Media/YouTube"] }
 sections = [                                    # in this order; pages of any other type go under Other
   { title = "Syntheses", types = ["synthesis"] },
   { title = "Concepts", types = ["concept"] },
