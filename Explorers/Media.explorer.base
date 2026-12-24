@@ -2,11 +2,6 @@ filters:
   and:
     - file.inFolder(this.file.folder)
     - file.ext == "md"
-    - or:
-        - not:
-            - source_platform.isEmpty()
-        - source == "Instagram"
-        - source == "X"
 formulas:
   platform: if(source_platform, source_platform, source)
   by: if(source_author_name, source_author_name, source_author)
@@ -62,6 +57,24 @@ views:
     imageFit: contain
     imageAspectRatio: 1.25
     cardSize: 240
+  - type: dynamic-views-masonry
+    name: Masonry
+    filters:
+      not:
+        - formula.picture.isEmpty()
+    order:
+      - file.name
+    sort:
+      - property: saved
+        direction: DESC
+    imageProperty: formula.picture
+    showFileImages: never
+    imageFormat: poster
+    imageFit: contain
+    imageRatio: 2.5
+    cardSize: 240
+    embeddedHeight: "1000"
+    newView: false
   - type: table
     name: By list
     groupBy:

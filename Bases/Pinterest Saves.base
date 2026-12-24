@@ -45,6 +45,24 @@ views:
     imageFit: contain
     imageAspectRatio: 1.35
     cardSize: 240
+  - type: dynamic-views-masonry
+    name: Masonry
+    filters:
+      not:
+        - cover.isEmpty()
+    order:
+      - file.name
+    sort:
+      - property: saved
+        direction: DESC
+    imageProperty: note.cover
+    showFileImages: never
+    imageFormat: poster
+    imageFit: contain
+    imageRatio: 2.5
+    cardSize: 240
+    embeddedHeight: "1000"
+    newView: false
   - type: table
     name: By board
     groupBy:
