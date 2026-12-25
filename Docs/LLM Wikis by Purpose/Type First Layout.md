@@ -28,7 +28,7 @@ inputs:
 # Type First Layout
 
 > [!abstract] Summary
-> A wiki is an **Open Knowledge Format (OKF) bundle**: one folder, shared whole, whose subfolders each hold one type of page, with `_raw/` beside them for originals, `.index.md` for the agent and `SCHEMA.md` for its structure. The bundle sits at a repository's root or in one folder of it, and is laid out the same in both. Every page carries a `type`, and OKF's fields say where its content came from and whether it is still current. This is the adopted layout for a wiki built on Meta; [[Structure First Layout]] is a separate option.
+> A wiki is an **Open Knowledge Format (OKF) bundle**: one folder, shared whole, whose subfolders each hold one type of page, with `_raw/` beside them for originals and `.index.md` for the agent. The bundle sits at a repository's root or in one folder of it, and is laid out the same in both. `SCHEMA.md`, at the repository's root, says what each folder holds. Every page carries a `type`, and OKF's fields say where its content came from and whether it is still current. This is the adopted layout for a wiki built on Meta; [[Structure First Layout]] is a separate option.
 
 ## Quick Reference
 ```
@@ -40,19 +40,19 @@ A · The bundle is the repository             B · The bundle is a folder in it
 ├─ concepts/     ideas                       │  ├─ entities/
 ├─ synthesis/    pages combined              │  ├─ concepts/
 ├─ analyses/     questions worked through    │  ├─ …
-├─ .index.md                                 │  ├─ .index.md
-├─ SCHEMA.md                                 │  └─ SCHEMA.md
-└─ CLAUDE.md                                 ├─ <other folders>/   Inbox/, Workbench/, code
+├─ .index.md                                 │  └─ .index.md
+├─ SCHEMA.md                                 ├─ <other folders>/   Inbox/, Workbench/, code
+└─ CLAUDE.md                                 ├─ SCHEMA.md
                                              └─ CLAUDE.md
 ```
 
 | Part | Holds | To OKF |
 |---|---|---|
-| The bundle's root | `SCHEMA.md` and `.index.md`, which mark it | The bundle: a tree of Markdown documents with frontmatter, shared whole |
+| The bundle's root | `.index.md`, which marks it | The bundle: a tree of Markdown documents with frontmatter, shared whole |
 | Type folders | **Pages**, Markdown notes with a `type`, one type to a folder ([[#Types]]) | Subdirectories that group documents |
 | `_raw/` | **Originals**: files kept as received and never edited | Its `references/` folder, under another name |
 | `.index.md` | Every page with its description, for the agent | A typed page. An export copies it to `index.md` |
-| `SCHEMA.md` | The bundle's folders, types and fields, for any person or tool | A typed page |
+| `SCHEMA.md` | The repository's folders, and the bundle's types and fields, for any person or tool. At the repository's root | A typed page in A; outside the bundle in B |
 | `CLAUDE.md` | The agent's guide, which loads `SCHEMA.md` | A typed page in A; outside the bundle in B |
 
 **The tree is the LLM wiki pattern's three layers:** `_raw/` is the raw sources, the type folders are the wiki, and `SCHEMA.md` with `CLAUDE.md` is the schema[^karpathy].
@@ -160,14 +160,17 @@ A folder with about as many children as its siblings takes fewer clicks to cross
 | | A · The bundle is the repository | B · The bundle is a folder in it |
 |---|---|---|
 | For | A repository that is a wiki, or mostly one: a knowledge module, an agent's memory | A repository that holds more than the wiki: a team's work in progress, code, a vault's own notes |
-| `CLAUDE.md` | At the bundle's root, so it carries a `type` | Beside the bundle, outside it |
+| `CLAUDE.md` and `SCHEMA.md` | At the bundle's root, so each carries a `type` | Beside the bundle, at the repository's root |
 | In the bundle besides the wiki | Every other Markdown file in the repository, a README included | Nothing |
 | `Inbox/` | At the root, as intake | Beside the bundle |
 
 #### The bundle is laid out the same wherever it sits.
 Both placements are type first, and neither changes a path inside the bundle. A rule, a script or a Base written against the bundle's root works in both.
 
-#### A bundle is found by its `SCHEMA.md` and `.index.md`, not by its folder's name.
+#### `SCHEMA.md` sits at the repository's root in both placements.
+Its paths start at the repository's folder. In B it also describes the folders beside the bundle, such as `Inbox/` and `Workbench/`, so it sits with them and with the `CLAUDE.md` that loads it. In A that root is the bundle's own.
+
+#### A bundle is found by its `.index.md`, not by its folder's name.
 `wiki_index.py` takes a folder that holds an `.index.md` as a wiki ([[Knowledge Objects#Descriptions and indexes]]). So the folder in B can be named `wiki/` or anything else, and A needs no `wiki/` in a path at all.
 
 ## Live Work and Records
@@ -198,7 +201,7 @@ A compiled page cites the pages and originals it was written from. A record or a
 The conformance rule a bundle can break is the first: a Markdown original that arrived without a `type`. New clippings take one from the Web Clipper's template. `/tidy` lists the files that have none, and an export leaves them out.
 
 #### `SCHEMA.md` and `CLAUDE.md` are typed pages.
-`SCHEMA.md` carries `type: schema`, and a `CLAUDE.md` inside the bundle carries `type: agent-context`. OKF has no file reserved for an agent's guide, and its published examples write an agent's constraints as typed documents[^okf-examples].
+`SCHEMA.md` carries `type: schema` in both placements, and a `CLAUDE.md` inside the bundle carries `type: agent-context`. OKF has no file reserved for an agent's guide, and its published examples write an agent's constraints as typed documents[^okf-examples].
 
 ## Options Set Aside
 | Option | Why it's set aside |

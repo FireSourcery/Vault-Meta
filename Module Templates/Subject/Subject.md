@@ -15,6 +15,7 @@ A module template for something learned over time, a hobby or a course: the "cou
 ```
 Generic - Hobby, Course/
 ├── CLAUDE.md               Claude's instructions: ingesting, practice, answers, lint
+├── SCHEMA.md               the folders and the page conventions
 ├── Inbox/                  rough notes from lessons and sessions
 ├── Thinking/               the owner's ideas; never compiled
 └── wiki/                   the wiki: an Open Knowledge Format bundle
@@ -23,7 +24,6 @@ Generic - Hobby, Course/
     │   ├── Readings/       books, articles, manuals, threads, reviews
     │   └── Practice/       the owner's session records, named by date
     ├── sources/  concepts/  entities/  analyses/  figures/
-    ├── SCHEMA.md           the folders and the page conventions
     ├── .index.md           generated, for Claude
     ├── Subject Dashboard.md    for the owner
     └── Subject Wiki.base

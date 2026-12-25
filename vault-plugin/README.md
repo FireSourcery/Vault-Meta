@@ -39,7 +39,7 @@ A session started outside the Root Vault gets a module's guide through an `@` im
 
 1. Run, naming the modules the target reads:
    ```
-   python -I <Meta>/vault-plugin/scripts/vault_setup.py mount TARGET MODULE [MODULE ...] [--vault ROOT_VAULT] [--meta META] [--plugin] [--dry-run]
+   python -I <Meta>/vault-plugin/scripts/vault_setup.py mount TARGET MODULE [MODULE ...] [--vault ROOT_VAULT] [--meta META] [--plugin] [--notes-only] [--dry-run]
    ```
    | Case | Command |
    |---|---|
@@ -47,6 +47,7 @@ A session started outside the Root Vault gets a module's guide through an `@` im
    | A module vault maps Meta from where it sits | `mount <module vault> Meta` |
    | A module vault holds its own clone of Meta | `mount <module vault> Meta --meta <module vault>/Meta` |
    | A workspace reads a module cloned outside any Root Vault | `mount <agent folder> Meta D:/repos/Coding` |
+   | A folder uses only the notes system, such as an agent's memory or a project's documentation | `mount <folder> Meta --notes-only` |
 2. Start an interactive session in TARGET and approve the imports once. Until then, print-mode runs (`claude -p`) skip them.
 
 ### What it finds
@@ -68,8 +69,9 @@ Only names other than `Meta` need a Root Vault, so a module vault that maps only
 | `deny` | `Edit` on Meta's folder, so Meta is read only here, a clone inside TARGET included; and, when a Root Vault is used, its project-relative `Read` and `Edit` denies, such as `Read(/Private/)`, rewritten as absolute rules. Rules its settings already write with an absolute path (`//…`) aren't carried: add the ones TARGET needs by hand. An earlier run's Meta deny is replaced; a deny added by hand is kept |
 | `env`, in a module vault that maps Meta | The **module vault marker**: `VAULT_ROOT_DIR` is TARGET and `VAULT_META_DIR` is Meta's folder. The vault scripts read it and treat TARGET as the vault root, never the Root Vault in the user settings. A later run that doesn't map Meta removes it, unless `VAULT_ROOT_DIR` names another folder |
 | With `--plugin` | Meta's folder declared as the marketplace, and this plugin turned on. Without Meta among the modules, it does nothing and says so |
+| With `--notes-only` | In `CLAUDE.local.md`, Meta's import is `SCHEMA.md` in place of `CLAUDE.md`: what a note carries, the note types and their classes, without the vault's rules. A Meta without a `SCHEMA.md` stops the command; without Meta among the modules, it does nothing and says so |
 
-The last four rows are in `.claude/settings.local.json`. Both files, as written for a project workspace, an agent workspace and a module vault with Meta mapped or cloned: `examples/mount/`.
+The `additionalDirectories`, `deny`, `env` and `--plugin` rows are in `.claude/settings.local.json`. Both files, as written for a project workspace, an agent workspace and a module vault with Meta mapped or cloned: `examples/mount/`.
 
 **A Root Vault is used** when `--vault` names it, a name resolves under it, or a mapped folder, Meta among them, sits inside it. One that is only found, such as an unrelated `$VAULT_ROOT_DIR` while a module vault maps its own clone of Meta, is neither named in the block nor fenced. A module vault that takes only Meta from a Root Vault is fenced, but its block doesn't name the Root Vault.
 

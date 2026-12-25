@@ -334,6 +334,32 @@ class TestFolderIndexes(unittest.TestCase):
         self.assertIn("- [[Torque]]: a turning force", self.v.read("Motor/wiki/.index.md"))
         self.assertFalse(self.v.exists("Motor/wiki/Motor index.md"))
 
+    def test_originals_are_not_pages(self):
+        self.v.add("Motor/wiki/_raw/Mail/2026-11-03 Letter.md", "A record, kept as it came.\n")
+        self.v.add("Motor/wiki/_raw/Typed.md", page("source", "an original that has frontmatter"))
+        report = self.run_index()
+        text = self.v.read("Motor/wiki/.index.md")
+        self.assertNotIn("Letter", text)
+        self.assertNotIn("Typed", text)
+        self.assertEqual(report["pages"], 2)
+        self.assertEqual(report["no_description"], [])
+
+    def test_a_folder_marked_with_an_underscore_is_left_out_at_any_depth(self):
+        self.v.add("Motor/wiki/sources/_staging/Half done.md", page("source", "not a page yet"))
+        self.run_index()
+        self.assertNotIn("Half done", self.v.read("Motor/wiki/.index.md"))
+
+    def test_a_page_named_with_an_underscore_is_still_a_page(self):
+        self.v.add("Motor/wiki/concepts/_start.md", page("concept", "a symbol's page"))
+        self.run_index()
+        self.assertIn("- [[_start]]: a symbol's page", self.v.read("Motor/wiki/.index.md"))
+
+    def test_the_schema_is_not_a_page(self):
+        self.v.add("Motor/wiki/SCHEMA.md", page("schema", "what each folder holds"))
+        report = self.run_index()
+        self.assertNotIn("SCHEMA", self.v.read("Motor/wiki/.index.md"))
+        self.assertEqual(report["pages"], 2)
+
     def test_a_wiki_without_the_file_keeps_its_named_index(self):
         (self.v.root / "Motor/wiki/.index.md").unlink()
         self.assertEqual(self.run_index()["files"], ["Motor index.md"])

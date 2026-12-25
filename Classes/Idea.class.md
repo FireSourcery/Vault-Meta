@@ -41,9 +41,10 @@ An idea: something I might make or do, not yet a project. Its template is [[Idea
 
 ## Guide
 ### When to Make One
-- **For something to make or do that isn't a project yet.**
+- **For something to make or do that isn't a project yet.** A thought to work out, rather than a thing to do, belongs in a Thinking thread.
 
 ### Writing One
+- **Name the note after the idea.**
 - **A new idea starts at `effort: unsized`,** a real value rather than an empty one, so it has a column on the [[Ideas]] kanban and can be dragged to its size.
 
 ## Fields

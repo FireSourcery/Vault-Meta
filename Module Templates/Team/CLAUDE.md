@@ -1,10 +1,10 @@
 # Marketing module
 
-Claude's instructions for this module. Its structure and conventions are in `wiki/SCHEMA.md`, loaded here:
+Claude's instructions for this module. Its structure and conventions are in `SCHEMA.md`, loaded here:
 
-@wiki/SCHEMA.md
+@SCHEMA.md
 
-If the schema isn't in your context, read `wiki/SCHEMA.md` before anything else. A session that added this folder from another project doesn't load its imports.
+If the schema isn't in your context, read `SCHEMA.md` before anything else. A session that added this folder from another project doesn't load its imports.
 
 Paths in this file and in the schema are relative to this module's folder, wherever it sits; a path starting `Meta/` is in Meta's folder.
 

@@ -2,7 +2,8 @@
 """Set up a vault built on Meta, or a project, agent or module vault that uses its modules.
 
     python vault_setup.py vault VAULT_ROOT [--dry-run]
-    python vault_setup.py mount TARGET MODULE [MODULE ...] [--vault VAULT] [--meta META] [--plugin] [--dry-run]
+    python vault_setup.py mount TARGET MODULE [MODULE ...] [--vault VAULT] [--meta META] [--plugin] [--notes-only]
+                                [--dry-run]
 
 vault   A vault that adopts Meta: VAULT_ROOT holds a clone of Meta and the
         modules this machine uses. Writes the root guide, CLAUDE.md, importing
@@ -35,7 +36,12 @@ mount   A project, agent or module vault outside the Root Vault, that reads some
         Writes:
           CLAUDE.local.md         one block of its own, text outside it kept:
                                   a table of local paths, then an @ import of
-                                  each module's CLAUDE.md. The table's rows:
+                                  each module's CLAUDE.md; with --notes-only,
+                                  of Meta's SCHEMA.md in place of its
+                                  CLAUDE.md, for a folder that uses the notes
+                                  system (what a note carries, the note types
+                                  and their classes) without the vault's
+                                  rules. The table's rows:
                                   TARGET, as a module vault, its own vault root
                                   (when it is one and Meta is among the
                                   modules); the Root Vault (when one is used:
@@ -72,7 +78,8 @@ $VAULT_ROOT_DIR, then the env block of TARGET/.claude/settings.local.json; each
 must be a Root Vault and not be TARGET. Names other than Meta need one.
 mount stops, writing nothing, when TARGET isn't a folder, is a Root Vault or
 is inside one; when --vault names TARGET or a folder that isn't a Root Vault;
-when --meta holds no CLAUDE.md; when a path names a Meta that --meta or
+when --meta holds no CLAUDE.md; when --notes-only is given and the Meta found
+holds no SCHEMA.md; when a path names a Meta that --meta or
 $VAULT_META_DIR contradicts, or two paths name two Metas; when a name has no
 Root Vault to look in (naming each candidate passed over, and why), or is in
 two places under it; when no module is named; and when the used Root Vault's
@@ -105,8 +112,8 @@ BLOCK = re.compile(r"<!-- vault-mounts:[^>]*-->.*?" + re.escape(BLOCK_END), re.S
 GUIDE_HEADING = "# Vault guide for Claude"
 # What a Root Vault's root guide holds: the import of Meta's guide, as `vault` writes it.
 ROOT_IMPORT = "@Meta/CLAUDE.md"
-# One import line of mount's block: its label, then the folder's guide.
-IMPORT_LINE = re.compile(r"^- [^:]+: @(.+)/CLAUDE\.md$")
+# One import line of mount's block: its label, then the folder's guide, or Meta's schema under --notes-only.
+IMPORT_LINE = re.compile(r"^- [^:]+: @(.+)/(?:CLAUDE|SCHEMA)\.md$")
 # What the row of mount's block that says where Meta is mapped from is named.
 META_ROW = "A path starting `Meta/`, in any guide or command"
 # That row, or the line that said it in blocks from before the table.
@@ -350,9 +357,14 @@ def safe_norm(path: str) -> str | None:
 
 
 def local_guide(old: str, found: list[tuple[str, Path]], root_vault: Path | None, meta: Path | None,
-                module_vault: Path | None) -> str:
+                module_vault: Path | None, notes_only: bool = False) -> str:
     """CLAUDE.local.md with mount's block written or replaced: a table of local paths, each row only
-    when it applies, then the imports, which stay outside the table so that Claude Code reads them."""
+    when it applies, then the imports, which stay outside the table so that Claude Code reads them.
+    With notes_only, Meta's import is its schema, the notes system, in place of its guide, the vault's rules."""
+    def imported(folder: Path) -> str:
+        schema = notes_only and meta is not None and norm(folder) == norm(meta)
+        return (folder / ("SCHEMA.md" if schema else "CLAUDE.md")).as_posix()
+
     rows = [("This folder, a module vault: it is its own vault root", module_vault),
             ("The Root Vault", root_vault), (META_ROW, meta)]
     rows += [(name, folder) for name, folder in found if meta is None or norm(folder) != norm(meta)]
@@ -362,7 +374,7 @@ def local_guide(old: str, found: list[tuple[str, Path]], root_vault: Path | None
         lines += ["| Where | Local path |", "| --- | --- |", *rows]
     if found:
         # A colon in a label would end it early in previous_mounts' parse.
-        lines += ["", *(f"- {name.replace(':', '_')}: @{(folder / 'CLAUDE.md').as_posix()}" for name, folder in found)]
+        lines += ["", *(f"- {name.replace(':', '_')}: @{imported(folder)}" for name, folder in found)]
     block = "\n".join([*lines, BLOCK_END])
     if BLOCK.search(old):
         return BLOCK.sub(lambda _: block, old, count=1)
@@ -413,13 +425,13 @@ def vault_fence(vault: Path) -> list[str]:
 
 
 def mount(target: Path, modules: list[str], vault_arg: str | None, meta_arg: str | None,
-          plugin: bool, dry: bool) -> None:
+          plugin: bool, dry: bool, notes_only: bool = False) -> None:
     target = target.resolve()
     if not modules:
         leftover = target / ".claude" / "vault.json"
         note = f" {leftover} is no longer read: name its modules here instead." if leftover.is_file() else ""
         sys.exit("usage: vault_setup.py mount TARGET MODULE [MODULE ...] [--vault VAULT] [--meta META] [--plugin]"
-                 f" [--dry-run]\nName at least one module.{note}")
+                 f" [--notes-only] [--dry-run]\nName at least one module.{note}")
     if not target.is_dir():
         sys.exit(f"Not a folder: {target}")
     enclosing = root_vault_of(target)
@@ -455,6 +467,8 @@ def mount(target: Path, modules: list[str], vault_arg: str | None, meta_arg: str
     # Everything that can stop the script comes before the first write; the Root Vault's own
     # settings are read strictly, since losing their denies would do harm.
     fence = vault_fence(vault) if vault else []
+    if notes_only and meta_found and not (meta / "SCHEMA.md").is_file():
+        sys.exit(f"--notes-only imports Meta's SCHEMA.md, and {meta} holds none.")
 
     guide_file = target / LOCAL_GUIDE_NAME
     old = guide_file.read_text(encoding="utf-8") if guide_file.is_file() else ""
@@ -465,7 +479,7 @@ def mount(target: Path, modules: list[str], vault_arg: str | None, meta_arg: str
     from_vault = vault and (vault_arg or named or any(
         inside(str(f), vault) for f in folders if not (marker and norm(f) == norm(meta))))
     guide = local_guide(old, found, vault if from_vault else None, meta if meta_found else None,
-                        target if marker else None)
+                        target if marker else None, notes_only)
 
     settings_file = target / LOCAL_SETTINGS_NAME
     settings = read_json(settings_file)
@@ -520,6 +534,8 @@ def mount(target: Path, modules: list[str], vault_arg: str | None, meta_arg: str
     write_json(settings_file, settings, dry)
     if plugin and not meta_found:
         print("--plugin did nothing: Meta isn't among the modules found, and the plugin lives in Meta.")
+    if notes_only and not meta_found:
+        print("--notes-only did nothing: Meta isn't among the modules found, and the schema it imports is Meta's.")
 
     if vault:
         print(f"Vault: {vault}")
@@ -605,12 +621,14 @@ def main() -> None:
     m.add_argument("--vault", help="the Root Vault that holds the modules named by name")
     m.add_argument("--meta", help="Meta's folder, wherever it is")
     m.add_argument("--plugin", action="store_true", help="also declare and turn on the vault plugin")
+    m.add_argument("--notes-only", action="store_true",
+                   help="import Meta's SCHEMA.md, the notes system, in place of its CLAUDE.md, the vault's rules")
     m.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     if args.command == "vault":
         new_vault(Path(args.root), args.dry_run)
     else:
-        mount(Path(args.target), args.modules, args.vault, args.meta, args.plugin, args.dry_run)
+        mount(Path(args.target), args.modules, args.vault, args.meta, args.plugin, args.dry_run, args.notes_only)
 
 
 if __name__ == "__main__":

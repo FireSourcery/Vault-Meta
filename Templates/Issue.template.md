@@ -23,7 +23,7 @@ created: "{{date:YYYY-MM-DD}}"
 > [!summary]
 > 
 
-%% Under the summary, the report. For a bug: what happened, what you expected, and how to make it happen again. %%
+%% Under the summary, the report. What it and each section hold: Issue.class. %%
 
 ## Analysis
 

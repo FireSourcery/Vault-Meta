@@ -5,11 +5,11 @@ A wiki compiled from records about one life: health, money, home, work and corre
 > [!warning] Ingesting means sending
 > Whatever Claude reads here goes to the model's provider. A record that must never be read belongs in a private folder that the vault's settings keep Claude out of, not in `wiki/_raw/`.
 
-Its structure and conventions are in `wiki/SCHEMA.md`, loaded here:
+Its structure and conventions are in `SCHEMA.md`, loaded here:
 
-@wiki/SCHEMA.md
+@SCHEMA.md
 
-If the schema isn't in your context, read `wiki/SCHEMA.md` before anything else. A session that added this folder from another project doesn't load its imports.
+If the schema isn't in your context, read `SCHEMA.md` before anything else. A session that added this folder from another project doesn't load its imports.
 
 Paths in this file and in the schema are relative to this module's folder, wherever it sits; a path starting `Meta/` is in Meta's folder.
 

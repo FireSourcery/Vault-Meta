@@ -4,7 +4,7 @@ fileClass: Agent Context.class
 created: 2026-12-06
 domain:
   - "[[AI.domain]]"
-description: "Drawing or redrawing a wiki page's visual layer or cover, after Wiki Pages"
+description: "Drawing or redrawing a wiki page's visual layer or cover, after Knowledge Objects"
 tags: []
 created_by: claude
 ---

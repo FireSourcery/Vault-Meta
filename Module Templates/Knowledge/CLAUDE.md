@@ -1,10 +1,10 @@
 # Generic module
 
-Claude's instructions for this module. Its structure and conventions are in `wiki/SCHEMA.md`, loaded here:
+Claude's instructions for this module. Its structure and conventions are in `SCHEMA.md`, loaded here:
 
-@wiki/SCHEMA.md
+@SCHEMA.md
 
-If the schema isn't in your context, read `wiki/SCHEMA.md` before anything else. A session that added this folder from another project doesn't load its imports.
+If the schema isn't in your context, read `SCHEMA.md` before anything else. A session that added this folder from another project doesn't load its imports.
 
 Paths in this file and in the schema are relative to this module's folder, wherever it sits; a path starting `Meta/` is in Meta's folder.
 
@@ -26,7 +26,7 @@ Only the folders in this session are part of it. The rest of the vault is person
 | `wiki/_raw/` | Read. Add a new source at the top of `wiki/_raw/` |
 | The rest of `wiki/` | Read |
 | `Inbox/`, `Thinking/` | Read. They are the owner's notes, not sourced facts |
-| `.claude/`, `CLAUDE.md`, `wiki/SCHEMA.md` | Nothing: never change them |
+| `.claude/`, `CLAUDE.md`, `SCHEMA.md` | Nothing: never change them |
 
 ## Finding things
 - Read `wiki/.index.md` first: every page with its one-line description, as plain text. A large index lists the indexes of its folders instead, and those may list parts: open the ones the question needs. Then open the pages that match.

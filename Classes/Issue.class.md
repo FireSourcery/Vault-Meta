@@ -125,6 +125,9 @@ An issue: one bug, feature or task, tracked until it closes, modelled on GitHub 
 - **With its work:** beside its project's coversheet, or where its module's `SCHEMA.md` puts issues.
 - **One with no home yet starts in `Inbox/`,** and is filed from there.
 
+### Writing One
+- **A bug's report says what happened, what was expected, and how to make it happen again.**
+
 ## Fields
 | Field         | Holds                                                                                                                                                      |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |

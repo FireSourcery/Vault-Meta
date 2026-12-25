@@ -3,7 +3,9 @@
 A wiki's Dashboard shows its pages as Bases, which only Obsidian can display. A session that reads
 files needs text, so this writes `<wiki>/<Name> index.md` for each wiki named in the settings file:
 every page with its one-line description, grouped by kind, and the collection folders by count only,
-whether they're in the wiki (`collections`) or elsewhere in the vault (`outside`).
+whether they're in the wiki (`collections`) or elsewhere in the vault (`outside`). A folder whose name
+starts with an underscore holds no pages, such as `_raw/`, the originals, and a `type: schema` note is
+no page either: neither is listed.
 
 An index larger than `max_kb` is split. `<Name> index.md` then lists its parts, and each kind gets
 `<Name> index - <Kind>.md`, cut further by first letter (`<Name> index - Entities (A–L).md`) when one
@@ -39,7 +41,7 @@ BLOCK = {">", ">-", ">+", "|", "|-", "|+"}
 KEEP = "%% Properties added above are kept. %%"
 FOLDER_INDEX = ".index.md"
 WRITTEN = {"type", "created", "tags", "description", "created_by"}  # the properties this script writes itself
-SKIP_TYPES = {"index", "dashboard"}
+SKIP_TYPES = {"index", "dashboard", "schema"}  # notes about the wiki, not pages of it
 DEFAULT_MAX_KB = 40
 
 
@@ -125,7 +127,9 @@ def _collect(vault: Path, wiki: str, collections: list[str]):
     pages = []
     for p in sorted(root.rglob("*.md")):
         rel = p.relative_to(root).as_posix()
-        if any(part.startswith(".") for part in rel.split("/")):
+        *folders, fname = rel.split("/")
+        # A dot marks something for a tool; an underscore marks a folder of files that aren't pages, such as _raw/.
+        if fname.startswith(".") or any(part.startswith((".", "_")) for part in folders):
             continue
         coll = next((c for c in counts if rel.startswith(c + "/")), None)
         if coll:

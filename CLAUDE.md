@@ -18,26 +18,10 @@ The rules that every vault built on Meta shares. Each vault's own guide adds wha
 ## Notes
 - Write Obsidian Flavored Markdown and follow the `obsidian-markdown` skill. Link notes with `[[wikilinks]]`, never `[text](path)`; markdown links are only for external URLs, and for images inside `Meta/`.
 - Inside `Meta/`, embed an image with a Markdown image link, so GitHub shows it too: a path relative to the note, in angle brackets so spaces stay as they are, with the width after the alt text: `![Name|640](<figures/Name.svg>)`.
-- Every new note starts with properties:
-  ```yaml
-  ---
-  type: note        # note | project | area | issue | source | concept | analysis | synthesis | domain | person | organization | place | event | tool | product | channel | entity | devlog | snippet | index | schema | review | todo | prompt | dashboard | thinking | zettel | suggestion | account | decision | class | doc | agent-context | principle
-  created: YYYY-MM-DD
-  tags: []
-  created_by: claude
-  ---
-  ```
-  Classes and domain hubs leave out `created`.
-- A note dated as of its last revision, such as a design note's summary or a synthesis, carries `updated: YYYY-MM-DD` and sets it when you revise the note. The date goes there, never in the text, such as a callout's title.
+- **What every note carries, and the types of note, are in `SCHEMA.md`, loaded above:** the properties a note starts with, `created_by`, `fileClass`, `status` and `updated`, file names, title headings, searching before making a note, and for each type the class that specifies it.
 - `todo` notes hold their own items: a checklist, or a Kanban board, which also carries `kanban-plugin: board`. `dashboard` notes hold none: they show notes kept elsewhere, through Tasks queries, Bases or embeds.
 - Add `domain` as Domains, below, says.
-- Set `created_by: claude` on every note you create. Never change it on my notes (they say `me` or have none).
-- A note whose kind has a class in `Meta/Classes/` carries `fileClass: <Name>.class`, as [[Classes and Templates]] says.
-- Track maturity with a `status` property (`draft`, `testing`, `stable`, `active`, `done`, `deprecated`), not with folder names.
-- File names are plain titles (`Spaced Repetition.md`), unique across the vault. Daily notes and reviews use dates.
 - A folder note, the page that opens when its folder is clicked, is named like its folder (`Projects/Projects.md`).  
-- A note's level 1 heading follows its template: a note gets one only if its template has one. A note made without a template takes the same test the templates do ([[Classes and Templates#Title headings]]).
-- Before creating a note, search for an existing one (including `aliases`) and update it instead of duplicating. On trial, a concept's focused page in another domain isn't a duplicate ([[Concept.class#When to Make One]]).
 - A list of separate entries (decisions, accounts, projects) is one note per entry, indexed by a Base, never by a table or table of contents kept by hand. Two lists stay hand-kept: the "Read when the task comes up" table below, which is a rule, and a page's table of its own sections.
 - When sources disagree or you're unsure, say so in a `> [!question]` callout instead of silently picking a side.
 

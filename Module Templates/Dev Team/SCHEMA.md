@@ -7,7 +7,7 @@ description: "What each folder of the Dev Team module holds and how its wiki pag
 
 The structure and conventions of this module: what each folder holds and how its pages are written. It holds for any person or tool working here. Claude's instructions are in the module's `CLAUDE.md`, which loads this file.
 
-This file sits in `wiki/`, the module's wiki: an Open Knowledge Format bundle, with its originals in `_raw/` and one folder per type of page. Paths here start at the module's folder, the one that holds `wiki/`.
+This file sits in the module's folder, beside `wiki/`, and paths here start at that folder. `wiki/` is the module's wiki: an Open Knowledge Format bundle, with its originals in `_raw/` and one folder per type of page.
 
 ## What it is
 The development team's wiki: its meetings, decisions, work in progress, and how the team works. It is a team wiki as [[LLM Wikis by Purpose]] describes it, leaning to ongoing progress: most of what arrives is meetings and threads, and most of what it produces is decisions, owners and a current status.
@@ -17,7 +17,7 @@ It is one module of an Obsidian vault: a folder with its own git repository, use
 ## Folders
 | Path                    | Holds                                                                                                                           | Who writes                                             |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| [[Dev Team Board]]      | A Base board of every issue and project under `wiki/`, one card each, in columns by `status`; dragging a card sets it          | Nobody: it updates itself                              |
+| [[KellyControls/Dev Team/Vault/Dev Team Board]]      | A Base board of every issue and project under `wiki/`, one card each, in columns by `status`; dragging a card sets it          | Nobody: it updates itself                              |
 | `Inbox/`                | Quick captures, such as a meeting's notes, filed by `/process-inbox`                                                            | The team                                               |
 | `wiki/_raw/Transcripts/` | Meeting transcripts, as received                                                                                               | Never edited, renamed or deleted                       |
 | `wiki/_raw/Threads/`    | Exported chat threads and emails                                                                                                | As above                                               |

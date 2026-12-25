@@ -69,7 +69,7 @@ A synthesis: a page that combines separate pieces or sources into a new, bigger 
 ### Where One Lives
 - **One within a domain goes in that domain's wiki,** in its `synthesis/` folder.
 - **One that spans domains or modules goes in the general-knowledge module's `wiki/synthesis/`.**
-- **A domain's overview,** `<Domain> overview.md`, sits in the domain folder's `wiki/`, or in `wiki/synthesis/` for a domain without a folder.
+- **A domain's overview,** `<Domain> overview.md`, sits in the domain folder's `wiki/`, or in `wiki/synthesis/` for a domain without a folder, and is linked from the domain's hub.
 
 ### Writing One
 - **Name it after the picture it draws, in plain words.**

@@ -7,7 +7,7 @@ description: "What each folder of the Subject module holds and how its wiki page
 
 The structure and conventions of this module: what each folder holds and how its pages are written. It holds for any person or tool working here. Claude's instructions are in the module's `CLAUDE.md`, which loads this file.
 
-This file sits in `wiki/`, the module's wiki: an Open Knowledge Format bundle, with its originals in `_raw/` and one folder per type of page. Paths here start at the module's folder, the one that holds `wiki/`.
+This file sits in the module's folder, beside `wiki/`, and paths here start at that folder. `wiki/` is the module's wiki: an Open Knowledge Format bundle, with its originals in `_raw/` and one folder per type of page.
 
 ## What it is
 A hobby or a course, learned over time: the lessons and readings it is learned from, the owner's records of practising it, and a wiki compiled from both. It is one module of an Obsidian vault: a folder with its own git repository, used inside a vault or cloned on its own, at whatever path suits that vault.
