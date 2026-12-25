@@ -37,9 +37,19 @@ fields:
 
 # Idea.class
 
-The fields of an idea: something I might make or do, not yet a project. Its template is [[Idea.template|Idea]]. It inherits `status` and `domain` from [[Project.class]] and drops `area`, `repo` and `due`, so an idea and a project share one `status` list and show on one board.
+An idea: something I might make or do, not yet a project. Its template is [[Idea.template|Idea]]. It inherits `status` and `domain` from [[Project.class]] and drops `area`, `repo` and `due`, so an idea and a project share one `status` list and show on one board.
 
-Its one field of its own is `effort`: the time the work itself would take, in steps of about ×10: `hours` (under a day), `days` (~1 day), `weeks` (~10 days), `months` (~100 days), `years` (~1000 days). A new idea starts at `unsized`, a real value rather than an empty one, so it has a column on the [[Ideas]] kanban and can be dragged to its size. Status says whether an idea matters now, and `effort` sorts the rest, so the **Ideas** view in [[Project.base]] shows the smallest first, with unsized ideas last.
+## Guide
+### When to Make One
+- **For something to make or do that isn't a project yet.**
+
+### Writing One
+- **A new idea starts at `effort: unsized`,** a real value rather than an empty one, so it has a column on the [[Ideas]] kanban and can be dragged to its size.
+
+## Fields
+| Field | Holds |
+|---|---|
+| `effort` | Its one field of its own: the time the work itself would take, in steps of about ×10: `hours` (under a day), `days` (~1 day), `weeks` (~10 days), `months` (~100 days), `years` (~1000 days). Status says whether an idea matters now, and `effort` sorts the rest, so the **Ideas** view in [[Project.base]] shows the smallest first, with unsized ideas last |
 
 ## Sections
 The `##` headings every note of this type has, in this order, and what each holds. What they hold is specified here; the template carries the headings and, at most, hints in comments. Its own list replaces [[Project.class]]'s.

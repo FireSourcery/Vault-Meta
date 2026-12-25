@@ -18,7 +18,7 @@ created_by: claude
 > [!note] In one sentence
 > 
 
-%% Visual layer: the page's content in whatever visual form fits it best. Save the key figure as an SVG in this wiki's figures/ folder, embed it here and name it in `cover`. It shows what the sources say and adds no claim of its own ([[Wiki Pages#Page layout]]). %%
+%% Visual layer: the page's content in whatever visual form fits it best. Save the key figure as an SVG in this wiki's figures/ folder, embed it here and name it in `cover`. It shows what the sources say and adds no claim of its own ([[Knowledge Objects#Page layout]]). %%
 
 ---
 

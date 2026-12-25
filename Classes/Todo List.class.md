@@ -30,7 +30,17 @@ fields:
 
 # Todo List.class
 
-The fields of a to-do list in `Todo/`: one line per item. `focused` puts a list's open items on [[Todo/Todo]], and `priority` orders the lists there. Kanban boards are `type: todo` too, but they aren't in this class or its Base. Its template is [[Todo List.template|Todo List]].
+A to-do list in `Todo/`: one line per item. Kanban boards are `type: todo` too, but they aren't in this class or its Base. Its template is [[Todo List.template|Todo List]].
+
+## Guide
+### When to Make One
+- **For a list of items that take one line each.**
+
+## Fields
+| Field | Holds |
+|---|---|
+| `focused` | Puts the list's open items on [[Todo/Todo]] |
+| `priority` | Orders the lists there |
 
 ## Sections
 No `##` headings: the body is the list itself, one line per item.

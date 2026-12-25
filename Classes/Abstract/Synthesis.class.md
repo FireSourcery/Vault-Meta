@@ -60,7 +60,21 @@ fields:
 
 # Synthesis.class
 
-The fields of a wiki synthesis: a page that combines separate pieces or sources into a new, bigger picture, such as a domain's overview. A page that breaks one thing down is an analysis instead ([[Analysis.class]]); how to tell them apart: [[Wiki Pages#Synthesis or analysis]]. Its template is [[Synthesis.template|Synthesis]]. New pages go to the `synthesis/` folder of the wiki they belong to.
+A synthesis: a page that combines separate pieces or sources into a new, bigger picture, such as a domain's overview. A page that breaks one thing down is an analysis instead ([[Analysis.class]]). [[Knowledge Objects#Synthesis or analysis]] tells the two apart, and gives the rules that differ between them: what backs each claim, what the page may read, and how it treats disagreement. Its template is [[Synthesis.template|Synthesis]].
+
+## Guide
+### When to Make One
+- **To combine separate pieces or sources into one picture,** within one domain or module or across several. A domain's overview is one.
+
+### Where One Lives
+- **One within a domain goes in that domain's wiki,** in its `synthesis/` folder.
+- **One that spans domains or modules goes in the general-knowledge module's `wiki/synthesis/`.**
+- **A domain's overview,** `<Domain> overview.md`, sits in the domain folder's `wiki/`, or in `wiki/synthesis/` for a domain without a folder.
+
+### Writing One
+- **Name it after the picture it draws, in plain words.**
+- **It is kept current.** Update the page, and `updated`, at each ingest that touches a piece it combines.
+- **What every knowledge object shares** is in [[Knowledge Objects]]: how a page is split into parts, the visual layer, footnotes, descriptions and status.
 
 ## Fields
 | Field | Holds |
@@ -68,10 +82,23 @@ The fields of a wiki synthesis: a page that combines separate pieces or sources 
 | `updated` | The day the page was last revised. A synthesis is kept current, so it changes at each ingest that touches a piece it combines. |
 | `cover` | The page's key figure, shown on its card: an SVG in the wiki's `figures/` folder. |
 | `description` | One line on what the page is, for the wiki's index and Dashboard. |
-| `status`, `stale_after` | Whether the page is ready to use, and when its content stops being current ([[Wiki Pages#Status and freshness]]). |
+| `status`, `stale_after` | Whether the page is ready to use, and when its content stops being current ([[Knowledge Objects#Status and freshness]]). |
 
 ## Sections
-Wiki pages are outside the sections trial; [[Wiki Pages]] lays them out.
+Three parts, split by `---`, with no other `---` in the body. What each part is for: [[Knowledge Objects#Page layout]].
+
+| Part | Section | Holds |
+|---|---|---|
+| Visual | *(top)* | The `[!abstract] The picture in one paragraph` callout, then the visual layer: a map of the picture, such as its pieces and how they join |
+| Prose | `## Overview` | The pieces and how they fit together: a footnote after every claim from a source, and the joining claims marked inferred or speculation |
+| | `## Key concepts`, `## Key entities` | The pages the picture rests on |
+| | `## Where sources agree` | Claims that two or more independent sources support, each with its citations |
+| | `## Where sources disagree` | Both sides, each cited, in a `[!question]` callout. Never settled here |
+| | `## Gaps` | Questions the picture raises that no source answers, and dated claims that may no longer hold |
+| | `## Related analyses` | Analyses that build on it or break one of its pieces down. Context only, never evidence |
+| Trailer | `## Sources` | Each page it draws on, with what it gives the picture |
+
+Footnote definitions come last.
 
 ## Formulas
 What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.

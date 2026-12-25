@@ -22,7 +22,7 @@ An **object type** is one kind of note made of properties: a person, a project, 
 | Object types now | Class in |
 |---|---|
 | Account, Agent Context, Area, Doc, Idea, Issue, Meeting, Person, Principle, Project, Todo List, Zettel | `Meta/Classes/` |
-| Source, Concept, Entity, Synthesis, Analysis: the wiki's page types | `Meta/Classes/Abstract/` |
+| Source, Concept, Entity, Synthesis, Analysis: the knowledge objects ([[Knowledge Objects]]) | `Meta/Classes/Abstract/` |
 | [[Media.class\|Media]]: a parent with no notes of its own; each kind of media gets a child class with its own template and Base, and `Media.base` lists every kind together | `Meta/Classes/Abstract/` |
 
 The wiki's page types pair by other names in two places: Source's template is `Source Summary.template.md`, and each one's Base is its wiki-wide one, such as `Wiki Sources.base`, so no second Base repeats it.
@@ -45,7 +45,8 @@ The wiki's page types pair by other names in two places: Source's template is `S
   - `newNotes`: the folder new notes go to, and their template.
   - `fieldsOrder`: the field names, in order.
   - `fields`: each field has a `name`, an `id` (6 letters or digits, unique within the class), a `type`, `options` and `path: ""`.
-- Body, as `Meta/Classes/Class.template.md` lays it out: a line or two for me, saying what the class covers and linking its template; `## Fields`, only for what a field holds when its name doesn't say, never its type or options; `## Sections`, the `##` headings its notes have and what each holds; `## Formulas`, what each formula gives in the type's Base and in the trackers, explorers and other Bases that list its notes, never the expression, which the Base holds; then the Base under `## Every <name>`, so the class note is also the type's index page. Fileclass ignores the body.
+- **A class is its type's guide.** Whoever makes or edits a note of the type reads the class first and follows it (CLAUDE.md, Prompts in notes).
+- Body, as `Meta/Classes/Class.template.md` lays it out: a line or two saying what a note of the type is and linking its template; `## Subtypes`, only when its notes take several `type` values, one row each; `## Guide`, the rules for whoever writes one, under `### When to Make One`, `### Where One Lives` and `### Writing One`, leaving out a heading with nothing under it; `## Fields`, only for what a field holds when its name doesn't say, never its type or options, and the place for a kind held in a property of its own; `## Sections`, the `##` headings its notes have and what each holds; `## Formulas`, what each formula gives in the type's Base and in the trackers, explorers and other Bases that list its notes, never the expression, which the Base holds; then the Base under `## Every <name>`, so the class note is also the type's index page. Fileclass ignores the body.
 - The frontmatter is the schema's only copy. Keep comments out of it: Fileclass rewrites it when a field is edited, and comments are lost. Why: [[Meta/Docs/Object Notes/Object Notes]].
 
 ## Bases
@@ -92,7 +93,7 @@ A template's level 1 heading decides whether its notes have one, and each templa
 > - **The class's Sections table is the one place that specifies what each section holds.** The template carries the headings and what a note needs to work, such as an embed, an empty `- [ ]` or a callout, and no specification, so none is copied into every note.
 > - **Hints for the writer may stay in the template**, as a `%%` block comment, which can hold a list and shows only while editing. Obsidian indexes links inside comments, so a template's comment names notes without `[[ ]]`, or every new note would link to them.
 > - **A class that `extends` another has its parent's sections**, unless its own Sections table lists some; then its list replaces the parent's whole, as [[Idea.class]]'s replaces [[Project.class]]'s.
-> - **Outside the trial:** template files themselves (`*.template.md`, Templater wizards included); articles, whose template starts with `# {{title}}`, such as docs and agent context; and wiki pages, which [[Wiki Pages]] lays out.
+> - **Outside the trial:** template files themselves (`*.template.md`, Templater wizards included); articles, whose template starts with `# {{title}}`, such as docs and agent context; and knowledge objects, whose classes list their parts and headings under Sections, with the rules they share in [[Knowledge Objects#Page layout]].
 > - Notes written before the trial keep their headings until I ask to align them.
 
 > [!question] Open

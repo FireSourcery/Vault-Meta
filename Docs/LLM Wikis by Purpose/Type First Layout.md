@@ -17,7 +17,7 @@ domain:
 inputs:
   - "[[LLM Wikis by Purpose]]"
   - "[[Structure First Layout]]"
-  - "[[Wiki Pages]]"
+  - "[[Knowledge Objects]]"
   - "[[Meta/Docs/Object Notes/Object Notes|Object Notes]]"
   - "[[llm-wiki (Clipping)]]"
   - "[[knowledge-catalogokfSPEC.md at main (Clipping)]]"
@@ -70,7 +70,7 @@ A · The bundle is the repository             B · The bundle is a folder in it
 Every wiki has these five. The types a purpose adds, such as meetings and decisions, are in [[Meta/Docs/Object Notes/Object Notes|Object Notes]].
 
 #### Which type a page takes is a rule, kept with the other rules for wiki pages.
-The kinds of entity, and the test that tells an entity from a concept, are in [[Wiki Pages#Entity or concept]]. The test that tells a synthesis from an analysis is in [[Wiki Pages#Synthesis or analysis]]. Claude applies both with every page it files, so they sit where it reads before writing one.
+Each type's class is its guide, and an entity's subtypes are in [[Entity.class#Subtypes]]. The test that tells an entity from a concept is in [[Knowledge Objects#Entity or concept]], and the one that tells a synthesis from an analysis in [[Knowledge Objects#Synthesis or analysis]]. Claude applies them with every page it files, so they sit where it reads before writing one.
 
 ### Types Left Out of the General Schema
 | Type                                               | Why it's left out                                                                                                                                                                              |
@@ -121,7 +121,7 @@ fileClass: Abstract/Concept.class
 | Any other page | None | One entry per footnote: the label as `id`, the source page it links as `resource`, its text as `title` |
 
 #### Provenance is derived from what the page already says.
-A page keeps its footnotes, its `## Sources` and its `source` link, written once by hand. A script writes `resource` and `sources` from them, as `wiki_index.py` writes the index, and writes them again after a page moves. Nothing is kept in step by hand, and the body stays the one copy that says what each source gives the page ([[Wiki Pages#Page layout]]).
+A page keeps its footnotes, its `## Sources` and its `source` link, written once by hand. A script writes `resource` and `sources` from them, as `wiki_index.py` writes the index, and writes them again after a page moves. Nothing is kept in step by hand, and the body stays the one copy that says what each source gives the page ([[Knowledge Objects#Page layout]]).
 
 #### A footnote's label is its `sources` id.
 OKF joins a claim to its source through the footnote's label[^okf]. A wiki page's footnotes are already keyed and named for a source and its pages, such as `[^smith-13]`, so each becomes one entry.
@@ -142,7 +142,7 @@ OKF joins a claim to its source through the footnote's label[^okf]. A wiki page'
 | A folder at the bundle's root names a type | The plural of the `type` its pages carry (`concepts/`), or of the general type they extend (`entities/`) |
 | A subfolder names a narrower type, or one collection | `entities/places/`; `sources/Textbooks/<Book>/` |
 | A leading underscore marks a folder that isn't a type | `_raw/`. The underscore also sorts it first |
-| `sources/` mirrors `_raw/` | A source page sits at its original's path ([[Wiki Pages#Where source pages go]]) |
+| `sources/` mirrors `_raw/` | A source page sits at its original's path ([[Source.class#Where One Lives]]) |
 | A full folder splits | Past about seven folders, or when a list is too long to scan, into narrower types |
 
 #### `_raw/` sits beside the type folders, inside the bundle.
@@ -168,7 +168,7 @@ A folder with about as many children as its siblings takes fewer clicks to cross
 Both placements are type first, and neither changes a path inside the bundle. A rule, a script or a Base written against the bundle's root works in both.
 
 #### A bundle is found by its `SCHEMA.md` and `.index.md`, not by its folder's name.
-`wiki_index.py` takes a folder that holds an `.index.md` as a wiki ([[Wiki Pages#Descriptions and indexes]]). So the folder in B can be named `wiki/` or anything else, and A needs no `wiki/` in a path at all.
+`wiki_index.py` takes a folder that holds an `.index.md` as a wiki ([[Knowledge Objects#Descriptions and indexes]]). So the folder in B can be named `wiki/` or anything else, and A needs no `wiki/` in a path at all.
 
 ## Live Work and Records
 | Kind of note | Examples | Where | After it's written | Written by |

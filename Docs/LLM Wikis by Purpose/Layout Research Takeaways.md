@@ -35,7 +35,7 @@ inputs:
 | **A path holds only values that are single, stable and always known.** A note's type qualifies; its status and topic don't | [[Type First Layout#Folders]] |
 | **Frontmatter carries what changes:** whether a page is finished, current, checked and sourced | [[Type First Layout#Frontmatter]] |
 | **A folder still does what frontmatter can't: one rule protects everything under it.** That is why `_raw/` stays a folder | [[Type First Layout#Folders]] |
-| **An index is read before the pages** | [[Wiki Pages#Descriptions and indexes]] |
+| **An index is read before the pages** | [[Knowledge Objects#Descriptions and indexes]] |
 | **The tree is the one arrangement that reads without Obsidian,** and the one Claude reads | [[Structure First Layout#How much the tree still matters]] |
 | **A wiki fed by live work holds content of its own,** not only a view of its sources | [[#Module Layout]] |
 
@@ -129,7 +129,7 @@ A capture has no type yet, so no type folder can hold it. Every other state has 
 |---|---|---|
 | `verified`: who confirmed a page and when. A reader derives a tier: unverified, machine-confirmed or human-reviewed | OKF §5.2 | No field. Open: whether a person sets it in Obsidian, or the merge that approves a branch |
 | Signals are stored, never a score, since a score is subjective and goes stale | OKF | Followed |
-| A mark on each claim: extracted, inferred or ambiguous, with a ledger of human reviews | obsidian-wiki[^ow] | Syntheses and analyses mark their own claims ([[Wiki Pages]]); other pages don't |
+| A mark on each claim: extracted, inferred or ambiguous, with a ledger of human reviews | obsidian-wiki[^ow] | Syntheses and analyses mark their own claims ([[Knowledge Objects]]); other pages don't |
 | Links the agent guessed are tagged inferred, with a confidence score | llm-wiki-agent[^lwa] | Unused |
 | Dates for when a fact became true and stopped being true | Graphiti[^graphiti] | `stale_after` dates a page, not a fact |
 | Every stored fact is timeless, dated or a pointer | obsidian-second-brain[^osb] | Unused |
@@ -275,7 +275,7 @@ Karpathy's note names three layers and leaves "the exact directory structure" to
 | Idea | Seen in | Against the vault today |
 |---|---|---|
 | A map file from roles to folder names, so a layout change edits one file | My Brain Is Full Crew[^mbif] | Rules, commands and scripts spell out `raw/` and `wiki/`, and the move to type first has to edit each |
-| A short and a longer summary in every folder; an index at every level as the only route to a page | OpenViking[^openviking]; Letta Code[^letta] | `.index.md` per folder is on trial ([[Wiki Pages#Descriptions and indexes]]) |
+| A short and a longer summary in every folder; an index at every level as the only route to a page | OpenViking[^openviking]; Letta Code[^letta] | `.index.md` per folder is on trial ([[Knowledge Objects#Descriptions and indexes]]) |
 | Typed links: `requires [[Burr Grinder]]`, `supersedes` | Basic Memory; Beads[^typed] | `replaces` on a decision |
 | A session starts from a short index and loads detail on request | claude-mem | Followed |
 | Facts kept apart from how-to steps | memU | `procedures/` is a type a purpose adds ([[Type First Layout#Types Left Out of the General Schema]]) |

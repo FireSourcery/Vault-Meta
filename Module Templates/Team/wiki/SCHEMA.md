@@ -49,4 +49,4 @@ Brand assets live in the team's Branding module, beside this one. Pages link the
 ## Checks
 Lint looks for product pages that disagree with the latest spreadsheet, discontinued products still named in collateral, and the same customer under two names.
 
-The full rules for writing pages, and the templates and classes they use, are in Meta's folder ([[Wiki Pages]]), not here.
+The full rules for writing pages, and the templates and classes they use, are in Meta's folder ([[Knowledge Objects]]), not here.

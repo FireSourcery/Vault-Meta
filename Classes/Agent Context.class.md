@@ -36,7 +36,14 @@ fields:
 
 # Agent Context.class
 
-The fields of agent context: a file the agent loads and follows as part of `CLAUDE.md`, such as the rule files in `Meta/Claude/`. The type is for reference and for the Base. What makes a file binding is still its row in the "Read when the task comes up" table of `CLAUDE.md`, which routes to it by path. Read for reference instead, a note is a [[Doc.class|doc]]. Its template is [[Agent Context.template|Agent Context]].
+Agent context: a file the agent loads and follows as part of `CLAUDE.md`, such as the rule files in `Meta/Claude/`. The type is for reference and for the Base. Read for reference instead, a note is a [[Doc.class|doc]]. Its template is [[Agent Context.template|Agent Context]].
+
+## Guide
+### When to Make One
+- **Only when I ask.** What makes a file binding is still its row in the "Read when the task comes up" table of `CLAUDE.md`, which routes to it by path, and not its `type`.
+
+### Writing One
+- **`description` says when to read the file:** the task in its row of `CLAUDE.md`'s table.
 
 ## Fields
 | Field | Holds |

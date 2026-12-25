@@ -40,10 +40,10 @@ Records are named by the record's own date, not the day they were saved: `wiki/_
 
 ## Pages
 - Every page carries a `type` and a one-line `description`. Nothing in `wiki/_raw/` is a page: a record is kept as it came.
-- Facts live on source pages. The other pages gather and compare them, citing source pages with footnotes as [[Wiki Pages]] sets out.
+- Facts live on source pages. The other pages gather and compare them, citing source pages with footnotes as [[Knowledge Objects]] sets out.
 - Every page carries `domain: ["[[Personal.domain]]"]`, the owner's personal domain hub.
 - `status` says how far a page can be relied on: `draft`, `stable`, or `deprecated` for one kept only for links and history, such as a decision that another replaced.
 - A page about something that ends on a known date, such as a warranty, a plan or a rate, carries that date in `stale_after`.
 - No account numbers, passwords or full ID numbers on any page: the last four digits at most. Secrets stay in the password manager.
 
-The full rules for writing pages, and the templates and classes they use, are in Meta's folder ([[Wiki Pages]]), not here.
+The full rules for writing pages, and the templates and classes they use, are in Meta's folder ([[Knowledge Objects]]), not here.

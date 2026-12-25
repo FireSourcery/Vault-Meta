@@ -56,7 +56,18 @@ fields:
 
 # Doc.class
 
-The fields of a doc: a note that explains how part of the vault works and why, read for reference and never followed as a rule. Docs live in a `Docs/` folder, such as `Meta/Docs/`, published with Meta, or a vault's own. They differ from [[Agent Context.class|agent context]], which the agent follows, and from decision notes, which log one decision each. Its template is [[Doc.template|Doc]].
+A doc: a note that explains how part of the vault works and why, read for reference and never followed as a rule. Its template is [[Doc.template|Doc]].
+
+## Guide
+### When to Make One
+- **To explain how part of the vault works and why.** A doc differs from [[Agent Context.class|agent context]], which the agent follows, and from decision notes, which log one decision each.
+
+### Where One Lives
+- **In a `Docs/` folder,** such as `Meta/Docs/`, published with Meta, or a vault's own.
+
+### Writing One
+- **It opens with a one-line summary and a quick reference,** what a reader looks up most, then one section per topic, each opening with its densest form.
+- **It states the design as it stands.** Dated facts go in the project that produced them.
 
 ## Fields
 | Field | Holds |
@@ -66,7 +77,7 @@ The fields of a doc: a note that explains how part of the vault works and why, r
 | `inputs` | The notes it draws on: rules, other docs, sources. |
 
 ## Sections
-An article, outside the sections trial: it opens with a one-line summary and a quick reference, what a reader looks up most, then one section per topic, each opening with its densest form. It states the design as it stands; dated facts go in the project that produced them.
+An article, outside the sections trial: its headings follow its topics, as Writing One says.
 
 ## Formulas
 What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.

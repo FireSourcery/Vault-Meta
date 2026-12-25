@@ -99,4 +99,4 @@ A personal wiki's sources are records, not writing about a subject. They are mos
 A team wiki's sources are the team's own traffic, and it fails differently: a wrong page misleads colleagues, and an unreviewed rewrite of a decision can quietly change policy. That is why review sits in the pipeline, as in code review, why provenance needs dates and authors (the same question has different answers at different times), and why a decision is replaced, never rewritten. Splitting the wiki into modules lets repository permissions do the access control, while the shared Meta keeps every module's pages in the same shape.
 
 ### Knowledge
-The knowledge wiki is the purpose the pattern was first written for: sources on subjects, compiled into concept, entity and overview pages. It is Meta's default, and [[Wiki Pages]] sets out its pages.  
+The knowledge wiki is the purpose the pattern was first written for: sources on subjects, compiled into concept, entity and overview pages. It is Meta's default, and [[Knowledge Objects]] sets out its pages.  

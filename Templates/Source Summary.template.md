@@ -18,7 +18,7 @@ created_by: claude
 
 # {{title}}
 
-%% `covers`: only on a cover page, the page for a whole ingested raw/ folder. Set it to the folder's path relative to raw/ ([[Wiki Pages]]). %%
+%% `covers`: only on a cover page, the page for a whole ingested raw/ folder. Set it to the folder's path relative to raw/ ([[Knowledge Objects]]). %%
 
 > [!abstract] Summary
 > Three to five plain sentences: what this source argues and why it matters.

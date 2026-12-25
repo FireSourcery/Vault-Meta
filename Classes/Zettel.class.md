@@ -42,9 +42,15 @@ created_by: claude
 
 # Zettel.class
 
-The fields of a zettel, the vault's word for an atomic note: one idea per note in `Zetteln/`, titled with the idea, so it can be connected to others and composed into larger pieces later. The name doesn't mean the vault implements the [[Zettelkasten]] method. Its template is [[Zettel.template|Zettel]]: no heading, since the file name is the title, no empty scaffolding, and the writing hints in a comment. [[Zettel.base]] lists every zettel, and [[Zetteln/Zetteln|Zetteln]], the folder note, embeds it.
+A zettel, the vault's word for an atomic note: one idea per note in `Zetteln/`, titled with the idea, so it can be connected to others and composed into larger pieces later. The name doesn't mean the vault implements the [[Zettelkasten]] method. Its template is [[Zettel.template|Zettel]]. [[Zettel.base]] lists every zettel, and [[Zetteln/Zetteln|Zetteln]], the folder note, embeds it.
 
-Claude may append a dated `> [!claude] Clarified` callout to a zettel: a sharper title, tighter wording, links. I decide what overwrites my words.
+## Guide
+### When to Make One
+- **One idea per note, titled with the idea.**
+
+### Writing One
+- **No heading, since the file name is the title, and no empty scaffolding.** The template keeps its writing hints in a comment.
+- **The words are mine.** Claude may append a dated `> [!claude] Clarified` callout to a zettel: a sharper title, tighter wording, links. I decide what overwrites my words.
 
 ## Fields
 | Field | Holds |

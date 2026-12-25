@@ -78,9 +78,30 @@ fields:
 
 # Source.class
 
-The fields of a wiki source page: the summary of one source, such as an article, a paper, a book, a transcript or a record. Its template is [[Source Summary.template|Source Summary]]. New pages go to the `sources/` folder of the wiki they belong to, at the same folder path as the raw file ([[Wiki Pages#Where source pages go]]).
+A source page: the summary of one source, such as an article, a paper, a book, a transcript or a record. It says what the source says, each fact with its place in the original. Its template is [[Source Summary.template|Source Summary]].
 
 [[Textbook Chapter.template|Textbook Chapter]] pages are sources too, with `book`, `chapter` and `pages` besides. They have no class of their own.
+
+## Guide
+### When to Make One
+- **One page per source.** A raw file that compiles into several pages, such as a textbook with a page per chapter, gets a page for the whole source and one for each part.
+- **Each ingested folder gets one cover page,** with `covers:` set to the folder's path relative to `raw/` (`covers: "Courses/Example Course"`). It sits in the folder's mirror with the other pages, and lists them.
+  - Covers don't nest: ingesting a subfolder of a covered folder updates that folder's cover page.
+  - When I ingest a folder as one source, its cover page is its only page.
+  - Before giving each file its own page in a folder of more than about 20 files that no cover page covers, ask me.
+- **A save is a source page kept outside the wiki,** in `Media/X/`, `Media/Instagram/`, `Media/Pinterest/` and `Media/YouTube/`, with nothing behind it in `raw/`. An entity or concept page links and cites it like any source page.
+
+### Where One Lives
+- **A source page sits at the same folder path as its raw file.** It goes in `wiki/sources/`, or a domain folder's `wiki/sources/`, at the path of the `raw/` folder it was ingested from. `raw/Blogs/Example Blog/` gives `wiki/sources/Blogs/Example Blog/`. A file at the top of `raw/` gives a page at the top of `wiki/sources/`, and a single file ingested on its own goes in the mirror of its folder.
+- **Mirroring stops at the ingested folder:** inside it, pages are flat however deep the `raw/` folder goes.
+- **A raw file that compiles into several source pages gets a folder of its own.** The folder sits where the file's page would, and is named after the page for the whole source (a textbook's book page), which is its folder note. `raw/Textbooks/Example Book.pdf` gives `wiki/sources/Textbooks/Example Book/`, holding `Example Book.md` and the chapter pages. This holds inside an ingested folder too, where the other pages stay flat.
+- **The raw file decides the place.** A source's first domain decides where it's filed in `raw/`. If I re-file it later, its page follows, even into another wiki.
+- **When I reorganize `raw/`,** `/tidy` reports the pages to move and any `covers` to update. Move them through Obsidian so links follow.
+
+### Writing One
+- **A source page takes whatever structure best captures its source,** and keeps its own way of citing it, such as a textbook chapter's links to PDF pages ([[Textbooks and Technical Sources]]). The sections below are the default.
+- **Page names stay titles, unique across the vault.** They never copy the raw file's name.
+- **What every knowledge object shares** is in [[Knowledge Objects]]: descriptions and status.
 
 ## Fields
 | Field | Holds |
@@ -91,10 +112,17 @@ The fields of a wiki source page: the summary of one source, such as an article,
 | `source_author` | Who made the source: a link to their entity page, or plain text for someone without one. |
 | `published` | When it was published, as exactly as is known: `2021`, `2018-09` or a full date. It is text because a date field takes only full dates. |
 | `description` | One line on what the page is, for the wiki's index and Dashboard. |
-| `status`, `stale_after` | Whether the page is ready to use, and when its content stops being current ([[Wiki Pages#Status and freshness]]). |
+| `status`, `stale_after` | Whether the page is ready to use, and when its content stops being current ([[Knowledge Objects#Status and freshness]]). |
 
 ## Sections
-Wiki pages are outside the sections trial; [[Wiki Pages]] lays them out.
+The default, for a source that no other structure fits better.
+
+| Section | Holds |
+|---|---|
+| *(top)* | The `[!abstract] Summary` callout: three to five plain sentences on what the source argues and why it matters |
+| `## Key points` | The source's main points |
+| `## Concepts touched` | The concepts the source backs |
+| `## Contradictions and open questions` | A `[!question]` callout: where it disagrees with other sources, or what it leaves unanswered |
 
 ## Formulas
 What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.

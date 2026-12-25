@@ -25,8 +25,30 @@ fields: []
 - `fieldsOrder` and `fields`: the schema, derived from the template. Each field has `name`, `id`, `type`, `options` and `path: ""`. A field that must be filled gets `options: {required: true}`.
 The frontmatter is the schema and the only copy of it. Don't repeat names, types or options in the body, and don't put YAML comments in it: Fileclass rewrites the frontmatter when a field is edited, and the comments are lost. %%
 
-%% One or two sentences: what a note of this type is, where it lives, and how it differs from its neighbours. Then link the template. %%
+%% One or two sentences: what a note of this type is, and how it differs from its neighbours. Then link the template. %%
 Its template is [[{{Name}}.template|{{Name}}]].
+
+## Subtypes
+%% Only for a class whose notes take several `type` values, such as an entity's kinds: one row per value. A kind held in a property of its own, such as `kind`, goes under Fields instead. Leave the section out otherwise. %%
+
+| `type` | A note about |
+|---|---|
+|  |  |
+
+## Guide
+%% What whoever writes a note of this type follows. Each rule is a bold sentence, with its reason or detail after it. Keep to the three headings below, and leave out one that would be empty. %%
+
+### When to Make One
+%% What earns a note of this type, and what gets a line in another note instead. %%
+- 
+
+### Where One Lives
+%% Only when the folder in `newNotes` doesn't say it all. %%
+- 
+
+### Writing One
+%% Rules for the note as a whole. What one section holds goes in the Sections table. %%
+- 
 
 ## Fields
 %% What a field holds, when its name doesn't say: its meaning, its values or format, and why it's there. Never its type or options, which the frontmatter holds. Leave out fields that explain themselves, and the whole section if they all do. %%

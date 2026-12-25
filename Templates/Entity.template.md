@@ -2,9 +2,9 @@
 type: entity
 fileClass: Abstract/Entity.class
 aliases: []
-domain: []
 url:
 cover:
+domain: []
 tags:
   - entity
 description:

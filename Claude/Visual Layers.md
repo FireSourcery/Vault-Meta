@@ -11,15 +11,15 @@ created_by: claude
 
 # Visual Layers
 
-Part of [[CLAUDE]]. Read it before drawing or redrawing a wiki page's visual layer or its cover, and follow it as you follow CLAUDE.md. What a visual layer holds, and where covers come from, is in [[Wiki Pages#Page layout]]; this file says how to draw one and check it.
+Part of [[CLAUDE]]. Read it before drawing or redrawing a wiki page's visual layer or its cover, and follow it as you follow CLAUDE.md. What a visual layer holds, and where covers come from, is in [[Knowledge Objects#Page layout]]; this file says how to draw one and check it.
 
 ## Before you draw
-- Read [[Wiki Pages#Page layout]].
+- Read [[Knowledge Objects#Page layout]].
 - Match the exemplars in `Meta/Claude/Wiki Layout/`: [[Example - Where a New Note Goes]] (an analysis) and [[Example - LLM Wiki]] (a concept page). Its style: a few `###` sections, each a visual with at most a line or two of text.
 
 ## What to draw
 - **2–5 visuals per page.** It's an at-a-glance layer, not a copy of the prose. On an analysis or overview, lead with the answer or the map of the domain.
-- **Forms:** the simplest that holds each idea's shape, as [[Wiki Pages#Page layout]] says: tables, nested bullets, LaTeX, callouts, Mermaid (prefer `flowchart`) or a drawn SVG. Never redraw an existing Mermaid diagram as an SVG.
+- **Forms:** the simplest that holds each idea's shape, as [[Knowledge Objects#Page layout]] says: tables, nested bullets, LaTeX, callouts, Mermaid (prefer `flowchart`) or a drawn SVG. Never redraw an existing Mermaid diagram as an SVG.
 - **Content:** redraw or rearrange what the page says (a table of cases, a comparison, a timeline or a sequence of steps as a table, a map of how ideas relate, a process that branches or loops, a key formula). Since the layer adds no claim of its own, it cites only footnotes the page already defines: use their labels (`[^label]`) in headings, captions, bullets or table cells, never inside a Mermaid block.
 - **On an existing page, change only the visual layer and `cover`.** The prose and the trailer below the first `---`, footnote definitions, `## Connections`, `## Sources`, the `## Saves` list and every other property stay as they are. The opening callout stays first, unchanged.
 - **Move, never copy.** If the prose already holds the page's best diagram or table, move it up into the visual layer, and fix the prose words that point at it by position ("In the diagram" → "In the diagram above"). A diagram appears once on a page.
@@ -47,4 +47,4 @@ A custom renderer draws it.
 - **Mermaid:** from the vault root, run `timeout 300 obsidian vault="<vault>" eval code="$(cat 'Meta/Claude/Wiki Layout/scripts/render_covers.js')"`. It renders every Mermaid block in every visual layer and writes Mermaid covers. The CLI usually returns before the script finishes and prints nothing: read the report at the `report` path in `Meta/Claude/Wiki Layout/wiki-layout.toml`, and wait until its `finished` time is later than your run's start. Fix every `failed` entry on your pages and run it again until none are left.
 - **Drawn SVGs parse:** `python -I -c "import sys,xml.dom.minidom as m;[m.parse(p) for p in sys.argv[1:]]" <files>`.
 - Check locally. Never send a page's content to an outside service, such as an online Mermaid validator.
-- A possible error you notice in the prose gets a `> [!question] Claude's note: …` callout, as [[Wiki Pages#Page layout]] says. Mention it when you report.
+- A possible error you notice in the prose gets a `> [!question] Claude's note: …` callout, as [[Knowledge Objects#Page layout]] says. Mention it when you report.

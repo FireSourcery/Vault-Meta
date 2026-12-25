@@ -2,7 +2,6 @@
 type: class
 tags:
   - class
-created_by: claude
 icon: user
 version: "2.0"
 baseFile: Meta/Bases/Person.base
@@ -12,11 +11,6 @@ newNotes:
   - name: Person
     folder: People
     template: Meta/Templates/Person.template.md
-fieldsOrder:
-  - role
-  - company
-  - domain
-  - updated
 fields:
   - name: role
     id: k3f9q2
@@ -38,11 +32,24 @@ fields:
     type: Date
     options: {}
     path: ""
+fieldsOrder:
+  - role
+  - company
+  - domain
+  - updated
+created_by: claude
 ---
 
 # Person.class
 
-The fields of a person. Its template is [[Person.template|Person]].
+A person note: one person I know. A person that a knowledge base is about is an entity instead ([[Entity.class]]). Its template is [[Person.template|Person]].
+
+## Guide
+### When to Make One
+- **One note per person I know.**
+
+### Writing One
+- **Contact details stay in this note,** and are never compiled into the wiki.
 
 ## Sections
 The `##` headings every note of this type has, in this order, and what each holds. What they hold is specified here; the template carries the headings and, at most, hints in comments.

@@ -59,16 +59,21 @@ fields:
 
 # Project.class
 
-The fields of a project: an effort with a goal and an end. Its template is [[Project.template|Project]]. [[Idea.class]] inherits `status` and `domain` from it, so ideas and projects move through one lifecycle: `idea → planning → active → on-hold → completed`, or `dropped`, then `archived`.
+A project note: the coversheet of an effort with a goal and an end. Its template is [[Project.template|Project]]. [[Idea.class]] inherits `status` and `domain` from it, so ideas and projects move through one lifecycle: `idea → planning → active → on-hold → completed`, or `dropped`, then `archived`.
 
-## Where a project lives
-- A project note can serve as the project's coversheet: one `type: project` note from the template, with its goal, status, links, next actions and `## Log`. It's the front page, it changes as the project does, and it puts the project on the Pipeline view below.
-- A big effort lives domain first, in one folder: an Acme launch goes under `Acme/`, not split across `Projects/Acme`, `Coding/Acme` and `Graphics/Acme`. The folder holds the work, and a project note inside it is still useful as its coversheet: one place for the goal, the status and the log, which the folder alone doesn't give.
-- A coversheet sits with its work:
+## Guide
+### When to Make One
+- **A project note can serve as the project's coversheet:** one `type: project` note from the template, with its goal, status, links, next actions and `## Log`. It's the front page, it changes as the project does, and it puts the project on the Pipeline view below.
+
+### Where One Lives
+- **A big effort lives domain first, in one folder:** an Acme launch goes under `Acme/`, not split across `Projects/Acme`, `Coding/Acme` and `Graphics/Acme`. The folder holds the work, and a project note inside it is still useful as its coversheet: one place for the goal, the status and the log, which the folder alone doesn't give.
+- **A coversheet sits with its work:**
   - A project with no folder of its own: `Projects/<Name>.md`.
   - A project with a folder of its own: inside that folder, named after the project, such as `Acme/Acme Website/Acme Website.md`.
 - The Pipeline view of the Base below shows every coversheet by status, in any folder.
-- `area` links the [[Area.class|area]] the project belongs to, chosen from [[Area.base]]. The project then shows on that area's page even when it sits in another folder.
+
+### Writing One
+- **`area` links the [[Area.class|area]] the project belongs to,** chosen from [[Area.base]]. The project then shows on that area's page even when it sits in another folder.
 
 ## Sections
 The `##` headings every note of this type has, in this order, and what each holds. What they hold is specified here; the template carries the headings and, at most, hints in comments.

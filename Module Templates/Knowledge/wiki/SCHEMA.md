@@ -36,7 +36,7 @@ The same folders as a tree, for tools that build them: `tree.txt`, in the module
 - `status` says how far a page can be relied on: `draft`, `stable`, or `deprecated` for one kept only for links and history. A page whose content stops being current on a known date carries that date in `stale_after`.
 - Links are Obsidian wikilinks by file name: `[[Page name]]` points to `Page name.md`. File names are unique across the vault, so a link resolves wherever the module sits; a link to a page outside the module resolves only in a vault that holds it.
 - Citations are footnotes to source pages: `claim[^author-page]`, defined at the end of the page.
-- Pages are laid out in parts split by `---`: a visual layer, the prose, a trailer of connections and sources, and a part that lists every page linking here. Which kinds of page have which parts is [[Wiki Pages#Page layout]]'s call.
+- Pages are laid out in parts split by `---`: a visual layer, the prose, a trailer of connections and sources, and a part that lists every page linking here. Which kinds of page have which parts is [[Knowledge Objects#Page layout]]'s call.
 - Nothing in the module names its own path from the vault root.
 
-The full rules for writing pages, and the templates and classes they use, are in Meta's folder ([[Wiki Pages]]), not here.
+The full rules for writing pages, and the templates and classes they use, are in Meta's folder ([[Knowledge Objects]]), not here.

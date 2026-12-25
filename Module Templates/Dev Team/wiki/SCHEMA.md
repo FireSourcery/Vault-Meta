@@ -60,4 +60,4 @@ Once the module is shared, changes arrive as a branch for the module's owner to 
 ## Checks
 Lint looks for active issues whose pages haven't changed in two weeks, decisions that contradict each other, owners who have left, specs replaced without a decision saying so, and pages of a compiled type that cite no source.
 
-The full rules for writing pages, and the templates and classes they use, are in Meta's folder ([[Wiki Pages]]), not here.
+The full rules for writing pages, and the templates and classes they use, are in Meta's folder ([[Knowledge Objects]]), not here.

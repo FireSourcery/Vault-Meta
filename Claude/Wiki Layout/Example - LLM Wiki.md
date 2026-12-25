@@ -14,7 +14,7 @@ created_by: claude
 
 # LLM Wiki
 
-%% An example of a concept page in the layout of [[Wiki Pages#Page layout]]: visual layer, prose and trailer, each part after its own `---`. It follows Meta/Templates/Concept.template.md, except `type: note`, which keeps it out of the wiki's Bases, and an empty `cover`: render_covers.js only reaches pages in the wikis, so the `%% cover %%` diagram below isn't rendered. Its sources are notes in Meta/Docs, so its links resolve wherever Meta sits. %%
+%% An example of a concept page in the layout of [[Knowledge Objects#Page layout]]: visual layer, prose and trailer, each part after its own `---`. It follows Meta/Templates/Concept.template.md, except `type: note`, which keeps it out of the wiki's Bases, and an empty `cover`: render_covers.js only reaches pages in the wikis, so the `%% cover %%` diagram below isn't rendered. Its sources are notes in Meta/Docs, so its links resolve wherever Meta sits. %%
 
 > [!note] In one sentence
 > An LLM reads each source once and compiles it into a persistent, interlinked wiki that it keeps current, instead of rediscovering the sources at every question.

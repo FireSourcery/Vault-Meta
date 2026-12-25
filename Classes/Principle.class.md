@@ -42,7 +42,17 @@ fields:
 
 # Principle.class
 
-The fields of a principle: one named design principle, such as the Single Responsibility Principle, with where it comes from and where this vault applies it. A principle is general and published; a decision note logs one choice about this vault, and a rule says what to do. Rules may link a principle for why, never for what to do. Principles live in `Vault/Principles/` for now. Its template is [[Principle.template|Principle]].
+A principle: one named design principle, such as the Single Responsibility Principle, with where it comes from and where this vault applies it. Its template is [[Principle.template|Principle]].
+
+## Guide
+### When to Make One
+- **For a principle that is general and published.** A decision note logs one choice about this vault, and a rule says what to do.
+
+### Where One Lives
+- **In `Vault/Principles/`,** for now.
+
+### Writing One
+- **Rules may link a principle for why, never for what to do.**
 
 ## Fields
 | Field | Holds |

@@ -54,9 +54,16 @@ fields:
 
 # Area.class
 
-The fields of an area: the front page of a folder, for something ongoing that has no end. An area always has a folder, and its note is that folder's folder note, `<Folder>/<Folder>.md`, wherever the folder sits: `Module/Module.md`, or `Areas/House/House.md` for an area with no other home. A [[Project.class|project]] has an end and may have a folder; a project names its area in `area`. Its template is [[Area.template|Area]].
+An area note: the front page of a folder, for something ongoing that has no end. A [[Project.class|project]] has an end and may have a folder; a project names its area in `area`. Its template is [[Area.template|Area]].
 
-A folder shows on the cards only once it has a front page: an area note, a project coversheet or a module's Dashboard. Two folders with the same name can't both have an area note, because file names are unique.
+## Guide
+### When to Make One
+- **For something ongoing that has a folder.** An area always has one.
+- **A folder shows on the cards only once it has a front page:** an area note, a project coversheet or a module's Dashboard.
+
+### Where One Lives
+- **An area's note is its folder's folder note,** `<Folder>/<Folder>.md`, wherever the folder sits: `Module/Module.md`, or `Areas/House/House.md` for an area with no other home.
+- **Two folders with the same name can't both have an area note,** because file names are unique.
 
 ## Fields
 | Field | Holds |

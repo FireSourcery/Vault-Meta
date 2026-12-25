@@ -115,7 +115,15 @@ fields:
 
 # Issue.class
 
-The fields of an issue: one bug, feature or task, tracked until it closes, modelled on GitHub Issues. Where a project note is a coversheet that's rewritten as the work changes, an issue is mostly its **thread**: a running conversation of dated comments from everyone working on it, kept in order and never edited by anyone but each comment's writer. Its template is [[Issue.template|Issue]].
+An issue: one bug, feature or task, tracked until it closes, modelled on GitHub Issues. Where a project note is a coversheet that's rewritten as the work changes, an issue is mostly its **thread**: a running conversation of dated comments from everyone working on it, kept in order and never edited by anyone but each comment's writer. Its template is [[Issue.template|Issue]].
+
+## Guide
+### When to Make One
+- **One note per bug, feature or task that is tracked until it closes.**
+
+### Where One Lives
+- **With its work:** beside its project's coversheet, or where its module's `SCHEMA.md` puts issues.
+- **One with no home yet starts in `Inbox/`,** and is filed from there.
 
 ## Fields
 | Field         | Holds                                                                                                                                                      |
@@ -142,10 +150,6 @@ The `##` headings every note of this type has, in this order, and what each hold
 | `## Tasks` | The work, as a checklist |
 | `## Relationships` | [[Issue Relationships.tracker.base]]: its sub-issues, the issues it blocks, and every note that links to it, such as a test run or a commit note |
 | `## Thread` | Last, so it grows at the end of the note: the conversation, oldest first, one callout per comment, `> [!comment] Name · YYYY-MM-DD`, or `> [!claude] YYYY-MM-DD` for Claude. Nobody edits another's comment. Status changes, commits and pull requests get a one-line comment, and the comment that closes the issue says why: what fixed it, or `Duplicate of [[…]]` |
-
-## Where an issue lives
-- With its work: beside its project's coversheet, or where its module's `SCHEMA.md` puts issues.
-- One with no home yet starts in `Inbox/`, and is filed from there.
 
 ## Formulas
 What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.

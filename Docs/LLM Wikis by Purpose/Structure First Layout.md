@@ -79,7 +79,7 @@ Matter/
    └─ concepts/
 ```
 
-Access first writes one element's place in **parallel trees**. A filing sits in `raw/Filings/`, its page in `wiki/sources/Filings/` (source pages mirror `raw/`, as [[Wiki Pages]] requires), and the reply being drafted in `Drafts/` at the module root. Re-filing in `raw/` means moving the mirror too, which `/tidy` reports and Claude then moves. Element first writes the place once: the filings, their pages and the reply drafted from them open together.
+Access first writes one element's place in **parallel trees**. A filing sits in `raw/Filings/`, its page in `wiki/sources/Filings/` (source pages mirror `raw/`, as [[Knowledge Objects]] requires), and the reply being drafted in `Drafts/` at the module root. Re-filing in `raw/` means moving the mirror too, which `/tidy` reports and Claude then moves. Element first writes the place once: the filings, their pages and the reply drafted from them open together.
 
 Element first covers only the part that mirrors today: sources and their source pages, plus drafts written from them. Concept, entity and synthesis pages draw on many elements, so they keep their kind folders in `wiki/`. A folder tree has one axis ([[Folder tree is single axis]]): here the element takes the folder, and the stage moves to a subfolder name and a path pattern. Access first against element first, and where a module stands: [[LLM Wikis by Purpose#Module first, access first inside]].
 
@@ -163,7 +163,7 @@ The real question is how much weight browsing the file tree by hand carries, whe
 | Part | Keys off `raw/` today | With the option |
 |---|---|---|
 | Shared rules (`Meta/CLAUDE.md`) | "Never edit `raw/`", "compile only from `raw/`", the Inbox filing rule | Name the configured pattern |
-| [[Wiki Pages]] | Source pages mirror `raw/` | Under element first, a source page sits beside its source |
+| [[Knowledge Objects]] | Source pages mirror `raw/` | Under element first, a source page sits beside its source |
 | Commands: `/ingest`, `/ask`, `/process-inbox`, `/tidy` | Name `raw/` | Read the pattern |
 | `tidy_check.py` | Its `[mirror]` check pairs `raw/` with `wiki/sources/` | Skips the mirror check for an element-first module; checks pages sit beside their sources |
 | `Meta/Module Templates/` | Each template ships `raw/` and `wiki/` | A template per layout, or a layout switch in each |

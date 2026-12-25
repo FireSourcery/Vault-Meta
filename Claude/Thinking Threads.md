@@ -124,7 +124,7 @@ The column says whose move it is and what happens next. I move a card by draggin
 - Take every card at `Develop` in the same run, so cards that share an idea are written up together.
 - Only I move a card to `Develop`.
 - A missing or unknown `stage` counts as `Seed`; name it in your report.
-- Every Thinking note is a working note, and so is a write-up while it's `status: draft`. The wiki never cites either unless I name it for ingest ([[Wiki Pages]]).
+- Every Thinking note is a working note, and so is a write-up while it's `status: draft`. The wiki never cites either unless I name it for ingest ([[Knowledge Objects]]).
 
 ## A round
 **Me:** I reply under your last callout, in plain text, answering by your question numbers (`1.`, `2.`). I skip what I don't care about, and add new thoughts as `-` bullets, as in the daily note. Then I drag the card to `Reply`, or to `Develop`.
@@ -180,7 +180,7 @@ It runs on its own: only when I ask for a suggestions pass, never as part of `/p
 | `New` | you | nothing |
 | `Not related` | me | nothing; it stays, so you never suggest it again |
 | `Maybe related` | me | nothing; you may mention it in a thread it bears on |
-| `Research further` | me | in a suggestions pass, propose one to three sources in your report. Once I approve, save them to `raw/` and ingest them, then rewrite the card as the wiki page they call for ([[Wiki Pages]]) and move it there through Obsidian, so it leaves the board |
+| `Research further` | me | in a suggestions pass, propose one to three sources in your report. Once I approve, save them to `raw/` and ingest them, then rewrite the card as the wiki page they call for ([[Knowledge Objects]]) and move it there through Obsidian, so it leaves the board |
 
 ## Provenance
 - In a Thinking note, my view is `## Captures`, my plain-text replies and my own text. Every `> [!claude]` callout, the synthesis included, is yours, never my view: `/ask` says so, and `/ingest` attributes only my words to me.

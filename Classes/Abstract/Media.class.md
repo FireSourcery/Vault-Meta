@@ -168,13 +168,20 @@ fields:
 
 # Media.class
 
-The parent class of every media object: a post, video or image saved from somewhere, such as an Instagram save, an X bookmark or a YouTube clip. It has no notes or template of its own. Each kind of media gets a child class that inherits these fields with `extends: Abstract/Media.class`, adds its own id (`shortcode`, `tweet_id`, `video_id`…) and drops what it lacks with `excludes`, the way [[Idea.class]] extends [[Project.class]]. Its Base lists every kind together; each platform's own Base has the views only that platform needs.
+The parent class of every media object: a post, video or image saved from somewhere, such as an Instagram save, an X bookmark or a YouTube clip. It has no notes or template of its own. Its Base lists every kind together; each platform's own Base has the views only that platform needs.
 
+## Subtypes
+Each kind of media gets a child class that inherits these fields with `extends: Abstract/Media.class`, adds its own id (`shortcode`, `tweet_id`, `video_id`…) and drops what it lacks with `excludes`, the way [[Idea.class]] extends [[Project.class]].
+
+## Guide
+### When to Make One
+- **Never by hand.** ASSMedia writes one page per saved post, video or image.
+
+## Fields
 The fields are the page schema ASSMedia writes, in the same order. Its Pinterest and YouTube pages have all of it. Its Instagram and X pages have all but `banner`, `duration` and `link`. ASSMedia still writes those two in an older form, with `source` for the platform, `shortcode` or `tweet_id` for the id and `thumbnail` for the cover, until its `scripts/migrate_frontmatter.py` is run on them.
 
 ASSMedia's page templates (`page.template.json` in each platform's folder) hold the same list of properties. The tool can't read a class and still run in another vault, so a field changed in one is changed in the other by hand.
 
-## Fields
 | Field | Holds |
 |---|---|
 | `source_platform` | The platform: `Pinterest`, `YouTube`… `source` stays free for the file or page a note is made from. |
@@ -204,7 +211,7 @@ ASSMedia's page templates (`page.template.json` in each platform's folder) hold 
 | `thumbnail` | The card's picture on an Instagram or X page not migrated yet; `cover` elsewhere. |
 
 ## Sections
-Its notes are wiki source pages, outside the sections trial; [[Wiki Pages]] lays them out.
+Its notes are source pages ([[Source.class]]), outside the sections trial.
 
 ## Formulas
 What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.

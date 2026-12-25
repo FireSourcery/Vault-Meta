@@ -21,7 +21,7 @@ created_by: claude
 > [!abstract] The picture in one paragraph
 > 
 
-%% Visual layer: a map of the picture, such as its pieces and how they join, in whatever visual form fits. Save the key figure as an SVG in this wiki's figures/ folder, embed it here and name it in `cover` ([[Wiki Pages#Page layout]]). %%
+%% Visual layer: a map of the picture, such as its pieces and how they join, in whatever visual form fits. Save the key figure as an SVG in this wiki's figures/ folder, embed it here and name it in `cover` ([[Knowledge Objects#Page layout]]). %%
 
 ---
 

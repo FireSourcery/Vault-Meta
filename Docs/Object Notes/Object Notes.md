@@ -10,7 +10,7 @@ inputs:
   - "[[Classes and Templates]]"
   - "[[LLM Wiki]]"
   - "[[LLM Wikis by Purpose]]"
-  - "[[Wiki Pages]]"
+  - "[[Knowledge Objects]]"
 tags:
   - vault-design
 created_by: claude
@@ -60,7 +60,7 @@ The three are named alike, so any one leads to the other two wherever Meta sits.
 
 Wiki pages use the same three files as every other object: a template makes the page, a Base lists it, and a class holds its fields where they matter. They differ only in how they arrive, compiled from `raw/` by ingest instead of made by hand, and in where their Bases look: the wiki-wide `Wiki <Category>` Bases find a type inside any `wiki/` folder, and each module's Dashboard embeds an explorer of them ([[Base Filters and Views]]).
 
-- **Five types are shared.** Every purpose in [[LLM Wikis by Purpose]] compiles its sources into concepts, entities, an overview and analyses, so one set of templates and the rules in [[Wiki Pages]] serve them all. What changes from one purpose to the next is what a page is about, as the columns show, not its type.
+- **Five types are shared.** Every purpose in [[LLM Wikis by Purpose]] compiles its sources into concepts, entities, an overview and analyses, so one set of templates and the rules in [[Knowledge Objects]] serve them all. What changes from one purpose to the next is what a page is about, as the columns show, not its type.
 - **A purpose adds a type when its pages are records.** A meeting's value is its date, attendees and follow-ups; a decision's is when it was made and what it replaces. Those are the fields that get sorted, filtered and checked, so personal and team wikis give meetings and decisions types of their own. A knowledge wiki's pages are mostly prose, so it leans on templates and rules, and adds types only for kinds of source: textbook chapters and saved media.
 - **The five shared types and Media have general classes, in `Meta/Classes/Abstract/`.** A purpose's own type can extend one and add its fields. That is where a class pays off most: a concept page alone gains little from one.
 

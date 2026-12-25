@@ -102,7 +102,14 @@ fields:
 
 # Account.class
 
-The fields of an account with a service: where and how to sign in, what it costs, when it renews, and the pictures its card shows. Secrets stay in the password manager; `pw_entry` names the entry that holds them. Its template is [[Account.template|Account]], and [[Account Wizard.template|Account Wizard]] fills one in step by step. New accounts start in `Inbox/`.
+An account note: one account with a service: where and how to sign in, what it costs, when it renews, and the pictures its card shows. Its template is [[Account.template|Account]], and [[Account Wizard.template|Account Wizard]] fills one in step by step.
+
+## Guide
+### When to Make One
+- **One note per account with a service.** A new one starts in `Inbox/`.
+
+### Writing One
+- **No secrets in the note.** They stay in the password manager, and `pw_entry` names the entry that holds them.
 
 ## Fields
 | Field | Holds |

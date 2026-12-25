@@ -23,7 +23,7 @@ created: "{{date:YYYY-MM-DD}}"
 > [!abstract] Answer
 > The question in `question`, answered in two or three sentences.
 
-%% Visual layer: the comparison, decision or reasoning in whatever visual form fits, such as a comparison table or a decision tree. Mark its own claims as the sections below do. Save the key figure as an SVG in this wiki's figures/ folder, embed it here and name it in `cover` ([[Wiki Pages#Page layout]]). %%
+%% Visual layer: the comparison, decision or reasoning in whatever visual form fits, such as a comparison table or a decision tree. Mark its own claims as the sections below do. Save the key figure as an SVG in this wiki's figures/ folder, embed it here and name it in `cover` ([[Knowledge Objects#Page layout]]). %%
 
 ---
 

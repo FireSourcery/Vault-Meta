@@ -72,7 +72,11 @@ fields:
 
 # Meeting.class
 
-The fields of a meeting: when it is, who comes, which projects it serves, and whether its notes have been reviewed. The fields match TaskNotes' own, so TaskNotes can show meetings with tasks. Its template is [[Meeting.template|Meeting]]; [[Meeting Wizard.template|Meeting Wizard]] is the Templater version that names the note `YYYY-MM-DD Title`. New meetings start in `Inbox/`.
+A meeting note: when it is, who comes, which projects it serves, and whether its notes have been reviewed. The fields match TaskNotes' own, so TaskNotes can show meetings with tasks. Its template is [[Meeting.template|Meeting]]; [[Meeting Wizard.template|Meeting Wizard]] is the Templater version that names the note `YYYY-MM-DD Title`.
+
+## Guide
+### When to Make One
+- **One note per meeting.** A new one starts in `Inbox/`.
 
 ## Fields
 | Field | Holds |

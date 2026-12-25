@@ -18,7 +18,7 @@ created_by: claude
 
 # Where does a new note go?
 
-%% An example of an analysis page in the two-layer layout ([[Wiki Pages#Page layout]]), referred to by [[Visual Layers]]. It follows Meta/Templates/Analysis.template.md, except `type: note`, which keeps it out of the wiki's Bases. %%
+%% An example of an analysis page in the two-layer layout ([[Knowledge Objects#Page layout]]), referred to by [[Visual Layers]]. It follows Meta/Templates/Analysis.template.md, except `type: note`, which keeps it out of the wiki's Bases. %%
 
 > [!abstract] Answer
 > Ask **three questions**: where it came from, what shape it is, and whether a domain folder claims it.
