@@ -1,0 +1,135 @@
+filters:
+  and:
+    - type == "source"
+    - file.ext == "md"
+    - not:
+        - file.basename.endsWith(".template")
+    - or:
+        - not:
+            - source_platform.isEmpty()
+        - source == "Instagram"
+        - source == "X"
+formulas:
+  platform: if(source_platform, source_platform, source)
+  by: if(source_author_name, source_author_name, source_author)
+  picture: if(cover, cover, if(thumbnail, thumbnail, if(formula.platform == "YouTube", "https://i.ytimg.com/vi/" + source_id + "/mqdefault.jpg", "")))
+properties:
+  file.name:
+    displayName: Save
+  formula.platform:
+    displayName: Platform
+  formula.by:
+    displayName: By
+  note.lists:
+    displayName: Lists
+  note.media:
+    displayName: Media
+  note.published:
+    displayName: Posted
+  note.saved:
+    displayName: Saved
+  note.description:
+    displayName: Description
+views:
+  - type: cards
+    name: Gallery
+    groupBy:
+      property: formula.platform
+      direction: ASC
+    order:
+      - file.name
+      - formula.by
+      - description
+    sort:
+      - property: pinned
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    image: formula.picture
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220
+  - type: cards
+    name: Image wall
+    filters:
+      not:
+        - formula.picture.isEmpty()
+    groupBy:
+      property: formula.platform
+      direction: ASC
+    order: []
+    sort:
+      - property: pinned
+        direction: DESC
+      - property: saved
+        direction: DESC
+    image: formula.picture
+    imageFit: contain
+    imageAspectRatio: 1.25
+    cardSize: 240
+  - type: dynamic-views-masonry
+    name: Masonry
+    filters:
+      not:
+        - formula.picture.isEmpty()
+    order:
+      - file.name
+    sort:
+      - property: saved
+        direction: DESC
+    imageProperty: formula.picture
+    showFileImages: never
+    imageFormat: poster
+    imageFit: contain
+    imageRatio: 2.5
+    cardSize: 240
+    embeddedHeight: "1000"
+    newView: false
+  - type: table
+    name: By list
+    filters:
+      not:
+        - lists.isEmpty()
+    groupBy:
+      property: lists
+      direction: ASC
+    order:
+      - file.name
+      - formula.by
+      - description
+      - saved
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Table
+    order:
+      - file.name
+      - formula.platform
+      - formula.by
+      - published
+      - saved
+      - media
+      - lists
+      - people
+      - subjects
+      - themes
+      - domain
+      - online
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: cards
+    name: Recently saved
+    order:
+      - file.name
+      - formula.by
+      - description
+    sort:
+      - property: saved
+        direction: DESC
+    limit: 60
+    image: formula.picture
+    imageFit: cover
+    imageAspectRatio: 0.6
+    cardSize: 220

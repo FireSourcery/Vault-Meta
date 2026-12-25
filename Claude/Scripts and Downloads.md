@@ -17,7 +17,7 @@ Part of [[CLAUDE]]. Read it before writing a reusable script or downloading file
 - Inside the vault from the start, next to the work they serve. Never the session scratchpad or anywhere else under `C:\Users\…\AppData`.
 - Scripts go in a `scripts/` folder beside the feature: `Resources/Accounts/scripts/`, `Projects/Logo/scripts/`.
 - Downloaded files go in a folder named for what they are, beside the notes that use them: `Resources/Accounts/icons/`, `Resources/Accounts/covers/`.
-- Never a dot-folder. Those hold only what can be rebuilt or lost.
+- Never a dot-folder. A leading dot marks something for a tool, or about the folder itself, never the folder's contents. `.gitignore` says what can be rebuilt.
 
 ## Downloads
 - Keep one set of files: as they came, converted only when Obsidian can't display the format (ICO to PNG, for example).

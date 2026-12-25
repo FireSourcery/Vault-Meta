@@ -5,8 +5,8 @@ tags:
 created_by: claude
 icon: shapes
 version: "2.0"
-baseFile: Meta/Bases/Entity.base
-base: "[[Meta/Bases/Entity.base]]"
+baseFile: Meta/Bases/Wiki Entities.base
+base: "[[Meta/Bases/Wiki Entities.base]]"
 template: "[[Meta/Templates/Entity.template.md]]"
 newNotes:
   - name: Entity
@@ -52,7 +52,7 @@ What the type's Base and the trackers and explorers that list it compute. Each e
 
 | Formula             | Base                                                                                                         | Gives                                                                                   |
 | ------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| `days_since_update` | [[Meta/Bases/Entity.base\|Entity]], [[Domain.tracker.base\|Domain.tracker]]                           | Days since the file last changed                                                        |
+| `days_since_update` | [[Meta/Bases/Wiki Entities.base\|Wiki Entities]], [[Domain.tracker.base\|Domain.tracker]]             | Days since the file last changed                                                        |
 | `wiki`              | [[Meta/Bases/Wiki Entities.base\|Wiki Entities]], [[Meta/Bases/Wikis.base\|Wikis]]                           | The module the page belongs to: its path before `/wiki`                                 |
 | `picture`           | [[Meta/Bases/Wiki Entities.base\|Wiki Entities]], [[Wiki Entities.explorer.base\|Wiki Entities.explorer]] | The card's picture: `cover`, else the first `thumbnail` among the notes that link to it |
 
@@ -62,6 +62,6 @@ What the type's Base and the trackers and explorers that list it compute. Each e
 > ```
 
 ## Every entity
-![[Entity.base]]
+![[Wiki Entities.base]]
 
 Fileclass ignores this text. How classes, templates and Bases fit together: [[Classes and Templates]].

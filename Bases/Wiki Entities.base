@@ -5,6 +5,7 @@ filters:
     - type == "person" || type == "organization" || type == "tool" || type == "product" || type == "channel"
 formulas:
   wiki: file.folder.split("/wiki").slice(0, 1).join("")
+  days_since_update: (now() - file.mtime).days
   picture: if(cover, cover, file.backlinks.map(value.asFile().properties.thumbnail).filter(value)[0])
 properties:
   note.description:
@@ -13,8 +14,12 @@ properties:
     displayName: Added
   note.domain:
     displayName: Domains
+  note.url:
+    displayName: URL
   formula.wiki:
     displayName: Wiki
+  formula.days_since_update:
+    displayName: Days since update
 views:
   - type: cards
     name: Gallery
@@ -72,3 +77,24 @@ views:
       - file.name
       - formula.wiki
       - file.folder
+  - type: table
+    name: By type
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - domain
+      - url
+      - formula.days_since_update
+  - type: table
+    name: Needs a domain
+    filters:
+      or:
+        - "!domain"
+        - list(domain).isEmpty()
+    order:
+      - file.name
+      - type
+      - formula.wiki

@@ -5,6 +5,8 @@ tags:
 created_by: claude
 icon: clapperboard
 version: "2.0"
+baseFile: Meta/Bases/Media.base
+base: "[[Meta/Bases/Media.base]]"
 fieldsOrder:
   - source_platform
   - source_id
@@ -166,7 +168,7 @@ fields:
 
 # Media.class
 
-The parent class of every media object: a post, video or image saved from somewhere, such as an Instagram save, an X bookmark or a YouTube clip. It has no notes or template of its own. Each kind of media gets a child class that inherits these fields with `extends: Media.class`, adds its own id (`shortcode`, `tweet_id`, `video_id`…) and drops what it lacks with `excludes`, the way [[Idea.class]] extends [[Project.class]].
+The parent class of every media object: a post, video or image saved from somewhere, such as an Instagram save, an X bookmark or a YouTube clip. It has no notes or template of its own. Each kind of media gets a child class that inherits these fields with `extends: Abstract/Media.class`, adds its own id (`shortcode`, `tweet_id`, `video_id`…) and drops what it lacks with `excludes`, the way [[Idea.class]] extends [[Project.class]]. Its Base lists every kind together; each platform's own Base has the views only that platform needs.
 
 The fields are the page schema ASSMedia writes, in the same order. Its Pinterest and YouTube pages have all of it. Its Instagram and X pages are older: they have `source` for the platform and `thumbnail` for the cover, and none of `source_id`, `title`, `lists`, `pinned`, `banner` and `tagged`.
 
@@ -207,7 +209,7 @@ Its notes are wiki source pages, outside the sections trial; [[Wiki Pages]] lays
 ## Formulas
 What the type's Base and the trackers and explorers that list it compute. Each expression lives in its Base; this says what it gives.
 
-The Bases of its kinds of media:
+Its own Base, the explorer, and the Bases of its kinds of media:
 
 | Formula | Base | Gives |
 |---|---|---|
@@ -215,9 +217,9 @@ The Bases of its kinds of media:
 | `thumbnail` | [[Meta/Bases/YouTube.base\|YouTube]] | `cover`, else `image_local`, else YouTube's own thumbnail for `vid` |
 | `channel` | [[Meta/Bases/YouTube.base\|YouTube]] | `source_author_name`, else a clipped note's `author` |
 | `address` | [[Meta/Bases/YouTube.base\|YouTube]] | `source_url`, else a clipped note's `source` |
-| `platform` | [[Media.explorer.base\|Media.explorer]] | `source_platform`, else `source` on X and Instagram pages |
-| `by` | [[Media.explorer.base\|Media.explorer]] | `source_author_name`, else `source_author` |
-| `picture` | [[Media.explorer.base\|Media.explorer]] | `cover`, else `thumbnail`, else YouTube's own thumbnail |
+| `platform` | [[Meta/Bases/Media.base\|Media]], [[Media.explorer.base\|Media.explorer]] | `source_platform`, else `source` on X and Instagram pages |
+| `by` | [[Meta/Bases/Media.base\|Media]], [[Media.explorer.base\|Media.explorer]] | `source_author_name`, else `source_author` |
+| `picture` | [[Meta/Bases/Media.base\|Media]], [[Media.explorer.base\|Media.explorer]] | `cover`, else `thumbnail`, else YouTube's own thumbnail |
 
 [[Meta/Bases/Instagram Saves.base|Instagram Saves]], [[Meta/Bases/X Bookmarks.base|X Bookmarks]] and [[Meta/Bases/Pinterest Saves.base|Pinterest Saves]] compute none.
 
@@ -230,5 +232,8 @@ The Bases of its kinds of media:
 > - Media local and ref, from [[Vault Media]]: whether a media object also records where its local copy lives (`V:\Media\…`), beside `source_url` and `thumbnail`.
 > - YouTube clip pages use the Web Clipper's names (`title`, `source` as the URL, `author`), so a YouTube child class needs them mapped first.
 > - No existing page carries `fileClass:` yet. Binding the ASSMedia pages means changing what ASSMedia writes, not the pages by hand.
+
+## Every media object
+![[Media.base]]
 
 Fileclass ignores this text. How classes and templates derive each other: [[Classes and Templates]].

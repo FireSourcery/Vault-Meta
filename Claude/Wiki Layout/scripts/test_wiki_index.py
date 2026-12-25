@@ -309,6 +309,147 @@ class TestSplit(unittest.TestCase):
         self.assertTrue(self.v.exists("Motor/wiki/Motor index - Notes.md"))
 
 
+class TestFolderIndexes(unittest.TestCase):
+    """A wiki whose folder holds an .index.md gets one index per folder, as needed."""
+
+    def setUp(self):
+        self.v = Vault()
+        self.addCleanup(self.v.tmp.cleanup)
+        self.v.add("Motor/wiki/.index.md", "---\nname: Drives\n---\n")
+        self.v.add("Motor/wiki/concepts/Torque.md", page("concept", "a turning force"))
+        self.v.add("Motor/wiki/Motor overview.md", page("synthesis", "the whole module"))
+        self.long = "a description long enough to fill the index quickly " * 3
+
+    def run_index(self, max_kb=400, **kw):
+        return motor(wi.run(self.v.root, small(max_kb), apply=True, **{"today": "2026-12-24", **kw}))
+
+    def fill(self, folder, type_, n, domain=None, prefix="Page"):
+        extra = f'domain:\n  - "[[{domain}.domain]]"\n' if domain else "domain: []\n"
+        for i in range(n):
+            self.v.add(f"Motor/wiki/{folder}/{prefix} {i:02}.md", page(type_, self.long, extra))
+
+    def test_a_small_wiki_has_one_index_at_its_root(self):
+        report = self.run_index()
+        self.assertEqual(report["files"], [".index.md"])
+        self.assertIn("- [[Torque]]: a turning force", self.v.read("Motor/wiki/.index.md"))
+        self.assertFalse(self.v.exists("Motor/wiki/Motor index.md"))
+
+    def test_a_wiki_without_the_file_keeps_its_named_index(self):
+        (self.v.root / "Motor/wiki/.index.md").unlink()
+        self.assertEqual(self.run_index()["files"], ["Motor index.md"])
+
+    def test_the_name_comes_from_the_frontmatter(self):
+        self.assertEqual(self.run_index()["name"], "Drives")
+        self.assertIn("# Drives index", self.v.read("Motor/wiki/.index.md"))
+
+    def test_without_a_name_the_settings_or_the_folder_name_it(self):
+        self.v.add("Motor/wiki/.index.md", "")
+        self.assertEqual(self.run_index()["name"], "Motor")
+
+    def test_properties_the_script_does_not_write_are_kept(self):
+        self.v.add("Motor/wiki/.index.md", "---\nname: Drives\ntype: index\nreaders:\n  - Claude\n  - tools\n---\nold body\n")
+        self.run_index()
+        text = self.v.read("Motor/wiki/.index.md")
+        self.assertIn("name: Drives\nreaders:\n  - Claude\n  - tools\n---\n", text)
+        self.assertEqual(text.count("type: index"), 1)
+        self.assertNotIn("old body", text)
+
+    def test_a_second_run_changes_nothing(self):
+        self.fill("entities", "person", 30)
+        self.run_index(max_kb=4)
+        self.assertEqual(self.run_index(max_kb=4, today="2026-12-30")["status"], "unchanged")
+
+    def test_a_large_wiki_gets_an_index_per_folder(self):
+        self.fill("entities", "person", 12)
+        self.fill("sources", "source", 12, prefix="Source")
+        files = self.run_index(max_kb=4)["files"]
+        self.assertEqual(files, [".index.md", "concepts/.index.md", "entities/.index.md", "sources/.index.md"])
+        root = self.v.read("Motor/wiki/.index.md")
+        self.assertIn("- `concepts/.index.md`: 1 page\n", root)
+        self.assertIn("- `entities/.index.md`: 12 pages\n", root)
+        self.assertIn("- [[Motor overview]]", root)  # a page in no folder is listed here
+        self.assertNotIn("[[Page 00]]", root)
+
+    def test_a_large_folder_goes_by_subfolder(self):
+        self.fill("sources/Books", "source", 12)
+        self.fill("sources/Papers", "source", 12)
+        files = self.run_index(max_kb=3)["files"]
+        self.assertIn("sources/Books/.index.md", files)
+        self.assertIn("- `sources/Papers/.index.md`: 12 pages", self.v.read("Motor/wiki/sources/.index.md"))
+
+    def test_a_large_flat_folder_is_cut_by_kind(self):
+        self.fill("entities", "person", 12, prefix="Person")
+        self.fill("entities", "tool", 12, prefix="Tool")
+        files = self.run_index(max_kb=3)["files"]
+        self.assertIn("entities/.index - Person.md", files)
+        self.assertIn("entities/.index - Tool.md", files)
+        self.assertIn("- `entities/.index - Tool.md`: 12 pages", self.v.read("Motor/wiki/entities/.index.md"))
+
+    def test_a_large_folder_of_one_kind_is_cut_by_domain(self):
+        self.fill("concepts", "concept", 10, domain="AI", prefix="Net")
+        self.fill("concepts", "concept", 10, prefix="Loose")
+        files = self.run_index(max_kb=3)["files"]
+        self.assertIn("concepts/.index - AI.md", files)
+        self.assertIn("concepts/.index - No domain.md", files)
+        self.assertIn("[[Net 00]]", self.v.read("Motor/wiki/concepts/.index - AI.md"))
+
+    def test_letters_are_the_last_resort(self):
+        for letter in "ABCD":
+            self.fill("concepts", "concept", 8, prefix=letter)
+        files = self.run_index(max_kb=3)["files"]
+        self.assertTrue([f for f in files if f.startswith("concepts/.index - A")], files)
+
+    def test_every_page_is_listed_once_and_each_file_is_within_the_limit(self):
+        for letter in "PQR":
+            self.fill("entities", "person", 10, prefix=letter)
+        self.fill("entities", "tool", 12, domain="AI", prefix="Tool")
+        self.fill("sources/Books", "source", 12, prefix="Book")
+        listed = []
+        for f in self.run_index(max_kb=4)["files"]:
+            text = self.v.read(f"Motor/wiki/{f}")
+            self.assertLessEqual(len(text.encode("utf-8")), 4 * 1024, f)
+            self.assertEqual(wi.frontmatter(text)["type"], "index")
+            listed += [l for l in text.splitlines() if l.startswith("- [[")]
+        self.assertEqual((len(listed), len(set(listed))), (56, 56))
+
+    def test_a_folder_with_properties_of_its_own_always_has_an_index(self):
+        self.v.add("Motor/wiki/concepts/.index.md", "---\nowner: me\n---\n")
+        report = self.run_index(prune=True)
+        self.assertEqual(report["files"], [".index.md", "concepts/.index.md"])
+        text = self.v.read("Motor/wiki/concepts/.index.md")
+        self.assertIn("owner: me", text)
+        self.assertIn("[[Torque]]", text)
+
+    def test_collections_are_counted_at_the_root_only(self):
+        self.v.add("Motor/wiki/sources/X/Post.md", page("source", "a saved post"))
+        self.run_index()
+        self.assertIn("`sources/X/`: 1 pages", self.v.read("Motor/wiki/.index.md"))
+
+    def test_named_indexes_and_unneeded_folder_indexes_are_stale(self):
+        self.v.add("Motor/wiki/Drives index.md", wi.MARK + "\n")
+        self.v.add("Motor/wiki/Drives index - Entities (A–L).md", wi.MARK + "\n")
+        self.v.add("Motor/wiki/Drives index - Notes.md", page("note", "mine"))
+        self.fill("entities", "person", 12)
+        self.fill("concepts", "concept", 12, prefix="Idea")
+        self.run_index(max_kb=4)
+        stale = self.run_index()["stale"]
+        self.assertEqual(stale, ["Drives index - Entities (A–L).md", "Drives index.md",
+                                 "concepts/.index.md", "entities/.index.md"])
+        self.assertTrue(self.v.exists("Motor/wiki/Drives index.md"))  # deleted only on request
+        self.run_index(prune=True)
+        self.assertFalse(self.v.exists("Motor/wiki/entities/.index.md"))
+        self.assertTrue(self.v.exists("Motor/wiki/Drives index - Notes.md"))
+
+    def test_a_module_vault_reads_the_name_from_its_index(self):
+        v = Vault()
+        self.addCleanup(v.tmp.cleanup)
+        v.add(".claude/settings.local.json", json.dumps({"env": {"VAULT_META_DIR": "M"}}))
+        v.add("wiki/.index.md", "---\nname: Drives\n---\n")
+        v.add("wiki/concepts/Torque.md", page("concept", "a turning force"))
+        report = wi.run(v.root, wi.module_vault_settings(v.root, CFG), apply=True, today="2026-12-24")
+        self.assertEqual([(w["name"], w["files"]) for w in report["wikis"]], [("Drives", [".index.md"])])
+
+
 class TestModuleVault(unittest.TestCase):
     def setUp(self):
         self.v = Vault()

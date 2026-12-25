@@ -8,9 +8,9 @@ wikis = ["Knowledge/wiki", "Coding/wiki"]       # every wiki folder in this vaul
 cover_ratio = 1.6667                            # width / height of a Gallery card (imageAspectRatio 0.6)
 report = ".claude/reports/render-covers.json"   # render_covers.js run report: rebuilt by every run, kept out of git
 
-[index]                                         # wiki_index.py: <wiki>/<Name> index.md, plain text for Claude
-max_kb = 40                                     # larger indexes split into parts by kind, then by first letter
-names = {}                                      # wiki folder -> index name, e.g. { "Team/Marketing/wiki" = "Marketing" }; else the wiki's parent folder
+[index]                                         # wiki_index.py: <wiki>/<Name> index.md, or .index.md in a wiki that has one, plain text for Claude
+max_kb = 40                                     # larger indexes split: by kind, then first letter; an .index.md by folder, kind, domain, then first letter
+names = {}                                      # wiki folder -> index name, e.g. { "Team/Marketing/wiki" = "Marketing" }; else the wiki's parent folder. `name` in a wiki's .index.md comes first
 collections = []                                # source folders counted, not listed, e.g. ["sources/YouTube"]
 outside = {}                                    # wiki folder -> folders elsewhere in the vault, counted the same way, e.g. { "Knowledge/wiki" = ["Media/YouTube"] }
 sections = [                                    # in this order; pages of any other type go under Other

@@ -1,5 +1,6 @@
 ---
 type: synthesis
+fileClass: Abstract/Synthesis.class
 created: "{{date:YYYY-MM-DD}}"
 updated: "{{date:YYYY-MM-DD}}"
 domain: []

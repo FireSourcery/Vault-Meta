@@ -1,5 +1,6 @@
 ---
 type: source
+fileClass: Abstract/Source.class
 created: "{{date:YYYY-MM-DD}}"
 source:
 covers:

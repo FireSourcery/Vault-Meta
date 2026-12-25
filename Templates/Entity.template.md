@@ -1,6 +1,6 @@
 ---
 type: tool
-fileClass: Entity.class
+fileClass: Abstract/Entity.class
 aliases: []
 domain: []
 url:

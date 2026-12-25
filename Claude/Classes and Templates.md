@@ -19,7 +19,13 @@ An **object type** is one kind of note made of properties: a person, a project, 
 | `Meta/Classes/<Name>.class.md` | The type's fields, for the Fileclass plugin, and a page that shows the type's Base |
 | `Meta/Bases/<Name>.base` | A table of every note of the type |
 
-Object types now: Account, Agent Context, Area, Doc, Entity, Idea, Issue, Meeting, Person, Principle, Project, Todo List, Zettel. [[Media.class]] is a parent class with no notes of its own; each kind of media gets a child class with its own template and Base.
+| Object types now | Class in |
+|---|---|
+| Account, Agent Context, Area, Doc, Idea, Issue, Meeting, Person, Principle, Project, Todo List, Zettel | `Meta/Classes/` |
+| Source, Concept, Entity, Synthesis, Analysis: the wiki's page types | `Meta/Classes/Abstract/` |
+| [[Media.class\|Media]]: a parent with no notes of its own; each kind of media gets a child class with its own template and Base, and `Media.base` lists every kind together | `Meta/Classes/Abstract/` |
+
+The wiki's page types pair by other names in two places: Source's template is `Source Summary.template.md`, and each one's Base is its wiki-wide one, such as `Wiki Sources.base`, so no second Base repeats it.
 
 ## Templates
 - Every template is named `<Name>.template.md`, object type or not (`Daily Note.template.md`, `Weekly Review.template.md`). The suffix marks a template wherever it sits, so a Base or `/tidy` can leave templates out by name rather than by folder. The one exception is an explorer's page, `Meta/Explorers/<Name>.explorer.md`, which sits beside its Base ([[Base Filters and Views]]).
@@ -27,7 +33,9 @@ Object types now: Account, Agent Context, Area, Doc, Entity, Idea, Issue, Meetin
 - Rename a template through Obsidian, so links and Notebook Navigator's folder templates follow. Text paths, and the core Daily notes setting, don't follow.
 
 ## Classes
-- Each class is one Markdown note in `Meta/Classes/`, named `<Name>.class.md`. The class's name is its file name without `.md`, so `Meta/Classes/Person.class.md` is the class `Person.class`. Classes for domain-folder notes live there too, because Fileclass reads a single folder.
+- Each class is one Markdown note in `Meta/Classes/`, named `<Name>.class.md`. Classes for domain-folder notes live there too, because Fileclass reads a single folder and its subfolders.
+- **`Meta/Classes/Abstract/` holds the general classes,** the ones more specific classes can extend. They are like base classes in programming, so notes can also bind to them directly. The folder is named Abstract because Base already means an Obsidian Base.
+- **A class's name is its path under `Meta/Classes/`, without `.md`:** `Meta/Classes/Person.class.md` is the class `Person.class`, and `Meta/Classes/Abstract/Entity.class.md` is `Abstract/Entity.class`. `fileClass` and `extends` take that whole name. Moving a class to another folder renames it, so change every `fileClass` and `extends` that names it in the same pass.
 - Frontmatter: first the vault's properties (`type: class`, `tags: [class]`, `created_by`), then the Fileclass keys:
   - `icon`: a Lucide icon name.
   - `version: "2.0"`
@@ -47,7 +55,7 @@ Object types now: Account, Agent Context, Area, Doc, Entity, Idea, Issue, Meetin
 - When a Base's formulas change, update the `## Formulas` section of every class whose notes it lists, in the same pass.
 
 ## Binding
-- A note binds to its class with `fileClass: <Name>.class`, as plain text. Fileclass doesn't read a link there, so `fileClass: "[[Person.class]]"` wouldn't bind. `type` still says what the note is, but it doesn't bind the note.
+- A note binds to its class with `fileClass: <Name>.class`, or `fileClass: Abstract/<Name>.class` for a class in `Abstract/`, as plain text. Fileclass doesn't read a link there, so `fileClass: "[[Person.class]]"` wouldn't bind. `type` still says what the note is, but it doesn't bind the note.
 - A template carries `fileClass:` right after `type:`, like any note of its class, so every note made from it starts out bound.
 
 ## Deriving

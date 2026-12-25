@@ -1,5 +1,6 @@
 ---
 type: concept
+fileClass: Abstract/Concept.class
 created: "{{date:YYYY-MM-DD}}"
 aliases: []
 domain: []

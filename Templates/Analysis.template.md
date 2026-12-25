@@ -1,5 +1,6 @@
 ---
 type: analysis
+fileClass: Abstract/Analysis.class
 domain: []
 question:
 inputs: []

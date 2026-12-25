@@ -2,7 +2,7 @@
 type: doc
 fileClass: Doc.class
 created: 2026-12-05
-updated: 2026-12-23
+updated: 2026-12-24
 status: draft
 domain:
   - "[[AI.domain]]"
@@ -25,7 +25,7 @@ created_by: claude
 | Piece | File | Holds | Read by |
 |---|---|---|---|
 | **Template** | `Meta/Templates/<Name>.template.md` | An empty note of the type: its properties in order, and its body | Obsidian's Templates, Templater, Fileclass's new-note menu |
-| **Class** | `Meta/Classes/<Name>.class.md` | The type's fields, each with a field type and options; the type's template, folder and Base | The Fileclass plugin |
+| **Class** | `Meta/Classes/<Name>.class.md`, or `Meta/Classes/Abstract/` for a general class others can extend | The type's fields, each with a field type and options; the type's template, folder and Base | The Fileclass plugin |
 | **Base** | `Meta/Bases/<Name>.base` | Every note of the type, in tables or cards | Obsidian's Bases |
 
 ```mermaid
@@ -47,14 +47,14 @@ The three are named alike, so any one leads to the other two wherever Meta sits.
 | Object type | Files in Meta | Knowledge | Personal | Team |
 |---|---|---|---|---|
 | ***Every wiki*** | | | | |
-| Source | `Source Summary` template; `Wiki Sources` Base | An article, paper, book or transcript | A record: a bill, a lab result, a contract | A transcript, thread, ticket or spec |
-| Concept | `Concept` template; `Wiki Concepts` Base | An idea, method or topic | A condition, plan or policy | A process or runbook; a segment or pricing rule |
+| Source | `Source Summary` template; `Source` class; `Wiki Sources` Base | An article, paper, book or transcript | A record: a bill, a lab result, a contract | A transcript, thread, ticket or spec |
+| Concept | `Concept` template and class; `Wiki Concepts` Base | An idea, method or topic | A condition, plan or policy | A process or runbook; a segment or pricing rule |
 | Entity | `Entity` template and class; `Wiki Entities` Base | A person, organization, tool, product or channel in the sources | A provider, employer or possession; an account, as the provider's page with a ledger | A product, its specs as properties; a customer, distributor or competitor; a person and their role |
-| Synthesis | `Synthesis` template; `Wiki Synthesis` Base | An overview per domain | An overview per area, with a timeline | An overview per area |
-| Analysis | `Analysis` template; `Wiki Analyses` Base | A comparison or an answer | A review, such as subscriptions or insurance | A comparison or a recommendation |
+| Synthesis | `Synthesis` template and class; `Wiki Synthesis` Base | An overview per domain | An overview per area, with a timeline | An overview per area |
+| Analysis | `Analysis` template and class; `Wiki Analyses` Base | A comparison or an answer | A review, such as subscriptions or insurance | A comparison or a recommendation |
 | ***Added by a purpose*** | | | | |
 | Textbook chapter | `Textbook Chapter` template | A source page per chapter ([[Textbooks and Technical Sources]]) | — | — |
-| Saved media | [[Media.class]], a parent class per kind of media; a Base per collection | A source page per saved post or video | — | — |
+| Saved media | [[Media.class]], a parent class for every kind of media; `Media` Base, and a Base per collection | A source page per saved post or video | — | — |
 | Meeting | `Meeting` template, class and Base | — | A meeting, in `wiki/meetings/` | A meeting: attendees, notes and follow-ups, in `wiki/meetings/` |
 | Decision | `type: decision`; no template yet | — | A decision or a conflict record | A decision: what, why, who, when, and what it `replaces` |
 
@@ -62,7 +62,7 @@ Wiki pages use the same three files as every other object: a template makes the 
 
 - **Five types are shared.** Every purpose in [[LLM Wikis by Purpose]] compiles its sources into concepts, entities, an overview and analyses, so one set of templates and the rules in [[Wiki Pages]] serve them all. What changes from one purpose to the next is what a page is about, as the columns show, not its type.
 - **A purpose adds a type when its pages are records.** A meeting's value is its date, attendees and follow-ups; a decision's is when it was made and what it replaces. Those are the fields that get sorted, filtered and checked, so personal and team wikis give meetings and decisions types of their own. A knowledge wiki's pages are mostly prose, so it leans on templates and rules, and adds types only for kinds of source: textbook chapters and saved media.
-- **Classes follow the fields.** Among the wiki types only Entity, Meeting and Media have a class so far. A purpose's own types are where a class pays off first; a concept page gains little from one.
+- **The five shared types and Media have general classes, in `Meta/Classes/Abstract/`.** A purpose's own type can extend one and add its fields. That is where a class pays off most: a concept page alone gains little from one.
 
 > [!question] The central wiki
 > The Knowledge column fits a subject module (`Meta/Module Templates/Subject/`) as well as the central wiki, which gathers the subjects without a module of their own. The central wiki may be reworked, and its types with it.
@@ -81,7 +81,7 @@ Fileclass is the most developed tool for this in Obsidian, and nothing here shou
 ## Reference: what an object notes system needs
 | # | Capability | What it means | Here now | Gap |
 |---|---|---|---|---|
-| 1 | Types | A list of the kinds of object | `Meta/Classes/`, 13 classes | |
+| 1 | Types | A list of the kinds of object | `Meta/Classes/`, 18 classes, 6 of them in `Abstract/` | |
 | 2 | Schema | Fields, each with a type and options | Class frontmatter; Fileclass offers 28 field types[^fc] | |
 | 3 | Constraints | Required fields, allowed values, formats | Fileclass checks `required`, Select lists and formats[^fc] | Not used yet |
 | 4 | Binding | How a note says what it is | `fileClass`, plain text, beside `type` | Two properties for one fact |
