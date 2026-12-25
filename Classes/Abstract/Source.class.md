@@ -20,6 +20,8 @@ fieldsOrder:
   - published
   - domain
   - description
+  - status
+  - stale_after
 fields:
   - name: source
     id: ptojxj
@@ -56,6 +58,22 @@ fields:
     type: Input
     options: {}
     path: ""
+  - name: status
+    id: sr7st2
+    type: Select
+    options:
+      sourceType: ValuesList
+      valuesList:
+        "1": draft
+        "2": testing
+        "3": stable
+        "4": deprecated
+    path: ""
+  - name: stale_after
+    id: sr9sa4
+    type: Input
+    options: {}
+    path: ""
 ---
 
 # Source.class
@@ -73,6 +91,7 @@ The fields of a wiki source page: the summary of one source, such as an article,
 | `source_author` | Who made the source: a link to their entity page, or plain text for someone without one. |
 | `published` | When it was published, as exactly as is known: `2021`, `2018-09` or a full date. It is text because a date field takes only full dates. |
 | `description` | One line on what the page is, for the wiki's index and Dashboard. |
+| `status`, `stale_after` | Whether the page is ready to use, and when its content stops being current ([[Wiki Pages#Status and freshness]]). |
 
 ## Sections
 Wiki pages are outside the sections trial; [[Wiki Pages]] lays them out.

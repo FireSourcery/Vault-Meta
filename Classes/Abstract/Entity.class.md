@@ -17,6 +17,8 @@ fieldsOrder:
   - url
   - cover
   - description
+  - status
+  - stale_after
 fields:
   - name: domain
     id: utxqso
@@ -38,11 +40,35 @@ fields:
     type: Input
     options: {}
     path: ""
+  - name: status
+    id: en3st8
+    type: Select
+    options:
+      sourceType: ValuesList
+      valuesList:
+        "1": draft
+        "2": testing
+        "3": stable
+        "4": deprecated
+    path: ""
+  - name: stale_after
+    id: en5sa1
+    type: Input
+    options: {}
+    path: ""
 ---
 
 # Entity.class
 
 The fields of a wiki entity page: one named thing there is only one of, such as a person, an organization, a place or an event. `type` says which kind it is, and this one class covers every kind. The kinds, and the test that tells an entity from a concept, are in [[Wiki Pages#Entity or concept]]. Its template is [[Entity.template|Entity]]. New pages go to the `entities/` folder of the wiki they belong to ([[Domain Folders]]).
+
+## Fields
+| Field | Holds |
+|---|---|
+| `url` | The entity's own web address. |
+| `cover` | The page's picture, shown on its card. Empty until a picture is chosen for that kind of entity. |
+| `description` | One line on what the page is, for the wiki's index and Dashboard. |
+| `status`, `stale_after` | Whether the page is ready to use, and when its content stops being current ([[Wiki Pages#Status and freshness]]). |
 
 ## Sections
 Wiki pages are outside the sections trial; [[Wiki Pages]] lays them out.

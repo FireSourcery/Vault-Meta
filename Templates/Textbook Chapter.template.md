@@ -12,6 +12,8 @@ domain: []
 tags:
   - source
 description:
+status: stable
+stale_after:
 created_by: claude
 ---
 

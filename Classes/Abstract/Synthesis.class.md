@@ -17,6 +17,8 @@ fieldsOrder:
   - domain
   - cover
   - description
+  - status
+  - stale_after
 fields:
   - name: updated
     id: u2p7dt
@@ -38,6 +40,22 @@ fields:
     type: Input
     options: {}
     path: ""
+  - name: status
+    id: sy4st1
+    type: Select
+    options:
+      sourceType: ValuesList
+      valuesList:
+        "1": draft
+        "2": testing
+        "3": stable
+        "4": deprecated
+    path: ""
+  - name: stale_after
+    id: sy6sa9
+    type: Input
+    options: {}
+    path: ""
 ---
 
 # Synthesis.class
@@ -50,6 +68,7 @@ The fields of a wiki synthesis: a page that combines separate pieces or sources 
 | `updated` | The day the page was last revised. A synthesis is kept current, so it changes at each ingest that touches a piece it combines. |
 | `cover` | The page's key figure, shown on its card: an SVG in the wiki's `figures/` folder. |
 | `description` | One line on what the page is, for the wiki's index and Dashboard. |
+| `status`, `stale_after` | Whether the page is ready to use, and when its content stops being current ([[Wiki Pages#Status and freshness]]). |
 
 ## Sections
 Wiki pages are outside the sections trial; [[Wiki Pages]] lays them out.

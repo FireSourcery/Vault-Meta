@@ -18,6 +18,8 @@ fieldsOrder:
   - inputs
   - cover
   - description
+  - status
+  - stale_after
 fields:
   - name: domain
     id: a7d2mn
@@ -44,6 +46,22 @@ fields:
     type: Input
     options: {}
     path: ""
+  - name: status
+    id: an1st5
+    type: Select
+    options:
+      sourceType: ValuesList
+      valuesList:
+        "1": draft
+        "2": testing
+        "3": stable
+        "4": deprecated
+    path: ""
+  - name: stale_after
+    id: an7sa2
+    type: Input
+    options: {}
+    path: ""
 ---
 
 # Analysis.class
@@ -57,6 +75,7 @@ The fields of a wiki analysis: a page that breaks one thing down into its parts 
 | `inputs` | Every page it read, the same list as its `## Inputs` section. |
 | `cover` | The page's key figure, shown on its card: an SVG in the wiki's `figures/` folder. |
 | `description` | One line on what the page is, for the wiki's index and Dashboard. |
+| `status`, `stale_after` | Whether the page is ready to use, and when its content stops being current ([[Wiki Pages#Status and freshness]]). |
 
 ## Sections
 Wiki pages are outside the sections trial; [[Wiki Pages]] lays them out.

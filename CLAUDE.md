@@ -79,17 +79,17 @@ A module's `Inbox/` holds informal quick captures, unsorted. What's left there c
 ## Read when the task comes up
 These files in `Meta/Claude/` are part of this guide. Before the task one covers, read it and follow it as you follow this file.
 
-| Task                                                                                  | Read                                                                                   |
-| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Writing or restructuring a note read as a piece of writing: design note, rule file, guide, reference note, wiki page | [[Documents]] (`Meta/Claude/Documents.md`)                   |
-| Writing or editing a wiki page (source summary, entity, concept, synthesis, analysis) | [[Wiki Pages]] (`Meta/Claude/Wiki Pages.md`), after [[Documents]]                      |
-| Drawing or redrawing a wiki page's visual layer or cover                              | [[Visual Layers]] (`Meta/Claude/Visual Layers.md`), after [[Wiki Pages]]               |
-| Filing into a domain folder, proposing a domain, or a new domain folder appears       | [[Domain Folders]] (`Meta/Claude/Domain Folders.md`)                                   |
-| Ingesting a textbook or long technical source (math, computer science, engineering)   | [[Textbooks and Technical Sources]] (`Meta/Claude/Textbooks and Technical Sources.md`) |
-| Writing a reusable script or downloading files for a vault task                       | [[Scripts and Downloads]] (`Meta/Claude/Scripts and Downloads.md`)                     |
-| Sorting `## Thinking` bullets or `Inbox/Jots.md`, or writing in a Thinking thread     | [[Thinking Threads]] (`Meta/Claude/Thinking Threads.md`)                               |
-| Writing or editing a class or a template, or a note's `fileClass`                     | [[Classes and Templates]] (`Meta/Claude/Classes and Templates.md`)                     |
-| Writing or editing a Base: a `.base` file or a `base` code block                      | [[Base Filters and Views]] (`Meta/Claude/Base Filters and Views.md`)                   |
+| Task                                                                                                                 | Read                                                                                   |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Writing or restructuring a note read as a piece of writing: design note, rule file, guide, reference note, wiki page | [[Documents]] (`Meta/Claude/Documents.md`)                                             |
+| Writing or editing a wiki page (source summary, entity, concept, synthesis, analysis)                                | [[Wiki Pages]] (`Meta/Claude/Wiki Pages.md`), after [[Documents]]                      |
+| Drawing or redrawing a wiki page's visual layer or cover                                                             | [[Visual Layers]] (`Meta/Claude/Visual Layers.md`), after [[Wiki Pages]]               |
+| Filing into a domain folder, proposing a domain, or a new domain folder appears                                      | [[Domain Folders]] (`Meta/Claude/Domain Folders.md`)                                   |
+| Ingesting a textbook or long technical source (math, computer science, engineering)                                  | [[Textbooks and Technical Sources]] (`Meta/Claude/Textbooks and Technical Sources.md`) |
+| Writing a reusable script or downloading files for a vault task                                                      | [[Scripts and Downloads]] (`Meta/Claude/Scripts and Downloads.md`)                     |
+| Sorting `## Thinking` bullets or `Inbox/Jots.md`, or writing in a Thinking thread                                    | [[Thinking Threads]] (`Meta/Claude/Thinking Threads.md`)                               |
+| Writing or editing a class or a template, or a note's `fileClass`                                                    | [[Classes and Templates]] (`Meta/Claude/Classes and Templates.md`)                     |
+| Writing or editing a Base: a `.base` file or a `base` code block                                                     | [[Base Filters and Views]] (`Meta/Claude/Base Filters and Views.md`)                   |
 
 **Trials.** A rule on trial is written where any rule for its task goes, in this file, the vault's own guide or a rule file, under a `> [!trial]` callout that holds `#trial` and its start date; the trial's decision note links to the file. Follow it like any other rule. Anywhere else, call it a trial and link to the file that holds it. When I end a trial, remove the callout if the rule stays, or the rule if it goes, and log the outcome in a new decision note that `replaces` the trial's.
 

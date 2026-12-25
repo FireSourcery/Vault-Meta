@@ -8,6 +8,8 @@ cover:
 tags:
   - synthesis
 description:
+status: stable
+stale_after:
 created_by: claude
 ---
 

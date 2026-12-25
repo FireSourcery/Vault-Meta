@@ -35,6 +35,7 @@ fields:
         "3": stable
         "4": active
         "5": done
+        "6": deprecated
     path: ""
   - name: updated
     id: dc3up4

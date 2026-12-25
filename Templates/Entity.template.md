@@ -1,5 +1,5 @@
 ---
-type: tool
+type: entity
 fileClass: Abstract/Entity.class
 aliases: []
 domain: []
@@ -8,11 +8,13 @@ cover:
 tags:
   - entity
 description:
+status: stable
+stale_after:
 created_by: claude
 created: "{{date:YYYY-MM-DD}}"
 ---
 
-%% Set `type` to person, organization, place, event, product, tool or channel, or to entity for a named thing none of those fits (Wiki Pages, Entity or concept). Create the page only if the entity is central to a source or appears in two or more. %%
+%% Set `type` to the entity's kind: person, organization, place, event, product, tool or channel. Leave it as entity only for a named thing none of those fits (Wiki Pages, Entity or concept). Create the page only if the entity is central to a source or appears in two or more. %%
 
 > [!note] In one sentence
 > Who or what this is.

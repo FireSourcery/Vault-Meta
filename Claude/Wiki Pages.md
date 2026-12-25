@@ -161,8 +161,8 @@ Each part is one feature's contribution to the page, as [[Documents#Content Firs
 > - **Adding a wiki:** put an `.index.md` holding its `name` in the wiki's folder and run the script. Then name the new file in the module's `CLAUDE.md`, `SCHEMA.md` and Dashboard. The script lists the old named index as stale, and `--prune` deletes it.
 
 ## Status and freshness
-- **`status: deprecated`** marks a page kept only for links and history, such as a decision that another has replaced. Leave it out of answers unless I ask about it, as with a draft.
-- **`stale_after`** holds the instant a page's content stops being current, when that is known ahead: the day a price ends or a plan changes. Write it as a date and time in UTC, `stale_after: 2027-06-01T00:00:00Z`, and leave it off a page with no such date. When an answer rests on a page past its `stale_after`, say so.
+- **Every wiki page carries `status`,** which its template sets to `stable`: ready to use. `draft` marks a page that isn't ready yet, and `deprecated` one kept only for links and history, such as a decision that another has replaced. Leave a draft or a deprecated page out of answers unless I ask about it. A module may also use `testing`, for a page whose matter is unsettled. A page without `status` reads as `stable`.
+- **`stale_after`** holds the instant a page's content stops being current, when that is known ahead: the day a price ends or a plan changes. Write it as a date and time in UTC, `stale_after: 2027-06-01T00:00:00Z`, and leave it empty on a page with no such date. When an answer rests on a page past its `stale_after`, say so.
 - Both are fields of the Open Knowledge Format, which the wikis are adopting. Its other fields aren't written by hand.
 
  

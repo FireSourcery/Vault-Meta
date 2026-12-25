@@ -8,6 +8,8 @@ cover:
 tags:
   - analysis
 description:
+status: stable
+stale_after:
 created_by: claude
 created: "{{date:YYYY-MM-DD}}"
 ---

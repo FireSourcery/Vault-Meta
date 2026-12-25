@@ -8,6 +8,8 @@ cover:
 tags:
   - concept
 description:
+status: stable
+stale_after:
 created_by: claude
 ---
 
