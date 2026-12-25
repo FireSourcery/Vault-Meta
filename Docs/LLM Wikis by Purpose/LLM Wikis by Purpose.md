@@ -2,7 +2,7 @@
 type: doc
 fileClass: Doc.class
 created: 2026-12-04
-updated: 2026-12-10
+updated: 2026-12-25
 status: draft
 domain:
   - "[[AI.domain]]"
@@ -11,7 +11,7 @@ inputs:
   - "[[LLM Wiki]]"
   - "[[Modular Vault]]"
   - "[[Modular Vault Constraints]]"
-  - "[[Element First Wiki Layout]]"
+  - "[[Structure First Layout]]"
 tags:
   - vault-design
 created_by: claude
@@ -42,13 +42,15 @@ A wiki and a repository each draw a boundary, and in a modular vault **they draw
 ## Module first, access first inside
 | | Access first | Element first |
 |---|---|---|
-| Also called | Type first, qualifier first, stage first | Feature first, domain first, module first |
+| Also called | Type first, layer first, attribute first, qualifier first, stage first | Structure first, module first, feature first, domain first |
 | Orders a folder by | Who may write | What it is about |
 | A path reads | `raw/Filings/` and `wiki/sources/Filings/` | `Filings/_raw/` and `Filings/` |
-| In software ([[Element First Wiki Layout#The same choice in software\|trees]]) | Package by layer | Package by feature, the usual layout of a software project |
-| In a modular vault | Inside each module: the LLM wiki pattern | The module itself; inside it, the [[Element First Wiki Layout]] feature |
+| In software ([[Structure First Layout#The same choice in software\|trees]]) | Package by layer | Package by feature, the usual layout of a software project |
+| In a modular vault | Inside each module: the LLM wiki pattern | The module itself; inside it, the [[Structure First Layout]] feature |
 
-A module is **element first**: one folder per subject, team or life, the way a software project splits into feature modules. Inside it, the LLM wiki pattern is **access first**: `raw/` and `wiki/` say who may write, and the subject comes second. [[Access First Wiki Layout]] sets out the adopted layout, and how a module whose work is live keeps its work in progress, records and live work. The element then comes back under each access folder as parallel trees, such as `raw/Filings/` beside `wiki/sources/Filings/`. [[Element First Wiki Layout]] would extend element first into the module's contents, with the module's schema setting a path pattern for access. How the vault root orders its own folders, mixing type first and domain first, is a separate question.
+**The names in each column are regarded as similar.** The first orders a folder by an attribute of its files, such as type, access or layer; the second by the structure they belong to, such as an element or a module.
+
+A module is **element first**: one folder per subject, team or life, the way a software project splits into feature modules. Inside it, the LLM wiki pattern is **access first**: `raw/` and `wiki/` say who may write, and the subject comes second. [[Type First Layout]] sets out the adopted layout, and how a module whose work is live keeps its work in progress, records and live work. The element then comes back under each access folder as parallel trees, such as `raw/Filings/` beside `wiki/sources/Filings/`. [[Structure First Layout]] would extend element first into the module's contents, with the module's schema setting a path pattern for access. How the vault root orders its own folders, mixing type first and domain first, is a separate question.
 
 ## Examples by purpose
 |                      | Personal                                                                      | Knowledge                                                      | Team or business                                                            |

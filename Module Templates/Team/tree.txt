@@ -1,10 +1,10 @@
 .
-├── raw/
-│   ├── Products/
-│   ├── Customers/
-│   ├── Market/
-│   └── Collateral/
 └── wiki/
+    ├── _raw/
+    │   ├── Products/
+    │   ├── Customers/
+    │   ├── Market/
+    │   └── Collateral/
     ├── sources/
     ├── entities/
     ├── concepts/

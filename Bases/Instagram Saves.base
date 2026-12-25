@@ -1,7 +1,9 @@
 filters:
   and:
-    - source == "Instagram"
+    - source_platform == "Instagram" || source == "Instagram"
     - file.ext == "md"
+formulas:
+  picture: if(cover, cover, thumbnail)
 properties:
   file.name:
     displayName: Save
@@ -19,7 +21,7 @@ views:
     sort:
       - property: file.ctime
         direction: ASC
-    image: note.thumbnail
+    image: formula.picture
   - type: table
     name: All
     order:

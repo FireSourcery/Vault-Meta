@@ -10,7 +10,7 @@ created_by: claude
 
 # Generic Dashboard
 
-For Claude, the same pages as plain text: [[Generic index]].
+For Claude, the same pages as plain text: `wiki/.index.md`.
 
 This module's wiki, listed by [[Wiki.explorer.base]] from each page's `description`. The lists below update themselves.
 

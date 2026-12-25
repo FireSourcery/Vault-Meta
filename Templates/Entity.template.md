@@ -12,7 +12,7 @@ created_by: claude
 created: "{{date:YYYY-MM-DD}}"
 ---
 
-%% Set `type` to person, organization, tool, product or channel. Create the page only if the entity is central to a source or appears in two or more. %%
+%% Set `type` to person, organization, place, event, product, tool or channel, or to entity for a named thing none of those fits (Wiki Pages, Entity or concept). Create the page only if the entity is central to a source or appears in two or more. %%
 
 > [!note] In one sentence
 > Who or what this is.

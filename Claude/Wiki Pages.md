@@ -2,6 +2,7 @@
 type: agent-context
 fileClass: Agent Context.class
 created: 2026-11-21
+updated: 2026-12-25
 domain:
   - "[[AI.domain]]"
 description: "Writing or editing a wiki page (source summary, entity, concept, synthesis, analysis)"
@@ -14,9 +15,9 @@ created_by: claude
 Part of [[CLAUDE]]. Read it before writing or editing a wiki page (source summary, entity, concept, synthesis or analysis), and follow it as you follow CLAUDE.md. Which folder a page goes in is under Domains in CLAUDE.md, with the details in [[Domain Folders]].
 
 ## Kinds of page
-- Entities (`wiki/entities/`, or a domain folder's `wiki/entities/`): one page per specific named thing from the sources, from `Meta/Templates/Entity.template.md`. `type` says which kind: `person`, `organization`, `tool` (software, languages, libraries), `product` (hardware and other products) or `channel` (YouTube channel, blog, podcast, newsletter).
+- Entities (`wiki/entities/`, or a domain folder's `wiki/entities/`): one page per named thing there is only one of, from `Meta/Templates/Entity.template.md`. `type` says which kind, from the table under [[#Entity or concept]].
 - Create an entity page only when the entity is central to a source or appears in two or more. Otherwise mention it in plain text.
-- Concepts (`wiki/concepts/`, or a domain folder's `wiki/concepts/`): ideas, methods and topics. Concept pages link to the entities they involve.
+- Concepts (`wiki/concepts/`, or a domain folder's `wiki/concepts/`): one page per idea that many things are cases of, such as an idea, a method or a topic. Concept pages link to the entities they involve. A named thing is an entity, never a concept ([[#Entity or concept]]).
 - Syntheses (`wiki/synthesis/`, or a domain folder's `wiki/synthesis/`): pages that combine separate pieces or sources into a new, bigger picture, within one domain or module or across several, `type: synthesis`, from `Meta/Templates/Synthesis.template.md`. One within a domain goes in that domain's wiki; one that spans domains or modules goes in the general-knowledge module's `wiki/synthesis/` (`Knowledge/wiki/synthesis/`). A domain's overview, `<Domain> overview.md`, is one; it sits in the domain folder's `wiki/`, or in `wiki/synthesis/` for a domain without a folder.
 - Analyses (`wiki/analyses/`, or a domain folder's `wiki/analyses/`): pages that break one thing down into its parts to see how it works, `type: analysis`, from `Meta/Templates/Analysis.template.md`.
 
@@ -91,6 +92,40 @@ Each part is one feature's contribution to the page, as [[Documents#Content Firs
 - **Saves are source pages kept outside the wiki,** in `Media/X/`, `Media/Instagram/`, `Media/Pinterest/` and `Media/YouTube/`, with nothing behind them in `raw/`. An entity or concept page links and cites them like any source page, and a name that 2 or more of them link can get a page of its own.
 - When I reorganize `raw/`, `/tidy` reports the pages to move and any `covers` to update. Move them through Obsidian so links follow.
 
+## Entity or concept
+**Decide by what the page is about: an entity is one particular thing, and a concept is an idea that many things are cases of.** The test places the page first, and the kind of entity is chosen after it.
+
+|          | Entity                                                      | Concept                                            |
+| -------- | ----------------------------------------------------------- | -------------------------------------------------- |
+| It is    | A particular: there is one of it                            | A universal: many things are cases of it           |
+| The test | It has a where or a when, so it goes on a map or a timeline | It has a definition, and cases                     |
+| Its name | A proper name                                               | A common noun, or a coined term                    |
+| Examples | Los Angeles, the Olympics, the Second Amendment, Bitcoin    | Street racing, esports, gun policy, cryptocurrency |
+
+| An entity's `type` | A page about                                                                    |
+| ------------------ | ------------------------------------------------------------------------------- |
+| `person`           | A person, real or fictional                                                     |
+| `organization`     | People who act under one name: a company, a school, a team, a movement          |
+| `place`            | Somewhere on a map: a city, a country, a venue, a fictional world               |
+| `event`            | Something that happens at a time: a war, a championship, a festival, a holiday  |
+| `product`          | Hardware, or another product                                                    |
+| `tool`             | Software, a language or a library                                               |
+| `channel`          | Somewhere that publishes: a YouTube channel, a blog, a podcast, a newsletter    |
+| `entity`           | A named thing none of the kinds fits: a law, an award, a program                |
+
+| Hard case                                         | Goes to                    | Because                                                                           |
+| ------------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------- |
+| A method with a name: Lean Startup, Zettelkasten  | `concepts/`                | Anyone can apply it, so it has cases. A book of the same name is a source         |
+| A subject area: music, sports                     | `concepts/`                | A category, and its members are its cases                                         |
+| A category of people: millennials                 | `concepts/`                | People are cases of it. A movement that acts under one name is an `organization`  |
+| A fictional place: Hogwarts                       | `entities/`, as a `place`  | There is one of it, on its story's map                                            |
+| A recurring event: Christmas, the Olympics        | `entities/`, as an `event` | One event, with many editions                                                     |
+| A constant or a theorem: pi                       | `concepts/`                | It is defined, and has no where or when                                           |
+
+- **The test decides the folder, and the list of kinds never does.** A list of kinds always has gaps. A named thing that fits no kind is still an entity and takes `type: entity`; it never falls to `concepts/` for want of a kind.
+- **A kind earns a `type` of its own when its pages share a field or a view,** as a place can say where it is and an event when it happens. Propose a new kind instead of adding one.
+- **A page filed before this rule keeps its folder and its `type` until I ask to move it.** Update it where it is, and never make a second page for the same thing.
+
 ## Synthesis or analysis
 **Decide by what the page does: an analysis breaks one thing down into its parts to see how it works, and a synthesis combines separate pieces or sources into a new, bigger picture.** How many sources it draws on doesn't decide it.
 
@@ -115,8 +150,7 @@ Each part is one feature's contribution to the page, as [[Documents#Content Firs
 - Each wiki has two pages about its pages, one for each reader:
   - **The index, for Claude:** `<Module> index.md` in the wiki's folder (`Motor/wiki/Motor index.md`). Every page with its `description`, grouped by kind, and the large collections by count, as plain text. A Base shows nothing to a session that reads files, so Claude reads the index first. An index over 40 KB splits: it then lists its parts, `<Module> index - <Kind>.md`, and a kind still too large is cut by first letter (`<Module> index - Entities (I–R)`). `Meta/Claude/Wiki Layout/scripts/wiki_index.py --apply` writes them from the descriptions, for the wikis named in `Meta/Claude/Wiki Layout/wiki-layout.toml`, and `--prune` removes parts it no longer writes. Run it after adding or renaming pages or changing a description. Never edit an index by hand.
   - **The Dashboard, for me:** `<Module> Dashboard.md` (`type: dashboard`) at the wiki's root, which embeds `Meta/Explorers/Wiki.explorer.base`: every page of the wiki the Dashboard sits in, by category. It is for browsing in Obsidian and shows nothing as text. A wiki whose views differ, or whose collections would crowd the explorer, keeps a Base of its own beside its Dashboard, filtering relative to it (`Knowledge Wiki.base`). `Meta/Bases/Wikis.base` lists every wiki together, with a Wiki column.
-- Each wiki also has one page per category at its root, `<Module> <Category>` (`Coding Concepts`), from the category's page in `Meta/Explorers/` (`Wiki Sources.explorer.md`, `Wiki Entities.explorer.md`, `Wiki Concepts.explorer.md`, `Wiki Synthesis.explorer.md`, `Wiki Analyses.explorer.md`). It embeds the explorer beside that page, which lists that kind of page in the page's own folder. `Meta/Bases/Wiki <Category>.base` (`Wiki Sources`, `Wiki Entities`, `Wiki Concepts`, `Wiki Synthesis`, `Wiki Analyses`) lists one category across every wiki, grouped by wiki. Their views are Gallery and Recently added as cards, Table, and No description. A card's picture is the page's `cover`, or else the `thumbnail` of a save that links to the page, so a page with neither gets a text-only card. How Bases are written: [[Base Filters and Views]]. Never list pages by hand.
-- The only handwritten lines are in [[Knowledge Dashboard]]: one per domain module, pointing to its `<Module> Dashboard`, and one per large collection (Instagram saves, X bookmarks, Pinterest saves, YouTube clippings), pointing to its own Base.
+- Each wiki also has one page per category at its root, `<Module> <Category>` (`Coding Concepts`), from the category's page in `Meta/Explorers/` (`Wiki Sources.explorer.md`, `Wiki Entities.explorer.md`, `Wiki Concepts.explorer.md`, `Wiki Synthesis.explorer.md`, `Wiki Analyses.explorer.md`). It embeds the explorer beside that page, which lists that kind of page in the page's own folder. `Meta/Bases/Wiki <Category>.base` (`Wiki Sources`, `Wiki Entities`, `Wiki Concepts`, `Wiki Synthesis`, `Wiki Analyses`) lists one category across every wiki, grouped by wiki. Their views are Gallery and Recently added as cards, Table, and No description. A card's picture is the page's `cover`, or else the picture of a save that links to the page, so a page with neither gets a text-only card. How Bases are written: [[Base Filters and Views]]. Never list pages by hand. 
 - There's no wiki log. Recently added shows what's new, and [[Vault Design Decisions]] records decisions about how the vault works.
 
 > [!trial] Since 2026-12-24 #trial
@@ -125,5 +159,10 @@ Each part is one feature's contribution to the page, as [[Documents#Content Firs
 > - **Properties:** the frontmatter holds the folder's properties for Claude and the tools. `name` in the wiki's `.index.md` is the wiki's name. The script keeps every property it doesn't write itself, and rewrites the rest of the file. A property that is on the folder note isn't repeated here.
 > - **Mentioning one:** by path in backticks, not as a link. Obsidian opens a name that starts with a dot only while the Unhide plugin is on.
 > - **Adding a wiki:** put an `.index.md` holding its `name` in the wiki's folder and run the script. Then name the new file in the module's `CLAUDE.md`, `SCHEMA.md` and Dashboard. The script lists the old named index as stale, and `--prune` deletes it.
+
+## Status and freshness
+- **`status: deprecated`** marks a page kept only for links and history, such as a decision that another has replaced. Leave it out of answers unless I ask about it, as with a draft.
+- **`stale_after`** holds the instant a page's content stops being current, when that is known ahead: the day a price ends or a plan changes. Write it as a date and time in UTC, `stale_after: 2027-06-01T00:00:00Z`, and leave it off a page with no such date. When an answer rests on a page past its `stale_after`, say so.
+- Both are fields of the Open Knowledge Format, which the wikis are adopting. Its other fields aren't written by hand.
 
  

@@ -1,7 +1,9 @@
 filters:
   and:
-    - source == "X"
+    - source_platform == "X" || source == "X"
     - file.ext == "md"
+formulas:
+  picture: if(cover, cover, thumbnail)
 properties:
   file.name:
     displayName: Bookmark
@@ -21,7 +23,7 @@ views:
     sort:
       - property: published
         direction: DESC
-    image: note.thumbnail
+    image: formula.picture
   - type: table
     name: All
     order:

@@ -61,7 +61,7 @@ What the type's Base and the trackers and explorers that list it compute. Each e
 |---|---|---|
 | `days_since_update` | [[Domain.tracker.base\|Domain.tracker]] | Days since the file last changed |
 | `wiki` | [[Meta/Bases/Wiki Synthesis.base\|Wiki Synthesis]], [[Meta/Bases/Wikis.base\|Wikis]] | The module the page belongs to: its path before `/wiki` |
-| `picture` | [[Meta/Bases/Wiki Synthesis.base\|Wiki Synthesis]], [[Wiki Synthesis.explorer.base\|Wiki Synthesis.explorer]] | The card's picture: `cover`, else the first `thumbnail` among the notes that link to it |
+| `picture` | [[Meta/Bases/Wiki Synthesis.base\|Wiki Synthesis]], [[Wiki Synthesis.explorer.base\|Wiki Synthesis.explorer]] | The card's picture: `cover`, else the picture of the first save that links to it: its `cover`, or `thumbnail` on a page not migrated yet |
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs

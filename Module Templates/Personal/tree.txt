@@ -1,11 +1,11 @@
 .
-├── raw/
-│   ├── Health/
-│   ├── Money/
-│   ├── Home/
-│   ├── Work/
-│   └── Mail/
 └── wiki/
+    ├── _raw/
+    │   ├── Health/
+    │   ├── Money/
+    │   ├── Home/
+    │   ├── Work/
+    │   └── Mail/
     ├── sources/
     ├── entities/
     ├── concepts/

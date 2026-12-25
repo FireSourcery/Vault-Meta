@@ -2,8 +2,10 @@ filters:
   and:
     - file.ext == "md"
     - file.inFolder(this.file.folder + "/wiki")
+    - '!file.inFolder(this.file.folder + "/wiki/_raw")'
     - type != "index"
     - type != "dashboard"
+    - type != "schema"
 properties:
   description:
     displayName: Description

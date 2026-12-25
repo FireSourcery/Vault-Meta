@@ -2,8 +2,10 @@ filters:
   and:
     - file.ext == "md"
     - file.inFolder(this.file.folder)
+    - '!file.path.contains("/_raw/")'
     - type != "index"
     - type != "dashboard"
+    - type != "schema"
 properties:
   note.description:
     displayName: Description
@@ -39,7 +41,7 @@ views:
     name: Entities
     filters:
       and:
-        - type == "person" || type == "organization" || type == "tool" || type == "product" || type == "channel"
+        - type == "person" || type == "organization" || type == "tool" || type == "product" || type == "channel" || type == "place" || type == "event" || type == "entity"
     groupBy:
       property: type
       direction: ASC

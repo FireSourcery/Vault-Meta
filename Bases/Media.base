@@ -7,8 +7,6 @@ filters:
     - or:
         - not:
             - source_platform.isEmpty()
-        - source == "Instagram"
-        - source == "X"
 formulas:
   platform: if(source_platform, source_platform, source)
   by: if(source_author_name, source_author_name, source_author)

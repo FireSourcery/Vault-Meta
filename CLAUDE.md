@@ -21,7 +21,7 @@ The rules that every vault built on Meta shares. Each vault's own guide adds wha
 - Every new note starts with properties:
   ```yaml
   ---
-  type: note        # note | project | area | issue | source | concept | analysis | synthesis | domain | person | organization | tool | product | channel | devlog | snippet | index | review | todo | prompt | dashboard | thinking | zettel | suggestion | account | decision | class | doc | agent-context | principle
+  type: note        # note | project | area | issue | source | concept | analysis | synthesis | domain | person | organization | place | event | tool | product | channel | entity | devlog | snippet | index | schema | review | todo | prompt | dashboard | thinking | zettel | suggestion | account | decision | class | doc | agent-context | principle
   created: YYYY-MM-DD
   tags: []
   created_by: claude
@@ -33,7 +33,7 @@ The rules that every vault built on Meta shares. Each vault's own guide adds wha
 - Add `domain` as Domains, below, says.
 - Set `created_by: claude` on every note you create. Never change it on my notes (they say `me` or have none).
 - A note whose kind has a class in `Meta/Classes/` carries `fileClass: <Name>.class`, as [[Classes and Templates]] says.
-- Track maturity with a `status` property (`draft`, `testing`, `stable`, `active`, `done`), not with folder names.
+- Track maturity with a `status` property (`draft`, `testing`, `stable`, `active`, `done`, `deprecated`), not with folder names.
 - File names are plain titles (`Spaced Repetition.md`), unique across the vault. Daily notes and reviews use dates.
 - A folder note, the page that opens when its folder is clicked, is named like its folder (`Projects/Projects.md`).  
 - A note's level 1 heading follows its template: a note gets one only if its template has one. A note made without a template takes the same test the templates do ([[Classes and Templates#Title headings]]).

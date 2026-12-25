@@ -4,7 +4,7 @@ filters:
     - file.inFolder(this.file.folder)
     - type == "concept"
 formulas:
-  picture: if(cover, cover, file.backlinks.map(value.asFile().properties.thumbnail).filter(value)[0])
+  picture: if(cover, cover, file.backlinks.map(if(value.asFile().properties.source_platform, value.asFile().properties.cover, value.asFile().properties.thumbnail)).filter(value)[0])
 properties:
   note.description:
     displayName: Description

@@ -19,7 +19,7 @@ sections = [                                    # in this order; pages of any ot
   { title = "Analyses", types = ["analysis"] },
   { title = "Decisions", types = ["decision"] },
   { title = "Meetings", types = ["meeting"] },
-  { title = "Entities", types = ["person", "organization", "tool", "product", "channel"] },
+  { title = "Entities", types = ["person", "organization", "place", "event", "tool", "product", "channel", "entity"] },
   { title = "Sources", types = ["source"] },
 ]
 

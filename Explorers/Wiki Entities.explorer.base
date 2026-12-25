@@ -2,9 +2,9 @@ filters:
   and:
     - file.ext == "md"
     - file.inFolder(this.file.folder)
-    - type == "person" || type == "organization" || type == "tool" || type == "product" || type == "channel"
+    - type == "person" || type == "organization" || type == "tool" || type == "product" || type == "channel" || type == "place" || type == "event" || type == "entity"
 formulas:
-  picture: if(cover, cover, file.backlinks.map(value.asFile().properties.thumbnail).filter(value)[0])
+  picture: if(cover, cover, file.backlinks.map(if(value.asFile().properties.source_platform, value.asFile().properties.cover, value.asFile().properties.thumbnail)).filter(value)[0])
 properties:
   note.description:
     displayName: Description

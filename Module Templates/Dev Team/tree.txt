@@ -1,11 +1,11 @@
 .
 ├── Inbox/
-├── raw/
-│   ├── Transcripts/
-│   ├── Threads/
-│   ├── Tickets/
-│   └── Specs/
 └── wiki/
+    ├── _raw/
+    │   ├── Transcripts/
+    │   ├── Threads/
+    │   ├── Tickets/
+    │   └── Specs/
     ├── meetings/
     ├── decisions/
     ├── issues/

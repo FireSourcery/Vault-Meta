@@ -10,7 +10,7 @@ created_by: claude
 
 # Personal Dashboard
 
-For Claude, the same pages as plain text: [[Personal index]].
+For Claude, the same pages as plain text: `wiki/.index.md`.
 
 The personal wiki in this module's `wiki/` folder, listed from each page's `description`. The lists below update themselves.
 

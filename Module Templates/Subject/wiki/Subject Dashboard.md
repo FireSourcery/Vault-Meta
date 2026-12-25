@@ -8,7 +8,7 @@ created_by: claude
 
 # Subject Dashboard
 
-For Claude, the same pages as plain text: [[Subject index]].
+For Claude, the same pages as plain text: `.index.md`, beside this note.
 
 This module's wiki, listed by [[Subject Wiki.base]] from each page's `description`. The lists below update themselves.
 

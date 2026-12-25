@@ -5,6 +5,8 @@ filters:
     - or:
         - source_platform == "Pinterest"
         - source_platform == "YouTube"
+        - source_platform == "Instagram"
+        - source_platform == "X"
         - source == "Instagram"
         - source == "X"
         - not:
@@ -53,7 +55,7 @@ views:
     name: Instagram
     filters:
       and:
-        - source == "Instagram"
+        - formula.platform == "Instagram"
     order:
       - file.name
       - formula.by
@@ -69,7 +71,7 @@ views:
     name: X
     filters:
       and:
-        - source == "X"
+        - formula.platform == "X"
     order:
       - file.name
       - formula.by

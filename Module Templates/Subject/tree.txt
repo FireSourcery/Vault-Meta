@@ -1,11 +1,11 @@
 .
 ├── Inbox/
 ├── Thinking/
-├── raw/
-│   ├── Lessons/
-│   ├── Readings/
-│   └── Practice/
 └── wiki/
+    ├── _raw/
+    │   ├── Lessons/
+    │   ├── Readings/
+    │   └── Practice/
     ├── sources/
     ├── concepts/
     ├── entities/

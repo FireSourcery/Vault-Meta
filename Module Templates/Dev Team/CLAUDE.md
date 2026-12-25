@@ -1,12 +1,12 @@
 # Dev Team module
 
-Claude's instructions for this module. Its structure and conventions are in `SCHEMA.md`, loaded here:
+Claude's instructions for this module. Its structure and conventions are in `wiki/SCHEMA.md`, loaded here:
 
-@SCHEMA.md
+@wiki/SCHEMA.md
 
-If the schema isn't in your context, read `SCHEMA.md` before anything else. A session that added this folder from another project doesn't load its imports.
+If the schema isn't in your context, read `wiki/SCHEMA.md` before anything else. A session that added this folder from another project doesn't load its imports.
 
-Paths in this file and in `SCHEMA.md` are relative to this module's folder, wherever it sits; a path starting `Meta/` is in Meta's folder.
+Paths in this file and in the schema are relative to this module's folder, wherever it sits; a path starting `Meta/` is in Meta's folder.
 
 ## Which guide to follow
 | Your session | Follow |
@@ -16,4 +16,5 @@ Paths in this file and in `SCHEMA.md` are relative to this module's folder, wher
 | Started in this folder, with Meta's shared rules in your context but not the Root Vault's guide (a module vault) | This file and Meta's rules, as a vault's own guide: compile the wiki as Meta's rules say |
 
 ## Finding things
-- Find things in [[Dev Team index]] first: every page with its one-line description, as plain text. [[Dev Team Dashboard]] shows the same pages through a Base, which only Obsidian can display.
+- Read `wiki/.index.md` first: every page with its one-line description, as plain text. [[Dev Team Dashboard]] shows the same pages through a Base, which only Obsidian can display.
+- The team's originals are in `wiki/_raw/`, which is the folder the vault's rules call "raw". Never edit, rename or delete them.

@@ -36,7 +36,7 @@ fields:
 
 # Concept.class
 
-The fields of a wiki concept page: one idea, method or topic, compiled from the sources that cover it. A specific named thing is an entity instead ([[Entity.class]]). Its template is [[Concept.template|Concept]]. New pages go to the `concepts/` folder of the wiki they belong to ([[Domain Folders]]).
+The fields of a wiki concept page: one idea that many things are cases of, such as an idea, a method or a topic, compiled from the sources that cover it. A named thing there is only one of is an entity instead ([[Entity.class]]); the test is in [[Wiki Pages#Entity or concept]]. Its template is [[Concept.template|Concept]]. New pages go to the `concepts/` folder of the wiki they belong to ([[Domain Folders]]).
 
 A concept that comes from a textbook also carries `textbook` ([[Textbooks and Technical Sources#Concept page]]).
 
@@ -56,7 +56,7 @@ What the type's Base and the trackers and explorers that list it compute. Each e
 |---|---|---|
 | `days_since_update` | [[Domain.tracker.base\|Domain.tracker]] | Days since the file last changed |
 | `wiki` | [[Meta/Bases/Wiki Concepts.base\|Wiki Concepts]], [[Meta/Bases/Wikis.base\|Wikis]] | The module the page belongs to: its path before `/wiki` |
-| `picture` | [[Meta/Bases/Wiki Concepts.base\|Wiki Concepts]], [[Wiki Concepts.explorer.base\|Wiki Concepts.explorer]] | The card's picture: `cover`, else the first `thumbnail` among the notes that link to it |
+| `picture` | [[Meta/Bases/Wiki Concepts.base\|Wiki Concepts]], [[Wiki Concepts.explorer.base\|Wiki Concepts.explorer]] | The card's picture: `cover`, else the picture of the first save that links to it: its `cover`, or `thumbnail` on a page not migrated yet |
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs

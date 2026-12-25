@@ -8,7 +8,7 @@ created_by: claude
 
 # Marketing Dashboard
 
-For Claude, the same pages as plain text: [[Marketing index]].
+For Claude, the same pages as plain text: `wiki/.index.md`.
 
 The Marketing module's wiki in its `wiki/` folder, listed from each page's `description`. The lists below update themselves.
 

@@ -2,8 +2,10 @@ filters:
   and:
     - file.ext == "md"
     - file.path.contains("wiki/")
+    - '!file.path.contains("/_raw/")'
     - type != "index"
     - type != "dashboard"
+    - type != "schema"
 formulas:
   wiki: file.folder.split("/wiki").slice(0, 1).join("")
 properties:
@@ -45,7 +47,7 @@ views:
     name: Entities
     filters:
       and:
-        - type == "person" || type == "organization" || type == "tool" || type == "product" || type == "channel"
+        - type == "person" || type == "organization" || type == "tool" || type == "product" || type == "channel" || type == "place" || type == "event" || type == "entity"
     groupBy:
       property: type
       direction: ASC

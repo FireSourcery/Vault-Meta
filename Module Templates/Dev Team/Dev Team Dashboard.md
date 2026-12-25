@@ -8,7 +8,7 @@ created_by: claude
 
 # Dev Team Dashboard
 
-For Claude, the same pages as plain text: [[Dev Team index]].
+For Claude, the same pages as plain text: `wiki/.index.md`.
 
 The Dev Team module: its meetings, decisions and wiki, listed from each page's `description`. The lists below update themselves.
 
@@ -28,5 +28,6 @@ The Dev Team module: its meetings, decisions and wiki, listed from each page's `
 ```tasks
 not done
 filter by function task.file.folder.includes(query.file.folder + 'wiki/')
+filter by function !task.file.folder.includes(query.file.folder + 'wiki/_raw/')
 group by filename
 ```

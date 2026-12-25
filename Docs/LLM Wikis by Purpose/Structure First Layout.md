@@ -1,8 +1,9 @@
 ---
 type: idea
 created: 2026-12-09
-updated: 2026-12-14
+updated: 2026-12-25
 aliases:
+  - Element First Wiki Layout
   - Inverted Raw Layout
 tags:
   - idea
@@ -25,7 +26,7 @@ A layout option for a module's wiki. Each **element** (a legal matter's filings,
 
 **Access by path pattern is the one step.** Once access is held by a pattern such as `**/_raw/` instead of the top folder `raw/`, the tree is free to follow the subject: space first, the way people think of things as places and objects, with qualifiers such as `_raw/` or `_draft/` as subfolders. Everything else in this note follows from that step ([[#Access by path pattern]]).
 
-| | [[Access First Wiki Layout\|Access first]]: now, the default | Element first: this feature |
+| | [[Type First Layout\|Access first]]: now, the default | Element first: this feature |
 |---|---|---|
 | Top folder inside a module says | Who may write: `raw/`, `wiki/` | What it is about: the element |
 | One element's files | In two or three trees | In one folder |

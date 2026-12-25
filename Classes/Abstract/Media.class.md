@@ -170,7 +170,7 @@ fields:
 
 The parent class of every media object: a post, video or image saved from somewhere, such as an Instagram save, an X bookmark or a YouTube clip. It has no notes or template of its own. Each kind of media gets a child class that inherits these fields with `extends: Abstract/Media.class`, adds its own id (`shortcode`, `tweet_id`, `video_id`…) and drops what it lacks with `excludes`, the way [[Idea.class]] extends [[Project.class]]. Its Base lists every kind together; each platform's own Base has the views only that platform needs.
 
-The fields are the page schema ASSMedia writes, in the same order. Its Pinterest and YouTube pages have all of it. Its Instagram and X pages are older: they have `source` for the platform and `thumbnail` for the cover, and none of `source_id`, `title`, `lists`, `pinned`, `banner` and `tagged`.
+The fields are the page schema ASSMedia writes, in the same order. Its Pinterest and YouTube pages have all of it. Its Instagram and X pages have all but `banner`, `duration` and `link`. ASSMedia still writes those two in an older form, with `source` for the platform, `shortcode` or `tweet_id` for the id and `thumbnail` for the cover, until its `scripts/migrate_frontmatter.py` is run on them.
 
 ASSMedia's page templates (`page.template.json` in each platform's folder) hold the same list of properties. The tool can't read a class and still run in another vault, so a field changed in one is changed in the other by hand.
 
@@ -201,7 +201,7 @@ ASSMedia's page templates (`page.template.json` in each platform's folder) hold 
 | `description` | One plain sentence on what it is: the platform's own words, or Claude's where those say nothing. |
 | `tagged` | The day it was tagged; empty while it waits. |
 | `online` | `true` while the original is still up. |
-| `thumbnail` | The thumbnail's location, for Gallery cards. Instagram and X only; `cover` elsewhere. |
+| `thumbnail` | The card's picture on an Instagram or X page not migrated yet; `cover` elsewhere. |
 
 ## Sections
 Its notes are wiki source pages, outside the sections trial; [[Wiki Pages]] lays them out.
@@ -217,11 +217,11 @@ Its own Base, the explorer, and the Bases of its kinds of media:
 | `thumbnail` | [[Meta/Bases/YouTube.base\|YouTube]] | `cover`, else `image_local`, else YouTube's own thumbnail for `vid` |
 | `channel` | [[Meta/Bases/YouTube.base\|YouTube]] | `source_author_name`, else a clipped note's `author` |
 | `address` | [[Meta/Bases/YouTube.base\|YouTube]] | `source_url`, else a clipped note's `source` |
-| `platform` | [[Meta/Bases/Media.base\|Media]], [[Media.explorer.base\|Media.explorer]] | `source_platform`, else `source` on X and Instagram pages |
+| `platform` | [[Meta/Bases/Media.base\|Media]], [[Media.explorer.base\|Media.explorer]] | `source_platform`, else `source` on an X or Instagram page not migrated yet |
 | `by` | [[Meta/Bases/Media.base\|Media]], [[Media.explorer.base\|Media.explorer]] | `source_author_name`, else `source_author` |
 | `picture` | [[Meta/Bases/Media.base\|Media]], [[Media.explorer.base\|Media.explorer]] | `cover`, else `thumbnail`, else YouTube's own thumbnail |
 
-[[Meta/Bases/Instagram Saves.base|Instagram Saves]], [[Meta/Bases/X Bookmarks.base|X Bookmarks]] and [[Meta/Bases/Pinterest Saves.base|Pinterest Saves]] compute none.
+[[Meta/Bases/Instagram Saves.base|Instagram Saves]] and [[Meta/Bases/X Bookmarks.base|X Bookmarks]] compute only `picture`: `cover`, else `thumbnail`. [[Meta/Bases/Pinterest Saves.base|Pinterest Saves]] computes none.
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs

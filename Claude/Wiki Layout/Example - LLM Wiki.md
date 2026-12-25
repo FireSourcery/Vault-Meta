@@ -79,7 +79,7 @@ flowchart LR
 
 ### Related
 - [[Modular Vault]]: Meta's form of the pattern, where each module is both a wiki and a repository
-- [[Access First Wiki Layout]]: how `raw/` and `wiki/` divide a module by who may write
+- [[Type First Layout]]: how a wiki's folders are laid out by note type, with `_raw/` beside them
 - Vannevar Bush's Memex (1945), which Karpathy calls related in spirit
 
 ### Contrasts With

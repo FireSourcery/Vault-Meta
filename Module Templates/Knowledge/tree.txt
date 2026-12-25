@@ -1,8 +1,8 @@
 .
 ├── Inbox/
 ├── Thinking/
-├── raw/
 └── wiki/
+    ├── _raw/
     ├── sources/
     ├── concepts/
     ├── entities/
