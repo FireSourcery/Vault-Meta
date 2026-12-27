@@ -17,7 +17,7 @@ inputs:
   - "[[Structure First Layout]]"
   - "[[LLM Wikis by Purpose]]"
   - "[[llm-wiki (Clipping)]]"
-  - "[[knowledge-catalogokfSPEC.md at main (Clipping)]]"
+  - "[[open-knowledge-formatSPEC.md at main]]"
 ---
 
 # Layout Research Takeaways

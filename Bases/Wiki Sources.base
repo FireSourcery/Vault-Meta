@@ -2,6 +2,7 @@ filters:
   and:
     - file.ext == "md"
     - file.path.contains("wiki/")
+    - '!file.path.contains("/_raw/")'
     - type == "source"
 formulas:
   wiki: file.folder.split("/wiki").slice(0, 1).join("")

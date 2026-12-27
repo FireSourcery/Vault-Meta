@@ -2,32 +2,47 @@
 type: agent-context
 fileClass: Agent Context.class
 created: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 aliases:
   - Wiki Pages
 domain:
   - "[[AI.domain]]"
-description: "Writing or editing a knowledge object (source, entity, concept, synthesis, analysis): which type a page takes, and the rules all five share"
+description: "Writing or editing a knowledge object (source, resource guide, entity, concept, synthesis, analysis): which type a page takes, and the rules all six share"
 tags: []
 created_by: claude
 ---
 
 # Knowledge Objects
 
-Part of [[CLAUDE]]. Read it before writing or editing a knowledge object: a source, entity, concept, synthesis or analysis page. Read the class of the page's type with it, and follow both as you follow CLAUDE.md. This file says which type a page takes and what all five share; each type's own rules are in its class. Which folder a page goes in is under Domains in CLAUDE.md, with the details in [[Domain Folders]].
+Part of [[CLAUDE]]. Read it before writing or editing a knowledge object: a source, resource guide, entity, concept, synthesis or analysis page. Read the class of the page's type with it, and follow both as you follow CLAUDE.md. This file says which type a page takes and what all six share; each type's own rules are in its class. Which folder a page goes in is under Domains in CLAUDE.md, with the details in [[Domain Folders]].
 
 ## Kinds of page
 | `type`                                                        | One page per                                                       | Class               |
 | ------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------- |
 | `source`                                                      | Source: what it says, each fact with its place in the original     | [[Source.class]]    |
+| `guide`                                                       | Resource: what it is, how it is laid out and how to use it         | [[Resource Guide.class]] |
 | `entity` and an entity's subtype, such as `person` or `place` | Named thing there is only one of: who or what it is                | [[Entity.class]]    |
 | `concept`                                                     | Idea that many things are cases of: what it means and how it works | [[Concept.class]]   |
 | `synthesis`                                                   | Subject: separate pieces or sources combined into a bigger picture | [[Synthesis.class]] |
 | `analysis`                                                    | Question or thing broken down into its parts to see how it works   | [[Analysis.class]]  |
 
-- **A type's class is its guide.** It says when to make a page of the type, where the page lives, how to write it, and what its fields and sections hold. The five classes are in `Meta/Classes/Abstract/`.
-- **The five serve any knowledge base:** a wiki compiled from sources, a project's documentation, an agent's memory.
+- **A type's class is its guide.** It says when to make a page of the type, where the page lives, how to write it, and what its fields and sections hold. The six classes are in `Meta/Classes/Abstract/`.
+- **The six serve any knowledge base:** a wiki compiled from sources, a project's documentation, an agent's memory.
 - **The rules that hold only while a wiki is compiled from sources** are in the `/ingest` command, `Meta/vault-plugin/commands/ingest.md`: when an entity earns a page, and what counts as evidence.
+
+### Source or guide
+**Decide by what the page is about: a source page says what one document says, and a resource guide describes a thing that is used.** A source page is a summary, and a guide is a manual.
+
+|                        | Source page                                          | Resource guide                                              | Entity page                                 |
+| ---------------------- | ---------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------- |
+| It is about            | What one document says                               | The resource itself: its parts, its values, how it is used  | Who or what a named thing is                |
+| It reads as            | A summary                                            | A reference manual                                          | A profile                                   |
+| It is complete when    | The main points are there, each with its place       | Every part a user needs is there, under its own name        | The known facts are there                   |
+| When the thing changes | Nothing: an original never changes                   | The page changes with it                                    | A fact is added                             |
+| Examples               | A paper on a control method; a product announcement  | A product list's columns; a controller's parameters         | The company that makes the controller       |
+
+- **One thing can have more than one page.** A datasheet gets a source page for what it says, the part it describes an entity page, and its register map a guide.
+- **A page filed before this rule keeps its `type` until I ask to change it.**
 
 ### Entity or concept
 **Decide by what the page is about: an entity is one particular thing, and a concept is an idea that many things are cases of.** The test places the page first, and the entity's subtype is chosen after it, from [[Entity.class#Subtypes]].

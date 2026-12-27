@@ -49,7 +49,7 @@ flowchart TD
 ```mermaid
 flowchart LR
     N["Note with<br/>domain: Motor.domain, ..."] --> F{"First domain<br/>has a folder?"}
-    F -->|"Yes"| DF["Motor/raw/ · Motor/wiki/ · Motor/Thinking/"]
+    F -->|"Yes"| DF["Motor/wiki/ · Motor/Thinking/"]
     F -->|"No"| ROOT["Root raw/ · wiki/ · Thinking/"]
 ```
 

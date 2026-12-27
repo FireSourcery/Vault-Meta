@@ -22,7 +22,7 @@ An **object type** is one kind of note made of properties: a person, a project, 
 | Object types now | Class in |
 |---|---|
 | Account, Agent Context, Area, Doc, Idea, Issue, Meeting, Person, Principle, Project, Todo List, Zettel | `Meta/Classes/` |
-| Source, Concept, Entity, Synthesis, Analysis: the knowledge objects ([[Knowledge Objects]]) | `Meta/Classes/Abstract/` |
+| Source, Resource Guide, Entity, Concept, Synthesis, Analysis: the knowledge objects ([[Knowledge Objects]]) | `Meta/Classes/Abstract/` |
 | [[Media.class\|Media]]: a parent with no notes of its own; each kind of media gets a child class with its own template and Base, and `Media.base` lists every kind together | `Meta/Classes/Abstract/` |
 
 The wiki's page types pair by other names in two places: Source's template is `Source Summary.template.md`, and each one's Base is its wiki-wide one, such as `Wiki Sources.base`, so no second Base repeats it.

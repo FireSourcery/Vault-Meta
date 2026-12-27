@@ -2,6 +2,7 @@ filters:
   and:
     - file.ext == "md"
     - file.inFolder(this.file.folder)
+    - '!file.path.contains("/_raw/")'
     - type == "concept"
 formulas:
   picture: if(cover, cover, file.backlinks.map(if(value.asFile().properties.source_platform, value.asFile().properties.cover, value.asFile().properties.thumbnail)).filter(value)[0])

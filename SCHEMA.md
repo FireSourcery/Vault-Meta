@@ -39,12 +39,13 @@ What is known about a subject. A **knowledge base** is a bundle of them, laid ou
 | `type` | A note of this type is | Class |
 |---|---|---|
 | `source` | One source: what it says, each fact with its place in the original | [[Source.class]] |
+| `guide` | One resource, a thing that is used: what it is, how it is laid out and how to use it | [[Resource Guide.class]] |
 | `person`, `organization`, `place`, `event`, `product`, `tool`, `channel`, `entity` | One named thing there is only one of: who or what it is | [[Entity.class]] |
 | `concept` | One idea that many things are cases of: what it means and how it works | [[Concept.class]] |
 | `synthesis` | Separate pieces or sources combined into a bigger picture | [[Synthesis.class]] |
 | `analysis` | One question or thing broken down into its parts, with the reasoning marked | [[Analysis.class]] |
 
-Which of two types a page takes, and the rules all five share: [[Knowledge Objects]].
+Which of two types a page takes, and the rules all six share: [[Knowledge Objects]].
 
 ### Other Objects
 | `type`      | A note of this type is                                                  | Class               |

@@ -26,7 +26,7 @@ The rules that every vault built on Meta shares. Each vault's own guide adds wha
 - When sources disagree or you're unsure, say so in a `> [!question]` callout instead of silently picking a side.
 
 ## Domains
-- Notes name their domains as a list of links: `domain: ["[[Motor.domain]]", "[[Coding.domain]]"]`. Give `domain` to every new project, area, issue, entity, concept, source summary, synthesis, analysis, clipping, resource, snippet, dev log and principle. Don't add it to notes in any `raw/` or `Thinking/` folder, or in `Daily/`.
+- Notes name their domains as a list of links: `domain: ["[[Motor.domain]]", "[[Coding.domain]]"]`. Give `domain` to every new project, area, issue, entity, concept, source summary, resource guide, synthesis, analysis, clipping, resource, snippet, dev log and principle. Don't add it to notes in any `raw/` or `Thinking/` folder, or in `Daily/`.
 - Pick from the existing hubs, the `type: domain` notes listed by `Meta/Domains/Domains.md`. A hub can sit in any folder; Meta's default hubs are in `Meta/Domains/`. Propose a new domain instead of creating one.
 - A wiki page lives in the domain folder of its first domain, if that domain has one.  
 - Domain hubs are named `<Domain>.domain.md` and linked as `[[Motor.domain]]`. A domain folder keeps the plain name (`Motor/`).
@@ -46,6 +46,7 @@ The rules that every vault built on Meta shares. Each vault's own guide adds wha
 
 ## The wiki
 - Every wiki page has a one-line `description`. When answering questions, read each wiki's index first: `.index.md` in its `wiki/` folder if there is one (`Knowledge/wiki/.index.md`; a trial, in [[Knowledge Objects#Descriptions and indexes]]), else `<Module> index.md` there (`Motor/wiki/Motor index.md`), every page with its description as plain text, listing its parts instead once it grows large. Saves have a page each outside the wikis, in a folder per platform (`Media/X/`, `Media/Instagram/`, `Media/Pinterest/`, `Media/YouTube/`). They link the wiki's pages like any source page, and the Knowledge index counts them; open those folders only when the question touches them. Each wiki's `<Module> Dashboard.md` shows the same pages to me through its Base, and `Meta/Bases/Wikis.base` shows every wiki at once. Neither is kept by hand: a script writes the indexes ([[Knowledge Objects#Descriptions and indexes]]).
+- **A wiki laid out type first keeps its originals in `wiki/_raw/`** ([[Type First Layout]]). Where this guide, the rule files and the commands say `raw/`, they mean that folder in such a module.
 - Compile the wiki only from `raw/` folders (Knowledge's or a domain module's), plus notes I explicitly ask you to ingest and a module's `Inbox/`, as Inboxes, below, says.
 - Never ingest from `Projects/`, `Todo/`, `People/`, a project coversheet in any folder, or any note with `status: draft`. Ingest a Thinking note, filed or not, only when I name it. Leave `status: draft` notes out of `/ask` answers unless I ask about them.
 - `Daily/` and every `Thinking/` folder are mine: never fold them into the sourced sections. My notes link the wiki pages they bear on; wiki pages don't link back ([[Knowledge Objects]]).
@@ -67,7 +68,7 @@ These files in `Meta/Claude/` are part of this guide. Before the task one covers
 | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | Writing or restructuring a note read as a piece of writing: design note, rule file, guide, reference note, wiki page | [[Documents]] (`Meta/Claude/Documents.md`)                                             |
 | Making or editing a note whose type has a class                                                                      | Its class, `Meta/Classes/<Name>.class.md`, or `Meta/Classes/Abstract/<Name>.class.md` for a knowledge object |
-| Writing or editing a knowledge object: a source, entity, concept, synthesis or analysis page                         | [[Knowledge Objects]] (`Meta/Claude/Knowledge Objects.md`), with its class, after [[Documents]] |
+| Writing or editing a knowledge object: a source, resource guide, entity, concept, synthesis or analysis page                      | [[Knowledge Objects]] (`Meta/Claude/Knowledge Objects.md`), with its class, after [[Documents]] |
 | Drawing or redrawing a wiki page's visual layer or cover                                                             | [[Visual Layers]] (`Meta/Claude/Visual Layers.md`), after [[Knowledge Objects]]               |
 | Filing into a domain folder, proposing a domain, or a new domain folder appears                                      | [[Domain Folders]] (`Meta/Claude/Domain Folders.md`)                                   |
 | Ingesting a textbook or long technical source (math, computer science, engineering)                                  | [[Textbooks and Technical Sources]] (`Meta/Claude/Textbooks and Technical Sources.md`) |

@@ -11,7 +11,7 @@ tags:
 created_by: claude
 description: "The adopted layout of a wiki: an Open Knowledge Format bundle whose folders are note types, with _raw/ beside them, at a repository's root or in one folder of it."
 status: stable
-updated: 2026-12-25
+updated: 2026-12-26
 domain:
   - "[[AI.domain]]"
 inputs:
@@ -20,7 +20,7 @@ inputs:
   - "[[Knowledge Objects]]"
   - "[[Meta/Docs/Object Notes/Object Notes|Object Notes]]"
   - "[[llm-wiki (Clipping)]]"
-  - "[[knowledge-catalogokfSPEC.md at main (Clipping)]]"
+  - "[[open-knowledge-formatSPEC.md at main]]"
   - "[[OKF Format Examples — Open Knowledge Format Bundles (Clipping))]]"
   - "[[Layout Research Takeaways]]"
 ---
@@ -28,7 +28,7 @@ inputs:
 # Type First Layout
 
 > [!abstract] Summary
-> A wiki is an **Open Knowledge Format (OKF) bundle**: one folder, shared whole, whose subfolders each hold one type of page, with `_raw/` beside them for originals and `.index.md` for the agent. The bundle sits at a repository's root or in one folder of it, and is laid out the same in both. `SCHEMA.md`, at the repository's root, says what each folder holds. Every page carries a `type`, and OKF's fields say where its content came from and whether it is still current. This is the adopted layout for a wiki built on Meta; [[Structure First Layout]] is a separate option.
+> A wiki is an **Open Knowledge Format (OKF) bundle**: one folder, shared whole, whose subfolders each hold one type of page, with `_raw/` beside them for originals and `.index.md` for the agent. The bundle sits at a repository's root or in one folder of it, and is laid out the same in both. `SCHEMA.md`, at the repository's root, says what each folder holds. Every page carries a `type`, and OKF's `status` and `stale_after` say whether it is still current. A page keeps its own form: what it was written from stays in its body. This is the adopted layout for a wiki built on Meta; [[Structure First Layout]] is a separate option.
 
 ## Quick Reference
 ```
@@ -51,9 +51,9 @@ A · The bundle is the repository             B · The bundle is a folder in it
 | The bundle's root | `.index.md`, which marks it | The bundle: a tree of Markdown documents with frontmatter, shared whole |
 | Type folders | **Pages**, Markdown notes with a `type`, one type to a folder ([[#Types]]) | Subdirectories that group documents |
 | `_raw/` | **Originals**: files kept as received and never edited | Its `references/` folder, under another name |
-| `.index.md` | Every page with its description, for the agent | A typed page. An export copies it to `index.md` |
+| `.index.md` | Every page with its description, for the agent | Outside the bundle, as every dot-path is. An export writes `index.md` from it |
 | `SCHEMA.md` | The repository's folders, and the bundle's types and fields, for any person or tool. At the repository's root | A typed page in A; outside the bundle in B |
-| `CLAUDE.md` | The agent's guide, which loads `SCHEMA.md` | A typed page in A; outside the bundle in B |
+| `CLAUDE.md` | The agent's guide, which loads `SCHEMA.md` | In A, a file that isn't a concept, as `AGENTS.md` is; outside the bundle in B |
 
 **The tree is the LLM wiki pattern's three layers:** `_raw/` is the raw sources, the type folders are the wiki, and `SCHEMA.md` with `CLAUDE.md` is the schema[^karpathy].
 
@@ -62,21 +62,25 @@ A · The bundle is the repository             B · The bundle is a folder in it
 | Folder       | `type`        | One page per                                                       | Details             |
 | ------------ | ------------- | ------------------------------------------------------------------ | ------------------- |
 | `sources/`   | `source`      | Original: what it says, each fact with its place in the original   | [[Source.class]]    |
+| `guides/`    | `guide`       | Resource: what it is, how it is laid out and how to use it         | [[Resource Guide.class]] |
 | `entities/`  | Its kind      | Named thing there is only one of: who or what it is                | [[Entity.class]]    |
 | `concepts/`  | `concept`     | Idea that many things are cases of: what it means and how it works | [[Concept.class]]   |
 | `synthesis/` | `synthesis`   | Subject: several pages combined into one picture                   | [[Synthesis.class]] |
 | `analyses/`  | `analysis`    | Question: one thing broken down, with the reasoning marked         | [[Analysis.class]]  |
 
-Every wiki has these five. The types a purpose adds, such as meetings and decisions, are in [[Meta/Docs/Object Notes/Object Notes|Object Notes]].
+Every wiki has `sources/`, `entities/`, `concepts/`, `synthesis/` and `analyses/`, and adds `guides/` when it first holds a guide. The types a purpose adds, such as meetings and decisions, are in [[Meta/Docs/Object Notes/Object Notes|Object Notes]].
 
 #### Which type a page takes is a rule, kept with the other rules for wiki pages.
-Each type's class is its guide, and an entity's subtypes are in [[Entity.class#Subtypes]]. The test that tells an entity from a concept is in [[Knowledge Objects#Entity or concept]], and the one that tells a synthesis from an analysis in [[Knowledge Objects#Synthesis or analysis]]. Claude applies them with every page it files, so they sit where it reads before writing one.
+Each type's class is its guide, and an entity's subtypes are in [[Entity.class#Subtypes]]. The test that tells an entity from a concept is in [[Knowledge Objects#Entity or concept]], the one that tells a synthesis from an analysis in [[Knowledge Objects#Synthesis or analysis]], and the one that tells a source page from a resource guide in [[Knowledge Objects#Source or guide]]. Claude applies them with every page it files, so they sit where it reads before writing one.
+
+#### A resource guide is the page OKF calls a concept.
+OKF's concept documents one underlying asset, named in its `resource` field: a table, a metric, an API. It reads as a reference manual, the kind of writing Diátaxis sets apart from explanation[^diataxis]. A resource guide is that page. The other types are knowledge summaries: a source page sums up one original, and entity, concept, synthesis and analysis pages are compiled from source pages.
 
 ### Types Left Out of the General Schema
 | Type                                               | Why it's left out                                                                                                                                                                              |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `procedures/`: how-to pages, followed step by step | A purpose adds it: a team's runbooks, an agent's memory. Diátaxis sets a how-to apart from an explanation[^diataxis]. It isn't named `skills/`, because a skill is one of Claude's skill files |
-| `references/`: factual lookups                     | OKF gives the name another meaning, mirrored outside material, which is `_raw/` here. A lookup table sits on the page of the thing it describes                                                |
+| `references/`, as the name for reference pages     | OKF uses the name for copies of outside material and code, which is `_raw/` here. Reference pages are `guides/`                                                                                |
 | `journal/`or `daily/`: entries by date             | A purpose adds it: a personal wiki, an agent's memory                                                                                                                                          |
 | Meetings, decisions, projects, trips               | Types a purpose adds                                                                                                                                                                           |
 | The owner's own thinking and writing               | Not wiki pages: they stay outside the wiki and link into it                                                                                                                                    |
@@ -90,8 +94,7 @@ Each type's class is its guide, and an entity's subtypes are in [[Entity.class#S
 | `tags` | The page's tags | The writer |
 | `status` | `draft`, `stable` or `deprecated` | The writer |
 | `stale_after` | The instant the page's content stops being current | The writer |
-| `resource` | The address of the thing the page describes | A script |
-| `sources` | What the page was written from, each with an `id` | A script |
+| `resource` | On a resource guide: the thing the page describes | The writer |
 | `created`, `created_by`, `updated`, `domain`, `fileClass`, `cover`, `aliases` | Meta's own keys. OKF preserves a key it doesn't know | As Meta's rules say |
 
 ```yaml
@@ -101,10 +104,6 @@ description: "One line on what the page is."
 tags: [concept]
 status: stable
 stale_after: 2027-06-01T00:00:00Z
-sources:
-  - id: smith-13
-    resource: "/sources/Textbooks/Example Book/Example Book Ch 1.md"
-    title: Smith pp. 13–16
 created: 2026-12-25
 created_by: claude
 domain:
@@ -113,18 +112,15 @@ fileClass: Abstract/Concept.class
 ---
 ```
 
-### Where the Provenance Fields Come From
-| Page | `resource` | `sources` |
-|---|---|---|
-| A source page | Its `source_url`, when the original has an address | One entry: the file in `_raw/` that its `source` names, with `source_author` as `author` and a full `published` date as `last_modified` |
-| An entity page | Its `url` | One entry per footnote |
-| Any other page | None | One entry per footnote: the label as `id`, the source page it links as `resource`, its text as `title` |
+### Where a Page Says What It Was Written From
+| Page | Where |
+|---|---|
+| A source page | Its `source` property links the original in `_raw/`, with `source_url`, `source_author` and `published` beside it |
+| A resource guide | Its `resource` property names the thing it describes |
+| Any other page | A footnote on each claim, and `## Sources` in its trailer ([[Knowledge Objects#Page layout]]) |
 
-#### Provenance is derived from what the page already says.
-A page keeps its footnotes, its `## Sources` and its `source` link, written once by hand. A script writes `resource` and `sources` from them, as `wiki_index.py` writes the index, and writes them again after a page moves. Nothing is kept in step by hand, and the body stays the one copy that says what each source gives the page ([[Knowledge Objects#Page layout]]).
-
-#### A footnote's label is its `sources` id.
-OKF joins a claim to its source through the footnote's label[^okf]. A wiki page's footnotes are already keyed and named for a source and its pages, such as `[^smith-13]`, so each becomes one entry.
+#### A page keeps its own form, and OKF's `sources` isn't written.
+OKF lists what a page was written from in a `sources` property, each entry with an `id` that a footnote's label matches[^okf]. A wiki page already says the same in its body, where a link can also say what the source gives the page. A copy in the frontmatter would be a second one to keep in step: on the page it was tried on, 10 footnotes became 13 entries. An export can write the list from the footnotes.
 
 ### What `status` and `stale_after` Do
 | Value | Means | Effect |
@@ -146,7 +142,7 @@ OKF joins a claim to its source through the footnote's label[^okf]. A wiki page'
 | A full folder splits | Past about seven folders, or when a list is too long to scan, into narrower types |
 
 #### `_raw/` sits beside the type folders, inside the bundle.
-- **One bundle holds the pages and what they were made from.** A page's `sources` path never leaves the bundle, which is what OKF means by self-contained[^okf].
+- **One bundle holds the pages and what they were made from.** A source page's `source` link never leaves the bundle, and an OKF consumer reads only the files under a bundle's root[^okf].
 - **"Never edit an original" keeps one path.** A rule, and a deny pattern in the settings, can name `_raw/`.
 - **No level is spent on a choice between two folders.** Opening the bundle shows its types, with the originals set apart by the underscore.
 
@@ -160,7 +156,7 @@ A folder with about as many children as its siblings takes fewer clicks to cross
 | | A · The bundle is the repository | B · The bundle is a folder in it |
 |---|---|---|
 | For | A repository that is a wiki, or mostly one: a knowledge module, an agent's memory | A repository that holds more than the wiki: a team's work in progress, code, a vault's own notes |
-| `CLAUDE.md` and `SCHEMA.md` | At the bundle's root, so each carries a `type` | Beside the bundle, at the repository's root |
+| `CLAUDE.md` and `SCHEMA.md` | At the bundle's root. The schema carries a `type`, and the guide needs none | Beside the bundle, at the repository's root |
 | In the bundle besides the wiki | Every other Markdown file in the repository, a README included | Nothing |
 | `Inbox/` | At the root, as intake | Beside the bundle |
 
@@ -191,17 +187,45 @@ A compiled page cites the pages and originals it was written from. A record or a
 | OKF | In a bundle | Why | Still conforms |
 |---|---|---|---|
 | Links are Markdown links | Wikilinks. An export rewrites them as relative Markdown links | A wikilink names a page, so it survives a move and never names the module's folder | Yes: a link is optional |
-| `index.md` in a folder | `.index.md` | File names are unique across a vault, and `index.md` would repeat as a visible note in every folder | Yes: `.index.md` is a typed page, and an index is optional |
+| `index.md` in a folder | `.index.md` | File names are unique across a vault, and `index.md` would repeat as a visible note in every folder | Yes: a dot-path is outside the bundle, and an index is optional |
 | `log.md` | None | Git holds the history | Yes: optional |
 | `title` | The file name | One copy of the name | Yes: a reader may take it from the file name |
 | `generated`, `verified`, attested computations | Not used | Left until a wiki needs them | Yes: each is optional |
-| Every `.md` carries a `type` | `_raw/` and `Inbox/` may hold Markdown without one | An original is never edited, and a capture has no type yet | **No**, for those files |
+| `sources` in the frontmatter, joined to footnotes by `id` | Not written. A source page keeps its `source` link, and other pages their footnotes and `## Sources` | One copy of the provenance, in the place that can say what each source gives the page | Yes: optional |
+| Every document is a concept: a page about a resource | Only a resource guide is. The other types are summaries | A summary and a manual are written, and kept current, differently | Yes: `type` is free-form |
+| The body is CommonMark, with GFM tables and footnotes | Obsidian Flavored Markdown: callouts, embeds and `%%` comments as well | The wiki's pages run on them. An export rewrites them | Yes: conformance looks only at frontmatter and the reserved files |
+| A producer's own keys start with `x-` | Meta's keys are plain: `created`, `domain`, `cover`, `fileClass` | Obsidian, the Bases and Fileclass read them by name | Yes: unknown keys are allowed. A later version of OKF could define one of them |
+| A concept carries a `type` | `_raw/` and `Inbox/` may hold Markdown without one | An original is never edited, and a capture has no type yet | Yes: a file without a `type` isn't a concept, and a consumer skips it |
 
-#### Every page carries a `type`, and intake is the one exception.
-The conformance rule a bundle can break is the first: a Markdown original that arrived without a `type`. New clippings take one from the Web Clipper's template. `/tidy` lists the files that have none, and an export leaves them out.
+#### Every page carries a `type`, and an original needn't.
+A Markdown original that arrived without a `type` isn't a concept to OKF: a consumer skips it, and the bundle still conforms[^okf]. New clippings take one from the Web Clipper's template, and `/tidy` lists the files that have none.
 
-#### `SCHEMA.md` and `CLAUDE.md` are typed pages.
-`SCHEMA.md` carries `type: schema` in both placements, and a `CLAUDE.md` inside the bundle carries `type: agent-context`. OKF has no file reserved for an agent's guide, and its published examples write an agent's constraints as typed documents[^okf-examples].
+#### `SCHEMA.md` is a typed page, and `CLAUDE.md` needs no type.
+`SCHEMA.md` carries `type: schema` in both placements. A `CLAUDE.md` inside the bundle stays as it is: OKF lets a file without a `type`, such as `AGENTS.md` or a README, sit in a bundle as a file that isn't a concept[^okf].
+
+## Export
+An export turns a bundle into plain OKF for a reader outside the vault. None is built yet.
+
+| In the vault | In an export |
+|---|---|
+| Wikilinks | Markdown links to file paths, with spaces percent-encoded |
+| Embeds | A Markdown image for a figure. A Base embed is dropped |
+| Callouts | Blockquotes |
+| `%%` comments | Removed |
+| `.index.md` | `index.md`, without frontmatter below the root. The root's holds `okf_version`, `title`, `description` and `license` |
+| The file name | `title` |
+| Footnotes | `sources`, written as the next table says |
+
+### How `sources` Is Written From Footnotes
+| Rule | Why |
+|---|---|
+| One entry per footnote: its label as `id`, its link text as `title` | OKF joins a claim to its source by the footnote's label |
+| `resource` is the source page's path from the bundle's root, with a leading `/` | A path without one resolves from the page's own folder |
+| A second page named in the same footnote gets an entry without an `id` | An entry has one `resource`, and an `id` joins one footnote to one entry |
+| The heading a footnote links is dropped | A `resource` names a page. The footnote still names the section |
+
+#### The `okf-open-knowledge-format` skill's procedure for an Obsidian vault is this export.
+It rewrites wikilinks, embeds, callouts and comments as the first table says, and keeps the keys it doesn't know. Tried on one Motor concept page, with `sources` written by these rules, the result conformed to v0.3 by the skill's fallback validator, which warned only about the missing `title`.
 
 ## Options Set Aside
 | Option | Why it's set aside |
@@ -213,7 +237,7 @@ The conformance rule a bundle can break is the first: a Markdown original that a
 | Element first | Kept apart, in [[Structure First Layout]] |
 
 ## Known Patterns
-- **Open Knowledge Format v0.2:** a bundle is a tree of Markdown files with frontmatter, and conforms when every document has a `type`[^okf].
+- **Open Knowledge Format v0.3:** a bundle is a tree of Markdown files with frontmatter. A file with a `type` is a concept, and a bundle conforms when its frontmatter parses and its `index.md` and `log.md` follow their rules[^okf].
 - **OKF's published examples:** eight bundles, each with its type folders at the bundle's root and an `index.md` in every folder. They still use the first version's `timestamp` and body `# Citations`[^okf-examples].
 - **obsidian-wiki:** type folders at the vault's root with `_raw/` beside them, which is placement A. It keeps wikilinks and translates to OKF through an export[^obsidian-wiki].
 - **The LLM wiki pattern:** raw sources, the wiki, the schema[^karpathy].
@@ -227,11 +251,14 @@ The conformance rule a bundle can break is the first: a Markdown original that a
 > - **`generated` and `verified`:** OKF's fields for who wrote a page and who checked it, left out for now.
 > - **`Workbench/` and the archive:** folders, as written here, or `status: draft` and `status: deprecated` in place.
 > - **Other folders that aren't types** (`figures/`, `Inbox/`): whether they take the underscore too.
+> - **A page that is its own resource,** such as a product description that is what a website shows. It may say so with `source: this`, or a property like it.
+> - **The export isn't built or checked.** The skill's fallback validator doesn't resolve paths, and the official `validate.py` and okflint aren't installed. A source page and a resource guide weren't tried.
+> - **`superseded_by`:** OKF's path from a deprecated page to its replacement. A decision note names the one it `replaces` instead, the other way round.
 > - **A `work` kind,** for a film, a game or a book that isn't a source. Those are products for now.
 > - **Subject hubs:** concept pages for subjects that saves name, such as music and sports. They pass the test as concepts; whether they want a `topic` type of their own is open.
 
 [^karpathy]: [[llm-wiki (Clipping)#Architecture]].
-[^okf]: [[knowledge-catalogokfSPEC.md at main (Clipping)|OKF v0.2]]: §2 terminology, §3 bundle structure, §5 provenance and lifecycle, §6.3 `references/`, §11 conformance.
+[^okf]: [[open-knowledge-formatSPEC.md at main|OKF v0.3]]: §2 terminology, §3 bundle structure, §4 frontmatter and body, §5 provenance and lifecycle, §6 links and paths, §8 index files, §11 conformance.
 [^okf-examples]: [[OKF Format Examples — Open Knowledge Format Bundles (Clipping))|OKF Format Examples]], okf.md: the eight folder trees, and example 7, an agent's context.
 [^obsidian-wiki]: Ar9av, [obsidian-wiki: Architecture](https://github.com/Ar9av/obsidian-wiki/blob/main/docs/architecture.md), "Vault structure" and "Open Knowledge Format".
 [^schema]: schema.org, [Thing](https://schema.org/Thing), "More specific types".
