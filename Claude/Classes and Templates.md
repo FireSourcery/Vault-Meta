@@ -25,7 +25,7 @@ An **object type** is one kind of note made of properties: a person, a project, 
 | Source, Resource Guide, Entity, Concept, Synthesis, Analysis: the knowledge objects ([[Knowledge Objects]]) | `Meta/Classes/Abstract/` |
 | [[Media.class\|Media]]: a parent with no notes of its own; each kind of media gets a child class with its own template and Base, and `Media.base` lists every kind together | `Meta/Classes/Abstract/` |
 
-The wiki's page types pair by other names in two places: Source's template is `Source Summary.template.md`, and each one's Base is its wiki-wide one, such as `Wiki Sources.base`, so no second Base repeats it.
+The wiki's page types pair by other names in two places: Source's template is `Source Summary.template.md`, and each one's Base is its wiki-wide one, such as `Wiki Source.base`, so no second Base repeats it.
 
 ## Templates
 - Every template is named `<Name>.template.md`, object type or not (`Daily Note.template.md`, `Weekly Review.template.md`). The suffix marks a template wherever it sits, so a Base or `/tidy` can leave templates out by name rather than by folder. The one exception is an explorer's page, `Meta/Explorers/<Name>.explorer.md`, which sits beside its Base ([[Base Filters and Views]]).

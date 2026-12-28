@@ -5,8 +5,8 @@ tags:
 created_by: claude
 icon: brain
 version: "2.0"
-baseFile: Meta/Bases/Wiki Concepts.base
-base: "[[Meta/Bases/Wiki Concepts.base]]"
+baseFile: Meta/Bases/Wiki Concept.base
+base: "[[Wiki Concept.base]]"
 template: "[[Meta/Templates/Concept.template.md]]"
 newNotes:
   - name: Concept
@@ -102,8 +102,8 @@ What the type's Base and the trackers and explorers that list it compute. Each e
 | Formula | Base | Gives |
 |---|---|---|
 | `days_since_update` | [[Domain.tracker.base\|Domain.tracker]] | Days since the file last changed |
-| `wiki` | [[Meta/Bases/Wiki Concepts.base\|Wiki Concepts]], [[Meta/Bases/Wikis.base\|Wikis]] | The module the page belongs to: its path before `/wiki` |
-| `picture` | [[Meta/Bases/Wiki Concepts.base\|Wiki Concepts]], [[Wiki Concepts.explorer.base\|Wiki Concepts.explorer]] | The card's picture: `cover`, else the picture of the first save that links to it: its `cover`, or `thumbnail` on a page not migrated yet |
+| `wiki` | [[Wiki Concept.base\|Wiki Concept]], [[Wiki.base\|Wiki]] | The module the page belongs to: its path before `/wiki` |
+| `picture` | [[Wiki Concept.base\|Wiki Concept]], [[Wiki Concept.explorer.base\|Wiki Concept.explorer]] | The card's picture: `cover`, else the picture of the first save that links to it: its `cover`, or `thumbnail` on a page not migrated yet |
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs
@@ -111,6 +111,6 @@ What the type's Base and the trackers and explorers that list it compute. Each e
 > ```
 
 ## Every concept
-![[Wiki Concepts.base]]
+![[Wiki Concept.base]]
 
 Fileclass ignores this text. How classes, templates and Bases fit together: [[Classes and Templates]].

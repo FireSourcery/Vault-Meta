@@ -5,8 +5,8 @@ tags:
 created_by: claude
 icon: file-text
 version: "2.0"
-baseFile: Meta/Bases/Wiki Sources.base
-base: "[[Meta/Bases/Wiki Sources.base]]"
+baseFile: Meta/Bases/Wiki Source.base
+base: "[[Wiki Source.base]]"
 template: "[[Meta/Templates/Source Summary.template.md]]"
 newNotes:
   - name: Source
@@ -130,8 +130,8 @@ What the type's Base and the trackers and explorers that list it compute. Each e
 | Formula | Base | Gives |
 |---|---|---|
 | `days_since_update` | [[Domain.tracker.base\|Domain.tracker]] | Days since the file last changed |
-| `wiki` | [[Meta/Bases/Wiki Sources.base\|Wiki Sources]], [[Meta/Bases/Wikis.base\|Wikis]] | The module the page belongs to: its path before `/wiki` |
-| `picture` | [[Meta/Bases/Wiki Sources.base\|Wiki Sources]], [[Wiki Sources.explorer.base\|Wiki Sources.explorer]] | The card's picture: `cover`, else the picture of the first save that links to it: its `cover`, or `thumbnail` on a page not migrated yet |
+| `wiki` | [[Wiki Source.base\|Wiki Source]], [[Wiki.base\|Wiki]] | The module the page belongs to: its path before `/wiki` |
+| `picture` | [[Wiki Source.base\|Wiki Source]], [[Wiki Source.explorer.base\|Wiki Source.explorer]] | The card's picture: `cover`, else the picture of the first save that links to it: its `cover`, or `thumbnail` on a page not migrated yet |
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs
@@ -139,6 +139,6 @@ What the type's Base and the trackers and explorers that list it compute. Each e
 > ```
 
 ## Every source
-![[Wiki Sources.base]]
+![[Wiki Source.base]]
 
 Fileclass ignores this text. How classes, templates and Bases fit together: [[Classes and Templates]].

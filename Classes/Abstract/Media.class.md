@@ -220,15 +220,15 @@ Its own Base, the explorer, and the Bases of its kinds of media:
 
 | Formula | Base | Gives |
 |---|---|---|
-| `vid` | [[Meta/Bases/YouTube.base\|YouTube]] | The 11-character video id: `source_id`, else `video_id`, else the id read out of `source` |
-| `thumbnail` | [[Meta/Bases/YouTube.base\|YouTube]] | `cover`, else `image_local`, else YouTube's own thumbnail for `vid` |
-| `channel` | [[Meta/Bases/YouTube.base\|YouTube]] | `source_author_name`, else a clipped note's `author` |
-| `address` | [[Meta/Bases/YouTube.base\|YouTube]] | `source_url`, else a clipped note's `source` |
+| `vid` | [[YouTube Save.base\|YouTube Save]] | The 11-character video id: `source_id`, else `video_id`, else the id read out of `source` |
+| `thumbnail` | [[YouTube Save.base\|YouTube Save]] | `cover`, else `image_local`, else YouTube's own thumbnail for `vid` |
+| `channel` | [[YouTube Save.base\|YouTube Save]] | `source_author_name`, else a clipped note's `author` |
+| `address` | [[YouTube Save.base\|YouTube Save]] | `source_url`, else a clipped note's `source` |
 | `platform` | [[Meta/Bases/Media.base\|Media]], [[Media.explorer.base\|Media.explorer]] | `source_platform`, else `source` on an X or Instagram page not migrated yet |
 | `by` | [[Meta/Bases/Media.base\|Media]], [[Media.explorer.base\|Media.explorer]] | `source_author_name`, else `source_author` |
 | `picture` | [[Meta/Bases/Media.base\|Media]], [[Media.explorer.base\|Media.explorer]] | `cover`, else `thumbnail`, else YouTube's own thumbnail |
 
-[[Meta/Bases/Instagram Saves.base|Instagram Saves]] and [[Meta/Bases/X Bookmarks.base|X Bookmarks]] compute only `picture`: `cover`, else `thumbnail`. [[Meta/Bases/Pinterest Saves.base|Pinterest Saves]] computes none.
+[[Instagram Save.base|Instagram Save]] and [[X Save.base|X Save]] compute only `picture`: `cover`, else `thumbnail`. [[Pinterest Save.base|Pinterest Save]] computes none.
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs

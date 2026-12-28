@@ -47,11 +47,11 @@ The three are named alike, so any one leads to the other two wherever Meta sits.
 | Object type | Files in Meta | Knowledge | Personal | Team |
 |---|---|---|---|---|
 | ***Every wiki*** | | | | |
-| Source | `Source Summary` template; `Source` class; `Wiki Sources` Base | An article, paper, book or transcript | A record: a bill, a lab result, a contract | A transcript, thread, ticket or spec |
-| Concept | `Concept` template and class; `Wiki Concepts` Base | An idea, method or topic | A condition, plan or policy | A process or runbook; a segment or pricing rule |
-| Entity | `Entity` template and class; `Wiki Entities` Base | A person, organization, tool, product or channel in the sources | A provider, employer or possession; an account, as the provider's page with a ledger | A product, its specs as properties; a customer, distributor or competitor; a person and their role |
+| Source | `Source Summary` template; `Source` class; `Wiki Source` Base | An article, paper, book or transcript | A record: a bill, a lab result, a contract | A transcript, thread, ticket or spec |
+| Concept | `Concept` template and class; `Wiki Concept` Base | An idea, method or topic | A condition, plan or policy | A process or runbook; a segment or pricing rule |
+| Entity | `Entity` template and class; `Wiki Entity` Base | A person, organization, tool, product or channel in the sources | A provider, employer or possession; an account, as the provider's page with a ledger | A product, its specs as properties; a customer, distributor or competitor; a person and their role |
 | Synthesis | `Synthesis` template and class; `Wiki Synthesis` Base | An overview per domain | An overview per area, with a timeline | An overview per area |
-| Analysis | `Analysis` template and class; `Wiki Analyses` Base | A comparison or an answer | A review, such as subscriptions or insurance | A comparison or a recommendation |
+| Analysis | `Analysis` template and class; `Wiki Analysis` Base | A comparison or an answer | A review, such as subscriptions or insurance | A comparison or a recommendation |
 | ***Added by a purpose*** | | | | |
 | Textbook chapter | `Textbook Chapter` template | A source page per chapter ([[Textbooks and Technical Sources]]) | — | — |
 | Saved media | [[Media.class]], a parent class for every kind of media; `Media` Base, and a Base per collection | A source page per saved post or video | — | — |

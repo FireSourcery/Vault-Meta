@@ -5,8 +5,8 @@ tags:
 created_by: claude
 icon: book-open
 version: "2.0"
-baseFile: Meta/Bases/Wiki Guides.base
-base: "[[Meta/Bases/Wiki Guides.base]]"
+baseFile: Meta/Bases/Wiki Guide.base
+base: "[[Wiki Guide.base]]"
 template: "[[Meta/Templates/Resource Guide.template.md]]"
 newNotes:
   - name: Resource Guide
@@ -110,8 +110,8 @@ What the type's Base and the trackers that list it compute. Each expression live
 | Formula | Base | Gives |
 |---|---|---|
 | `days_since_update` | [[Domain.tracker.base\|Domain.tracker]] | Days since the file last changed |
-| `wiki` | [[Meta/Bases/Wiki Guides.base\|Wiki Guides]] | The module the page belongs to: its path before `/wiki` |
-| `picture` | [[Meta/Bases/Wiki Guides.base\|Wiki Guides]] | The card's picture: `cover`, else the picture of the first save that links to it |
+| `wiki` | [[Wiki Guide.base\|Wiki Guide]] | The module the page belongs to: its path before `/wiki` |
+| `picture` | [[Wiki Guide.base\|Wiki Guide]] | The card's picture: `cover`, else the picture of the first save that links to it |
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs
@@ -119,6 +119,6 @@ What the type's Base and the trackers that list it compute. Each expression live
 > ```
 
 ## Every resource guide
-![[Wiki Guides.base]]
+![[Wiki Guide.base]]
 
 Fileclass ignores this text. How classes, templates and Bases fit together: [[Classes and Templates]].

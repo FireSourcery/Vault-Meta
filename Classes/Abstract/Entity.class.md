@@ -5,8 +5,8 @@ tags:
 created_by: claude
 icon: shapes
 version: "2.0"
-baseFile: Meta/Bases/Wiki Entities.base
-base: "[[Meta/Bases/Wiki Entities.base]]"
+baseFile: Meta/Bases/Wiki Entity.base
+base: "[[Wiki Entity.base]]"
 template: "[[Meta/Templates/Entity.template.md]]"
 newNotes:
   - name: Entity
@@ -119,9 +119,9 @@ What the type's Base and the trackers and explorers that list it compute. Each e
 
 | Formula             | Base                                                                                                         | Gives                                                                                   |
 | ------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| `days_since_update` | [[Meta/Bases/Wiki Entities.base\|Wiki Entities]], [[Domain.tracker.base\|Domain.tracker]]             | Days since the file last changed                                                        |
-| `wiki`              | [[Meta/Bases/Wiki Entities.base\|Wiki Entities]], [[Meta/Bases/Wikis.base\|Wikis]]                           | The module the page belongs to: its path before `/wiki`                                 |
-| `picture`           | [[Meta/Bases/Wiki Entities.base\|Wiki Entities]], [[Wiki Entities.explorer.base\|Wiki Entities.explorer]] | The card's picture: `cover`, else the picture of the first save that links to it: its `cover`, or `thumbnail` on a page not migrated yet |
+| `days_since_update` | [[Wiki Entity.base\|Wiki Entity]], [[Domain.tracker.base\|Domain.tracker]]             | Days since the file last changed                                                        |
+| `wiki`              | [[Wiki Entity.base\|Wiki Entity]], [[Wiki.base\|Wiki]]                           | The module the page belongs to: its path before `/wiki`                                 |
+| `picture`           | [[Wiki Entity.base\|Wiki Entity]], [[Wiki Entity.explorer.base\|Wiki Entity.explorer]] | The card's picture: `cover`, else the picture of the first save that links to it: its `cover`, or `thumbnail` on a page not migrated yet |
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs
@@ -129,6 +129,6 @@ What the type's Base and the trackers and explorers that list it compute. Each e
 > ```
 
 ## Every entity
-![[Wiki Entities.base]]
+![[Wiki Entity.base]]
 
 Fileclass ignores this text. How classes, templates and Bases fit together: [[Classes and Templates]].

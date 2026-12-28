@@ -62,6 +62,9 @@ views:
     filters:
       not:
         - formula.picture.isEmpty()
+    groupBy:
+      property: pinned
+      direction: DESC
     order:
       - file.name
     sort:

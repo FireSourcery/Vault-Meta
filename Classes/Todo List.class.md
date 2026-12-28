@@ -50,7 +50,7 @@ What the type's Base and the trackers and explorers that list it compute. Each e
 
 | Formula | Base | Gives |
 |---|---|---|
-| `updated` | [[Meta/Bases/Kanban Boards.base\|Kanban Boards]] | When a board last changed, as relative time ("3 days ago"). That Base lists every Kanban board, a todo list or not |
+| `updated` | [[Kanban Board.base\|Kanban Board]] | When a board last changed, as relative time ("3 days ago"). That Base lists every Kanban board, a todo list or not |
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs

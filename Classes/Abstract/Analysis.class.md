@@ -5,8 +5,8 @@ tags:
 created_by: claude
 icon: microscope
 version: "2.0"
-baseFile: Meta/Bases/Wiki Analyses.base
-base: "[[Meta/Bases/Wiki Analyses.base]]"
+baseFile: Meta/Bases/Wiki Analysis.base
+base: "[[Wiki Analysis.base]]"
 template: "[[Meta/Templates/Analysis.template.md]]"
 newNotes:
   - name: Analysis
@@ -107,8 +107,8 @@ What the type's Base and the trackers and explorers that list it compute. Each e
 | Formula | Base | Gives |
 |---|---|---|
 | `days_since_update` | [[Domain.tracker.base\|Domain.tracker]] | Days since the file last changed |
-| `wiki` | [[Meta/Bases/Wiki Analyses.base\|Wiki Analyses]], [[Meta/Bases/Wikis.base\|Wikis]] | The module the page belongs to: its path before `/wiki` |
-| `picture` | [[Meta/Bases/Wiki Analyses.base\|Wiki Analyses]], [[Wiki Analyses.explorer.base\|Wiki Analyses.explorer]] | The card's picture: `cover`, else the picture of the first save that links to it: its `cover`, or `thumbnail` on a page not migrated yet |
+| `wiki` | [[Wiki Analysis.base\|Wiki Analysis]], [[Wiki.base\|Wiki]] | The module the page belongs to: its path before `/wiki` |
+| `picture` | [[Wiki Analysis.base\|Wiki Analysis]], [[Wiki Analysis.explorer.base\|Wiki Analysis.explorer]] | The card's picture: `cover`, else the picture of the first save that links to it: its `cover`, or `thumbnail` on a page not migrated yet |
 
 > [!example]- Expressions, read from the Bases
 > ```dataviewjs
@@ -116,6 +116,6 @@ What the type's Base and the trackers and explorers that list it compute. Each e
 > ```
 
 ## Every analysis
-![[Wiki Analyses.base]]
+![[Wiki Analysis.base]]
 
 Fileclass ignores this text. How classes, templates and Bases fit together: [[Classes and Templates]].

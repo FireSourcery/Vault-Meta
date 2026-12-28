@@ -19,12 +19,12 @@ Part of [[CLAUDE]]. Read it before writing or editing a Base, a `.base` file or 
 
 | Axis | Holds fixed | Its views differ in | Example |
 | --- | --- | --- | --- |
-| **Presentation** | The set: one filter for every view | How the notes are shown: view type, columns, sort, grouping, a cap | [[Wiki Concepts.base]] and [[Wiki Sources.base]]: Gallery, Table and Recently added over one type of page |
-| **Partition**, for a large set | The look: every view the same type, so a table stays a table | Which portion each view shows, one filter per view | [[Wikis.base]]: one table per page type, beside Recently added |
+| **Presentation** | The set: one filter for every view | How the notes are shown: view type, columns, sort, grouping, a cap | [[Wiki Concept.base]] and [[Wiki Source.base]]: Gallery, Table and Recently added over one type of page |
+| **Partition**, for a large set | The look: every view the same type, so a table stays a table | Which portion each view shows, one filter per view | [[Wiki.base]]: one table per page type, beside Recently added |
 
 - **A new set of notes usually gets a Base of its own,** rather than a view in a Base about something else.
 - **A specialized view built for one dashboard may break the pattern,** such as a launcher of cards made for a home page.
-- **Prefer a `.base` file to a `base` code block in a note.** The note embeds it, `![[Wiki Concepts.base#Gallery]]`, and `this` still means the note, so its filters work unchanged. A Base shown on many pages is then one file to fix, not a copy in each.
+- **Prefer a `.base` file to a `base` code block in a note.** The note embeds it, `![[Wiki Concept.base#Gallery]]`, and `this` still means the note, so its filters work unchanged. A Base shown on many pages is then one file to fix, not a copy in each.
 - **Why:** a file with one job is easy to find and to change, the [[Single Responsibility Principle]] applied to Bases.
 
 ## One Embed per Base
@@ -179,7 +179,7 @@ A hub embeds it with `![[Domain.tracker.base]]` and sees only the notes that nam
 - **A page with a tracker tracks the notes that link it, and each of them is tracked by that page.** A note joins a tracker by linking its page: `domain: ["[[Motor.domain]]"]` puts it in Motor's.
 - **The `this` filter goes at the top level,** once, so a view can't lose it. Opened on its own, a tracker or explorer shows nothing, since `this` is then the Base file, which makes deleting the filter look like a fix.
 - **An explorer may have a twin that covers the whole vault,** under the plain name: [[Image.base]] beside [[Image.explorer.base]]. Bases can't share views, so a change to one goes in the other too.
-- **Explorers live in `Meta/Explorers/`, each beside its page:** [[Image.explorer.base]] and [[Image.explorer|Image.explorer.md]], the page to copy into a folder to show it. [[Area.explorer.base]] has none: every area note embeds it, from [[Area.template]].
+- **Explorers live in `Meta/Explorers/`, each beside its page:** [[Image.explorer.base]] and [[Meta/Templates/Explorers/Image.explorer|Image.explorer.md]], the page to copy into a folder to show it. [[Area.explorer.base]] has none: every area note embeds it, from [[Area.template]].
 
 ---
 

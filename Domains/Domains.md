@@ -20,6 +20,6 @@ On trial, a hub can also hold a set of tags in `domain_tags`, such as `domain_ta
 
 Hubs can sit in any folder: a note joins a domain by linking its hub, wherever the hub is. The default hubs are the ones here, in `Meta/Domains/`.
 
-![[Domains.base#Domains]]
+![[Domain.base#Domains]]
 
 [^ango]: Steph Ango, [How I use Obsidian](https://stephango.com/vault): notes are organized by a `categories` property, each category note shows its notes through a Base, and each category has its own template.
